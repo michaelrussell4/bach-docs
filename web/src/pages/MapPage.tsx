@@ -75,7 +75,15 @@ export function MapPage() {
     })
 
     mapInstanceRef.current = map
+    const rafId = requestAnimationFrame(() => map.invalidateSize({ animate: false }))
+    const resizeObserver = new ResizeObserver(() => {
+      map.invalidateSize({ animate: false })
+    })
+    resizeObserver.observe(el)
+
     return () => {
+      cancelAnimationFrame(rafId)
+      resizeObserver.disconnect()
       map.remove()
       mapInstanceRef.current = null
     }
@@ -119,10 +127,14 @@ export function MapPage() {
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Map Canvas */}
-        <div className="parchment-card overflow-hidden rounded-3xl lg:col-span-7">
-          <div ref={mapContainerRef} className="h-[420px] w-full sm:h-[520px]" />
+        <div
+          data-testid="map-card"
+          className="parchment-card relative z-0 isolate flex flex-col overflow-hidden rounded-3xl lg:col-span-7"
+        >
+          <div ref={mapContainerRef} data-testid="map-canvas" className="min-h-[420px] w-full flex-1 sm:min-h-[520px]" />
           <div
-            className="flex flex-wrap items-center justify-between gap-3 border-t px-4 py-2.5 text-xs"
+            data-testid="map-legend"
+            className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t px-4 py-2.5 text-xs"
             style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-elevated)' }}
           >
             <span className="flex items-center gap-2">
