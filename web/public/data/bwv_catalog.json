@@ -72193,9 +72193,9 @@
         "performer": "Marie-Claire Alain",
         "slug": "marie-claire-alain",
         "path": "./media/audio/BWV-0659/marie-claire-alain.mp3",
-        "sizeBytes": 3145728,
+        "sizeBytes": 3668204,
         "title": "Marie-Claire Alain Bach Nun komm der Heiden Heiland BWV 659",
-        "duration": "5:14"
+        "duration": "6:06"
       }
     ]
   },
@@ -83820,9 +83820,9 @@
         "performer": "András Schiff",
         "slug": "andr-s-schiff",
         "path": "./media/audio/BWV-0779/andr-s-schiff.mp3",
-        "sizeBytes": 684284,
+        "sizeBytes": 677564,
         "title": "Andras Schiff Bach Invention No. 8 BWV 779",
-        "duration": "1:08"
+        "duration": "1:07"
       }
     ]
   },
@@ -86599,14 +86599,6 @@
     "localScorePath": "./media/scores/BWV-0808.pdf",
     "localScoreSource": "Wikimedia Commons (English Suite No.3 in G minor, BWV 808 by Johann Sebastian Bach, sheet music, Band 45.1 (pp.30-40).pdf)",
     "localAudio": [
-      {
-        "performer": "Arthur Loesser",
-        "slug": "arthur-loesser",
-        "path": "./media/audio/BWV-0808/arthur-loesser.mp3",
-        "sizeBytes": 2100524,
-        "title": "BWV 808 — Arthur Loesser",
-        "duration": "3:29"
-      },
       {
         "performer": "Murray Perahia",
         "slug": "murray-perahia",
