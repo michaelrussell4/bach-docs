@@ -22,6 +22,31 @@ export interface FamilyMember {
   city: string
   notes: string
   highlight?: boolean
+  childrenSummary?: string
+}
+
+export interface BachMarriage {
+  id: 'maria-barbara' | 'anna-magdalena'
+  spouse: string
+  familyId: string
+  years: string
+  totalChildren: number
+  survivedToAdulthood: number
+  diedYoung: number
+  summary: string
+  whyNote: string
+}
+
+export interface BachChild {
+  order: number
+  name: string
+  dates: string
+  mother: 'maria-barbara' | 'anna-magdalena'
+  motherLabel: string
+  survived: boolean
+  isComposer?: boolean
+  familyId?: string
+  note: string
 }
 
 export const BIO_CHAPTERS: BioChapter[] = [
@@ -259,6 +284,7 @@ export const BACH_FAMILY_TREE: FamilyMember[] = [
     relation: 'Father',
     city: 'Eisenach',
     notes: 'Director of town music and court trumpeter/violinist in Eisenach; taught young J.S. Bach violin.',
+    childrenSummary: '8 children (incl. J.S. Bach)',
   },
   {
     id: 'elisabeth',
@@ -268,6 +294,7 @@ export const BACH_FAMILY_TREE: FamilyMember[] = [
     relation: 'Mother',
     city: 'Erfurt / Eisenach',
     notes: 'Daughter of an Erfurt furrier and town councillor; died when Sebastian was nine.',
+    childrenSummary: '8 children (incl. J.S. Bach)',
   },
   {
     id: 'jc-eisenach',
@@ -296,6 +323,7 @@ export const BACH_FAMILY_TREE: FamilyMember[] = [
     city: 'Eisenach → Leipzig',
     notes: 'Composed 1,128+ cataloged works across every Baroque vocal and instrumental genre except opera.',
     highlight: true,
+    childrenSummary: '20 children across 2 marriages (10 reached adulthood)',
   },
   {
     id: 'maria-barbara',
@@ -305,6 +333,7 @@ export const BACH_FAMILY_TREE: FamilyMember[] = [
     relation: 'First Wife (m. 1707)',
     city: 'Arnstadt / Weimar / Köthen',
     notes: 'Second cousin and daughter of composer Johann Michael Bach; mother of 7 children including W.F. & C.P.E.',
+    childrenSummary: '7 children (4 reached adulthood)',
   },
   {
     id: 'anna-magdalena',
@@ -314,6 +343,7 @@ export const BACH_FAMILY_TREE: FamilyMember[] = [
     relation: 'Second Wife (m. 1721)',
     city: 'Köthen / Leipzig',
     notes: 'Accomplished court soprano, music copyist, and namesake of the Notebooks for Anna Magdalena Bach; mother of 13 children.',
+    childrenSummary: '13 children (6 reached adulthood)',
   },
   {
     id: 'wf-bach',
@@ -341,6 +371,7 @@ export const BACH_FAMILY_TREE: FamilyMember[] = [
     relation: 'Son ("Bückeburg Bach")',
     city: 'Bückeburg',
     notes: 'Konzertmeister in Bückeburg blending Italian Galant lyricism with his father’s counterpoint.',
+    childrenSummary: '8 children (incl. W.F.E. Bach)',
   },
   {
     id: 'jc-bach',
@@ -359,5 +390,223 @@ export const BACH_FAMILY_TREE: FamilyMember[] = [
     relation: 'Grandson (Last Musical Descendant)',
     city: 'Berlin',
     notes: 'Son of J.C.F. Bach and Kapellmeister to Queen Louise of Prussia; attended the 1843 Leipzig Bach Monument unveiling.',
+  },
+]
+
+export const BACH_MARRIAGES: BachMarriage[] = [
+  {
+    id: 'maria-barbara',
+    spouse: 'Maria Barbara Bach',
+    familyId: 'maria-barbara',
+    years: 'm. Oct 17, 1707 – Jul 1720',
+    totalChildren: 7,
+    survivedToAdulthood: 4,
+    diedYoung: 3,
+    summary: 'Married Bach in Dornheim at age 22; died suddenly at age 35 in Köthen.',
+    whyNote:
+      'While Bach traveled to Carlsbad with Prince Leopold in July 1720, Maria Barbara fell ill and was buried before he returned—leaving him widowed with four children aged 5 to 11.',
+  },
+  {
+    id: 'anna-magdalena',
+    spouse: 'Anna Magdalena Wilcke',
+    familyId: 'anna-magdalena',
+    years: 'm. Dec 3, 1721 – Jul 1750',
+    totalChildren: 13,
+    survivedToAdulthood: 6,
+    diedYoung: 7,
+    summary: '20-year-old court soprano and music copyist; married Bach 17 months after Maria Barbara’s death.',
+    whyNote:
+      'In Baroque Germany, a working Capellmeister with four young children needed a partner to manage a large musical household. Anna Magdalena became his indispensable copyist and mother to 13 more children.',
+  },
+]
+
+export const BACH_CHILDREN: BachChild[] = [
+  {
+    order: 1,
+    name: 'Catharina Dorothea Bach',
+    dates: '1708–1774',
+    mother: 'maria-barbara',
+    motherLabel: 'Maria Barbara',
+    survived: true,
+    note: 'Eldest child; remained unmarried at home and helped care for younger siblings.',
+  },
+  {
+    order: 2,
+    name: 'Wilhelm Friedemann Bach',
+    dates: '1710–1784',
+    mother: 'maria-barbara',
+    motherLabel: 'Maria Barbara',
+    survived: true,
+    isComposer: true,
+    familyId: 'wf-bach',
+    note: 'Brilliant organist & “Halle Bach”; dedicatee of the Klavierbüchlein für W.F. Bach.',
+  },
+  {
+    order: 3,
+    name: 'Johann Christoph Bach',
+    dates: '1713–1713',
+    mother: 'maria-barbara',
+    motherLabel: 'Maria Barbara',
+    survived: false,
+    note: 'Twin brother of Maria Sophia; lived only days in Weimar.',
+  },
+  {
+    order: 4,
+    name: 'Maria Sophia Bach',
+    dates: '1713–1713',
+    mother: 'maria-barbara',
+    motherLabel: 'Maria Barbara',
+    survived: false,
+    note: 'Twin sister of Johann Christoph; lived about three weeks.',
+  },
+  {
+    order: 5,
+    name: 'Carl Philipp Emanuel Bach',
+    dates: '1714–1788',
+    mother: 'maria-barbara',
+    motherLabel: 'Maria Barbara',
+    survived: true,
+    isComposer: true,
+    familyId: 'cpe-bach',
+    note: '“Berlin/Hamburg Bach”; pioneer of Empfindsamkeit & co-author of Bach’s Nekrolog.',
+  },
+  {
+    order: 6,
+    name: 'Johann Gottfried Bernhard Bach',
+    dates: '1715–1739',
+    mother: 'maria-barbara',
+    motherLabel: 'Maria Barbara',
+    survived: true,
+    note: 'Organist in Mühlhausen & Sangerhausen; died suddenly at age 24 while studying law.',
+  },
+  {
+    order: 7,
+    name: 'Leopold Augustus Bach',
+    dates: '1718–1719',
+    mother: 'maria-barbara',
+    motherLabel: 'Maria Barbara',
+    survived: false,
+    note: 'Godson of Prince Leopold of Köthen; died at ten months.',
+  },
+  {
+    order: 8,
+    name: 'Christiana Sophia Henrietta Bach',
+    dates: '1723–1726',
+    mother: 'anna-magdalena',
+    motherLabel: 'Anna Magdalena',
+    survived: false,
+    note: 'First child of the second marriage; died in Leipzig at age three.',
+  },
+  {
+    order: 9,
+    name: 'Gottfried Heinrich Bach',
+    dates: '1724–1763',
+    mother: 'anna-magdalena',
+    motherLabel: 'Anna Magdalena',
+    survived: true,
+    note: 'Praised by C.P.E. Bach as a keyboard talent despite lifelong intellectual disability.',
+  },
+  {
+    order: 10,
+    name: 'Christian Gottlieb Bach',
+    dates: '1725–1728',
+    mother: 'anna-magdalena',
+    motherLabel: 'Anna Magdalena',
+    survived: false,
+    note: 'Died in early childhood in Leipzig at age three.',
+  },
+  {
+    order: 11,
+    name: 'Elisabeth Juliana Friederica Bach',
+    dates: '1726–1781',
+    mother: 'anna-magdalena',
+    motherLabel: 'Anna Magdalena',
+    survived: true,
+    note: 'Married Bach’s star Leipzig pupil and copyist Johann Christoph Altnickol.',
+  },
+  {
+    order: 12,
+    name: 'Ernestus Andreas Bach',
+    dates: '1727–1727',
+    mother: 'anna-magdalena',
+    motherLabel: 'Anna Magdalena',
+    survived: false,
+    note: 'Born and died in Leipzig; lived two days.',
+  },
+  {
+    order: 13,
+    name: 'Regina Johanna Bach',
+    dates: '1728–1733',
+    mother: 'anna-magdalena',
+    motherLabel: 'Anna Magdalena',
+    survived: false,
+    note: 'Died in Leipzig at age four.',
+  },
+  {
+    order: 14,
+    name: 'Christiana Benedicta Bach',
+    dates: '1730–1730',
+    mother: 'anna-magdalena',
+    motherLabel: 'Anna Magdalena',
+    survived: false,
+    note: 'Born on New Year’s Day in Leipzig; lived four days.',
+  },
+  {
+    order: 15,
+    name: 'Christiana Dorothea Bach',
+    dates: '1731–1732',
+    mother: 'anna-magdalena',
+    motherLabel: 'Anna Magdalena',
+    survived: false,
+    note: 'Died in Leipzig at age one.',
+  },
+  {
+    order: 16,
+    name: 'Johann Christoph Friedrich Bach',
+    dates: '1732–1795',
+    mother: 'anna-magdalena',
+    motherLabel: 'Anna Magdalena',
+    survived: true,
+    isComposer: true,
+    familyId: 'jcf-bach',
+    note: '“Bückeburg Bach”; Konzertmeister whose son carried the 7th generation.',
+  },
+  {
+    order: 17,
+    name: 'Johann August Abraham Bach',
+    dates: '1733–1733',
+    mother: 'anna-magdalena',
+    motherLabel: 'Anna Magdalena',
+    survived: false,
+    note: 'Lived one day in Leipzig.',
+  },
+  {
+    order: 18,
+    name: 'Johann Christian Bach',
+    dates: '1735–1782',
+    mother: 'anna-magdalena',
+    motherLabel: 'Anna Magdalena',
+    survived: true,
+    isComposer: true,
+    familyId: 'jc-bach',
+    note: '“London Bach”; opera & symphony master who mentored young Mozart.',
+  },
+  {
+    order: 19,
+    name: 'Johanna Carolina Bach',
+    dates: '1737–1781',
+    mother: 'anna-magdalena',
+    motherLabel: 'Anna Magdalena',
+    survived: true,
+    note: 'Lived unmarried in Leipzig alongside her mother and sisters.',
+  },
+  {
+    order: 20,
+    name: 'Regina Susanna Bach',
+    dates: '1742–1809',
+    mother: 'anna-magdalena',
+    motherLabel: 'Anna Magdalena',
+    survived: true,
+    note: 'Youngest child; supported in old age by a public subscription including Beethoven.',
   },
 ]
