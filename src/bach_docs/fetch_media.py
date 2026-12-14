@@ -324,7 +324,7 @@ AUDIO_FETCH_PLAN = [
     {"bwv": "BWV 1068", "performer": "Trevor Pinnock", "query": "Trevor Pinnock Bach Air on the G String BWV 1068"},
     {"bwv": "BWV 1069", "performer": "Netherlands Bach Society", "query": "Netherlands Bach Society Orchestral Suite No. 4 BWV 1069"},
     # Vocal, Cantatas, Passions & Contrapuntal
-    {"bwv": "BWV 4", "performer": "John Eliot Gardiner", "query": "John Eliot Gardiner Bach Christ lag in Todesbanden BWV 4"},
+    {"bwv": "BWV 4", "performer": "John Eliot Gardiner", "query": "Bach Cantata BWV 4 Christ lag in Todesbanden Sinfonia Versus 1 Monteverdi Gardiner"},
     {"bwv": "BWV 78", "performer": "Philippe Herreweghe", "query": "Philippe Herreweghe Bach Wir eilen BWV 78"},
     {"bwv": "BWV 80", "performer": "John Eliot Gardiner", "query": "John Eliot Gardiner Bach Ein feste Burg BWV 80"},
     {"bwv": "BWV 82", "performer": "Masaaki Suzuki", "query": "Masaaki Suzuki Bach Ich habe genug BWV 82"},
@@ -346,8 +346,8 @@ AMBIENCE_SOURCES = [
     {
         "id": "rain",
         "filename": "rain.mp3",
-        "commonsQuery": "filetype:audio rain woods OR heavy rain",
-        "ytQuery": "gentle rain sound effect 5 minutes",
+        "commonsQuery": "",
+        "ytQuery": "rain on roof sound effect 5 minutes",
     },
     {
         "id": "birds",
@@ -358,8 +358,8 @@ AMBIENCE_SOURCES = [
     {
         "id": "fireplace",
         "filename": "fireplace.mp3",
-        "commonsQuery": "filetype:audio fire crackling",
-        "ytQuery": "crackling wood fireplace sound effect 5 minutes",
+        "commonsQuery": "",
+        "ytQuery": "fireplace crackling sound effect 5 minutes",
     },
     {
         "id": "stream",
@@ -370,8 +370,8 @@ AMBIENCE_SOURCES = [
     {
         "id": "wind",
         "filename": "wind.mp3",
-        "commonsQuery": "filetype:audio wind forest OR leaves",
-        "ytQuery": "wind blowing through trees leaves sound effect 5 minutes",
+        "commonsQuery": "",
+        "ytQuery": "wind in trees sound effect 5 minutes",
     },
     {
         "id": "brown-noise",
@@ -743,7 +743,35 @@ def attach_local_audio(work: dict[str, Any], track: dict[str, Any]) -> None:
         )
 
 
-def _search_yt_candidates(query: str, limit: int = 4) -> list[dict[str, Any]]:
+NON_MUSIC_WORDS = (
+    "introduces",
+    "introduction",
+    "interview",
+    "lecture",
+    "talk",
+    "explains",
+    "analysis",
+    "commentary",
+    "lesson",
+    "tutorial",
+    "documentary",
+    "rehearsal",
+    "podcast",
+    "masterclass",
+    "trailer",
+    "promo",
+    "discusses",
+    "speaks",
+    "about ",
+)
+
+
+def _search_yt_candidates(
+    query: str,
+    limit: int = 4,
+    max_dur: int = 720,
+    reject_words: tuple[str, ...] = NON_MUSIC_WORDS,
+) -> list[dict[str, Any]]:
     """Return top YouTube search candidates via flat-playlist metadata."""
     cmd = [
         *_ytdlp_prefix(),
@@ -763,16 +791,21 @@ def _search_yt_candidates(query: str, limit: int = 4) -> list[dict[str, Any]]:
         for e in entries:
             vid = e.get("id")
             dur = e.get("duration")
+            title = e.get("title") or query
+            tl = title.lower()
             if not vid:
                 continue
-            if isinstance(dur, (int, float)) and dur >= 720:
+            if isinstance(dur, (int, float)) and (dur < 30 or dur >= max_dur):
+                continue
+            if any(w in tl for w in reject_words):
                 continue
             out.append(
                 {
                     "id": vid,
                     "url": f"https://www.youtube.com/watch?v={vid}",
-                    "title": e.get("title") or query,
+                    "title": title,
                     "duration": f"{int(dur)//60}:{int(dur)%60:02d}" if isinstance(dur, (int, float)) else None,
+                    "durationSec": dur if isinstance(dur, (int, float)) else None,
                 }
             )
         return out
@@ -1102,23 +1135,43 @@ def fetch_ambience(public_dir: Path) -> int:
                 except Exception:
                     pass
 
-            # 2) Fallback: fetch 65s nature sound slice via yt-dlp --download-sections
+            # 2) Fallback: fetch 70s nature sound slice via yt-dlp --download-sections
             if not got_raw:
                 ff_dir = find_ffmpeg_dir()
                 out_tmpl = str(amb_dir / f"_raw_{item['id']}.%(ext)s")
-                cands = _search_yt_candidates(item["ytQuery"], limit=5)
-                urls = [c["url"] for c in cands] or [f"ytsearch1:{item['ytQuery']}"]
-                for u in urls:
+                amb_reject = (
+                    "birds",
+                    "birdsong",
+                    "piano",
+                    "music",
+                    "rag",
+                    "entertainer",
+                    "song",
+                    "guitar",
+                    "bach",
+                    "mozart",
+                    "guided",
+                    "talk",
+                    "sleep story",
+                    "thunder",
+                )
+                cands = _search_yt_candidates(
+                    item["ytQuery"],
+                    limit=6,
+                    max_dur=600,
+                    reject_words=amb_reject if item["id"] in ("rain", "fireplace", "wind") else NON_MUSIC_WORDS,
+                )
+                for cand in cands:
                     cmd = [
                         *_ytdlp_prefix(),
-                        u,
+                        cand["url"],
                         "-x",
                         "--audio-format",
                         "mp3",
                         "--audio-quality",
                         "160K",
-                        "--download-sections",
-                        "*0:15-1:20",
+                        "--match-filter",
+                        "duration < 600",
                         "--no-playlist",
                         "--no-warnings",
                         "-o",
@@ -1127,8 +1180,9 @@ def fetch_ambience(public_dir: Path) -> int:
                     if ff_dir:
                         cmd.extend(["--ffmpeg-location", ff_dir])
                     try:
-                        proc = subprocess.run(cmd, capture_output=True, timeout=90)
+                        proc = subprocess.run(cmd, capture_output=True, timeout=100)
                         if proc.returncode == 0 and raw_tmp.exists() and raw_tmp.stat().st_size > 100_000:
+                            print(f"[ambience] Matched '{item['id']}' -> {cand['title']}")
                             got_raw = True
                             break
                     except Exception:

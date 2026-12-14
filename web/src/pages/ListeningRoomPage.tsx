@@ -6,6 +6,7 @@ import {
   Disc3,
   GripVertical,
   ListMusic,
+  Pause,
   Play,
   Plus,
   RotateCcw,
@@ -22,6 +23,7 @@ interface ListeningRoomPageProps {
   activePlaylist: ActiveTrack[]
   playlistLabel: string
   activeTrack: ActiveTrack | null
+  isPlaying: boolean
   onStartPlaylist: (tracks: ActiveTrack[], label: string, startTrack?: ActiveTrack) => void
   onAddToQueue: (t: ActiveTrack) => void
   onRemoveFromQueue: (index: number) => void
@@ -38,6 +40,7 @@ export function ListeningRoomPage({
   activePlaylist,
   playlistLabel,
   activeTrack,
+  isPlaying,
   onStartPlaylist,
   onAddToQueue,
   onRemoveFromQueue,
@@ -271,9 +274,10 @@ export function ListeningRoomPage({
 
           <div className="max-h-[580px] divide-y overflow-y-auto" style={{ borderColor: 'var(--border)' }}>
             {displayedList.tracks.map((item, idx) => {
-              const isPlayingThis =
+              const isCurrentTrack =
                 activeTrack?.work.id === item.work.id &&
                 activeTrack?.track.path === item.track.path
+              const isRowPlaying = isCurrentTrack && isPlaying
               return (
                 <div
                   key={`${item.work.id}-${item.track.path}-${idx}`}
@@ -290,7 +294,7 @@ export function ListeningRoomPage({
                   }}
                   className="flex items-center justify-between gap-3 px-4 py-3 transition-colors"
                   style={{
-                    backgroundColor: isPlayingThis ? 'var(--accent-soft)' : 'transparent',
+                    backgroundColor: isCurrentTrack ? 'var(--accent-soft)' : 'transparent',
                   }}
                 >
                   <div className="flex min-w-0 items-center gap-3">
@@ -302,13 +306,18 @@ export function ListeningRoomPage({
                       onClick={() =>
                         onStartPlaylist(displayedList.tracks, displayedList.label, item)
                       }
+                      aria-label={isRowPlaying ? `Pause ${item.work.bwv}` : `Play ${item.work.bwv}`}
                       className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white transition-transform hover:scale-105"
                       style={{
-                        backgroundColor: isPlayingThis ? 'var(--forest)' : 'var(--accent)',
+                        backgroundColor: isCurrentTrack ? 'var(--forest)' : 'var(--accent)',
                       }}
-                      title="Play this track"
+                      title={isRowPlaying ? 'Pause this track' : 'Play this track'}
                     >
-                      <Play className="h-3.5 w-3.5 ml-0.5" />
+                      {isRowPlaying ? (
+                        <Pause className="h-3.5 w-3.5" />
+                      ) : (
+                        <Play className="h-3.5 w-3.5 ml-0.5" />
+                      )}
                     </button>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">

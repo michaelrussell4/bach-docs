@@ -7,8 +7,10 @@ import {
   FolderTree,
   Gauge,
   Headphones,
+  Laugh,
   Library,
   MapPin,
+  Pause,
   Play,
   Sparkles,
 } from 'lucide-react'
@@ -19,6 +21,8 @@ interface OverviewPageProps {
   meta: CatalogMeta | null
   gallery: GalleryItem[]
   audioTracks: ActiveTrack[]
+  activeTrack: ActiveTrack | null
+  isPlaying: boolean
   onNavigate: (page: PageId) => void
   onOpenWork: (work: BwvWork) => void
   onPlayLocal: (t: ActiveTrack) => void
@@ -29,6 +33,8 @@ export function OverviewPage({
   meta,
   gallery,
   audioTracks,
+  activeTrack,
+  isPlaying,
   onNavigate,
   onOpenWork,
   onPlayLocal,
@@ -84,6 +90,13 @@ export function OverviewPage({
       subtitle: 'Trace Bach’s 14 cities including his 400 km winter pilgrimage to Lübeck.',
       icon: MapPin,
       badge: '14 Cities',
+    },
+    {
+      page: 'fun',
+      title: 'Jokes, Quiz & Personality',
+      subtitle: 'Laugh at Baroque puns, test your ears in Name-That-Piece & find your Bach match.',
+      icon: Laugh,
+      badge: 'Fun Hub',
     },
   ]
 
@@ -233,58 +246,65 @@ export function OverviewPage({
             </button>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {audioTracks.slice(0, 8).map((item) => (
-              <div
-                key={`${item.work.id}-${item.track.path}`}
-                className="parchment-card flex flex-col justify-between rounded-2xl p-4 transition-transform hover:-translate-y-0.5"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className="font-mono-code rounded px-2 py-0.5 text-[11px] font-semibold"
-                      style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
-                    >
-                      {item.work.bwv}
-                    </span>
-                    {item.track.duration && (
-                      <span className="font-mono-code text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                        {item.track.duration}
+            {audioTracks.slice(0, 8).map((item) => {
+              const isCardPlaying =
+                isPlaying &&
+                activeTrack?.work.id === item.work.id &&
+                activeTrack?.track.path === item.track.path
+              return (
+                <div
+                  key={`${item.work.id}-${item.track.path}`}
+                  className="parchment-card flex flex-col justify-between rounded-2xl p-4 transition-transform hover:-translate-y-0.5"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className="font-mono-code rounded px-2 py-0.5 text-[11px] font-semibold"
+                        style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+                      >
+                        {item.work.bwv}
                       </span>
-                    )}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => onOpenWork(item.work)}
-                    className="mt-2 block text-left font-display text-lg font-bold leading-snug hover:underline line-clamp-2"
-                  >
-                    {item.work.title}
-                  </button>
-                  <div className="mt-1 text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
-                    {item.track.performer}
-                  </div>
-                </div>
-                <div className="mt-3 flex items-center justify-between gap-2 pt-2 border-t" style={{ borderColor: 'var(--border)' }}>
-                  <button
-                    type="button"
-                    onClick={() => onPlayLocal(item)}
-                    className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white"
-                    style={{ backgroundColor: 'var(--accent)' }}
-                  >
-                    <Play className="h-3.5 w-3.5" /> Play MP3
-                  </button>
-                  {item.work.localScorePath && (
+                      {item.track.duration && (
+                        <span className="font-mono-code text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                          {item.track.duration}
+                        </span>
+                      )}
+                    </div>
                     <button
                       type="button"
                       onClick={() => onOpenWork(item.work)}
-                      className="inline-flex items-center gap-1 text-xs font-medium"
-                      style={{ color: 'var(--text-muted)' }}
+                      className="mt-2 block text-left font-display text-lg font-bold leading-snug hover:underline line-clamp-2"
                     >
-                      <FileText className="h-3.5 w-3.5" /> Score PDF
+                      {item.work.title}
                     </button>
-                  )}
+                    <div className="mt-1 text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
+                      {item.track.performer}
+                    </div>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between gap-2 pt-2 border-t" style={{ borderColor: 'var(--border)' }}>
+                    <button
+                      type="button"
+                      onClick={() => onPlayLocal(item)}
+                      className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold text-white"
+                      style={{ backgroundColor: isCardPlaying ? 'var(--forest)' : 'var(--accent)' }}
+                    >
+                      {isCardPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                      {isCardPlaying ? 'Pause' : 'Play MP3'}
+                    </button>
+                    {item.work.localScorePath && (
+                      <button
+                        type="button"
+                        onClick={() => onOpenWork(item.work)}
+                        className="inline-flex items-center gap-1 text-xs font-medium"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
+                        <FileText className="h-3.5 w-3.5" /> Score PDF
+                      </button>
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </section>
       )}

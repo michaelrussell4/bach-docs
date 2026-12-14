@@ -9,6 +9,7 @@ import {
   Gauge,
   Headphones,
   Home,
+  Laugh,
   Library,
   MapPin,
   Menu,
@@ -39,6 +40,7 @@ const HISTORY_ITEMS: { id: PageId; label: string; desc: string; icon: typeof Boo
   { id: 'biography', label: 'Biography & Gallery', desc: '8 life chapters, family tree & portraits', icon: BookOpen },
   { id: 'map', label: 'Interactive Germany Map', desc: '14 cities & 400 km Lübeck pilgrimage', icon: MapPin },
   { id: 'archive', label: 'Letters & B-A-C-H Lab', desc: 'Primary letters & harpsichord synth', icon: Compass },
+  { id: 'fun', label: 'Jokes, Quiz & Personality', desc: 'Puns, ear challenge & Bach test', icon: Laugh },
 ]
 
 export function Navbar({
@@ -209,7 +211,7 @@ export function Navbar({
               }}
             >
               <BookOpen className="h-3.5 w-3.5" />
-              History &amp; Map
+              History &amp; Fun
               <ChevronDown className={`h-3.5 w-3.5 transition-transform ${openMenu === 'history' ? 'rotate-180' : ''}`} />
             </button>
 
@@ -265,7 +267,7 @@ export function Navbar({
           <button
             type="button"
             onClick={onToggleDark}
-            aria-label={darkMode ? 'Switch to Parchment Light theme' : 'Switch to Concert Hall Dark theme'}
+            aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             className="flex items-center gap-1.5 rounded-xl border px-2.5 py-1.5 text-xs font-medium transition-colors"
             style={{
               borderColor: 'var(--border)',
@@ -274,7 +276,7 @@ export function Navbar({
             }}
           >
             {darkMode ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5" />}
-            <span className="hidden lg:inline">{darkMode ? 'Parchment' : 'Concert Hall'}</span>
+            <span className="hidden lg:inline">{darkMode ? 'Light Mode' : 'Dark Mode'}</span>
           </button>
 
           <button

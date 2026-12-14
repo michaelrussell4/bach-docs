@@ -7,6 +7,7 @@ import { ArchivePage } from './pages/ArchivePage'
 import { BiographyPage } from './pages/BiographyPage'
 import { CatalogPage } from './pages/CatalogPage'
 import { DifficultyPage } from './pages/DifficultyPage'
+import { FunPage } from './pages/FunPage'
 import { ListeningRoomPage } from './pages/ListeningRoomPage'
 import { MapPage } from './pages/MapPage'
 import { OverviewPage } from './pages/OverviewPage'
@@ -42,6 +43,7 @@ export function App() {
 
   const [selectedWork, setSelectedWork] = useState<BwvWork | null>(null)
   const [activeTrack, setActiveTrack] = useState<ActiveTrack | null>(null)
+  const [isPlaying, setIsPlaying] = useState<boolean>(false)
   const [customPlaylist, setCustomPlaylist] = useState<ActiveTrack[] | null>(null)
   const [playlistLabel, setPlaylistLabel] = useState<string>('All Hosted Bach (BWV Order)')
   const [toastMsg, setToastMsg] = useState<string | null>(null)
@@ -77,6 +79,7 @@ export function App() {
         'biography',
         'map',
         'archive',
+        'fun',
         'analytics',
       ]
       if (valid.includes(h)) setActivePage(h)
@@ -135,18 +138,32 @@ export function App() {
 
   const activePlaylist = customPlaylist && customPlaylist.length > 0 ? customPlaylist : audioTracks
 
+  const isSameTrack = (a: ActiveTrack | null, b: ActiveTrack) =>
+    Boolean(a && a.work.id === b.work.id && a.track.path === b.track.path)
+
   const handlePlaySingle = (t: ActiveTrack) => {
+    if (isSameTrack(activeTrack, t)) {
+      setIsPlaying((p) => !p)
+      return
+    }
     if (!customPlaylist) {
       setPlaylistLabel('All Hosted Bach (BWV Order)')
     }
     setActiveTrack(t)
+    setIsPlaying(true)
   }
 
   const handleStartPlaylist = (tracks: ActiveTrack[], label: string, startTrack?: ActiveTrack) => {
     if (!tracks.length) return
+    const target = startTrack || tracks[0]
+    if (isSameTrack(activeTrack, target)) {
+      setIsPlaying((p) => !p)
+      return
+    }
     setCustomPlaylist([...tracks])
     setPlaylistLabel(label)
-    setActiveTrack(startTrack || tracks[0])
+    setActiveTrack(target)
+    setIsPlaying(true)
   }
 
   const showToast = (msg: string) => {
@@ -304,6 +321,8 @@ export function App() {
                 meta={meta}
                 gallery={gallery}
                 audioTracks={audioTracks}
+                activeTrack={activeTrack}
+                isPlaying={isPlaying}
                 onNavigate={navigate}
                 onOpenWork={setSelectedWork}
                 onPlayLocal={handlePlaySingle}
@@ -315,6 +334,7 @@ export function App() {
                 activePlaylist={activePlaylist}
                 playlistLabel={playlistLabel}
                 activeTrack={activeTrack}
+                isPlaying={isPlaying}
                 onStartPlaylist={handleStartPlaylist}
                 onAddToQueue={handleAddToQueue}
                 onRemoveFromQueue={handleRemoveFromQueue}
@@ -328,6 +348,8 @@ export function App() {
               <CatalogPage
                 works={works}
                 userRatings={userRatings}
+                activeTrack={activeTrack}
+                isPlaying={isPlaying}
                 onOpenWork={setSelectedWork}
                 onStartPlaylist={handleStartPlaylist}
                 onAddToQueue={handleAddToQueue}
@@ -361,6 +383,13 @@ export function App() {
             )}
             {activePage === 'map' && <MapPage />}
             {activePage === 'archive' && <ArchivePage />}
+            {activePage === 'fun' && (
+              <FunPage
+                works={works}
+                audioTracks={audioTracks}
+                onStartPlaylist={handleStartPlaylist}
+              />
+            )}
             {activePage === 'analytics' && <AnalyticsPage works={works} />}
           </>
         )}
@@ -388,6 +417,8 @@ export function App() {
         <WorkDetailModal
           work={selectedWork}
           userRating={userRatings[selectedWork.id]}
+          activeTrack={activeTrack}
+          isPlaying={isPlaying}
           onSaveRating={saveRating}
           onPlayLocal={handlePlaySingle}
           onAddToQueue={handleAddToQueue}
@@ -397,14 +428,23 @@ export function App() {
 
       <AudioPlayerBar
         activeTrack={activeTrack}
+        isPlaying={isPlaying}
+        onPlayingChange={setIsPlaying}
+        onTogglePlay={() => setIsPlaying((p) => !p)}
         playlist={activePlaylist}
         playlistLabel={playlistLabel}
-        onSelectTrack={setActiveTrack}
+        onSelectTrack={(t) => {
+          setActiveTrack(t)
+          setIsPlaying(true)
+        }}
         onRemoveFromQueue={handleRemoveFromQueue}
         onReorderQueue={handleReorderQueue}
         onClearQueue={handleClearQueue}
         onResetQueue={handleResetQueue}
-        onCloseAudio={() => setActiveTrack(null)}
+        onCloseAudio={() => {
+          setIsPlaying(false)
+          setActiveTrack(null)
+        }}
         onOpenWork={openWorkById}
       />
     </div>

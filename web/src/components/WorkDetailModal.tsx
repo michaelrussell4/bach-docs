@@ -5,6 +5,7 @@ import {
   ExternalLink,
   FileText,
   Music,
+  Pause,
   Play,
   Star,
   Users,
@@ -15,6 +16,8 @@ import type { ActiveTrack, BwvWork, UserRating } from '../types'
 interface WorkDetailModalProps {
   work: BwvWork
   userRating?: UserRating
+  activeTrack: ActiveTrack | null
+  isPlaying: boolean
   onSaveRating: (workId: string, rating: UserRating) => void
   onPlayLocal: (t: ActiveTrack) => void
   onAddToQueue: (t: ActiveTrack) => void
@@ -24,6 +27,8 @@ interface WorkDetailModalProps {
 export function WorkDetailModal({
   work,
   userRating,
+  activeTrack,
+  isPlaying,
   onSaveRating,
   onPlayLocal,
   onAddToQueue,
@@ -159,14 +164,23 @@ export function WorkDetailModal({
                       </div>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => onPlayLocal({ work, track: trk })}
-                        className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-white"
-                        style={{ backgroundColor: 'var(--accent)' }}
-                      >
-                        <Play className="h-3.5 w-3.5" /> Play
-                      </button>
+                      {(() => {
+                        const isTrkPlaying =
+                          isPlaying &&
+                          activeTrack?.work.id === work.id &&
+                          activeTrack?.track.path === trk.path
+                        return (
+                          <button
+                            type="button"
+                            onClick={() => onPlayLocal({ work, track: trk })}
+                            className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-white"
+                            style={{ backgroundColor: isTrkPlaying ? 'var(--forest)' : 'var(--accent)' }}
+                          >
+                            {isTrkPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                            {isTrkPlaying ? 'Pause' : 'Play'}
+                          </button>
+                        )
+                      })()}
                       <button
                         type="button"
                         onClick={() => onAddToQueue({ work, track: trk })}

@@ -7,6 +7,7 @@ import {
   Filter,
   ListVideo,
   Music,
+  Pause,
   Play,
   Search,
 } from 'lucide-react'
@@ -15,6 +16,8 @@ import type { ActiveTrack, BwvWork, UserRating } from '../types'
 interface CatalogPageProps {
   works: BwvWork[]
   userRatings: Record<string, UserRating>
+  activeTrack: ActiveTrack | null
+  isPlaying: boolean
   onOpenWork: (work: BwvWork) => void
   onStartPlaylist: (tracks: ActiveTrack[], label: string, startTrack?: ActiveTrack) => void
   onAddToQueue: (t: ActiveTrack) => void
@@ -25,6 +28,8 @@ const PAGE_SIZE = 50
 export function CatalogPage({
   works,
   userRatings,
+  activeTrack,
+  isPlaying,
   onOpenWork,
   onStartPlaylist,
   onAddToQueue,
@@ -408,36 +413,43 @@ export function CatalogPage({
                     </td>
                     <td className="px-2 py-3 align-top whitespace-nowrap">
                       <div className="flex flex-wrap items-center gap-1">
-                        {w.localAudio.length > 0 && (
-                          <>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                onStartPlaylist(
-                                  filteredPlayableTracks.length > 0
-                                    ? filteredPlayableTracks
-                                    : [{ work: w, track: w.localAudio[0] }],
-                                  'BWV Index Queue',
-                                  { work: w, track: w.localAudio[0] }
-                                )
-                              }
-                              className="inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-semibold text-white"
-                              style={{ backgroundColor: 'var(--accent)' }}
-                              title={`Play local MP3 (${w.localAudio[0].performer})`}
-                            >
-                              <Play className="h-3 w-3" /> MP3
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => onAddToQueue({ work: w, track: w.localAudio[0] })}
-                              className="inline-flex items-center rounded border px-1.5 py-1 text-[10px] font-semibold"
-                              style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
-                              title="Append MP3 to active queue"
-                            >
-                              +Q
-                            </button>
-                          </>
-                        )}
+                        {w.localAudio.length > 0 && (() => {
+                          const firstT = w.localAudio[0]
+                          const isCurPlaying =
+                            isPlaying &&
+                            activeTrack?.work.id === w.id &&
+                            activeTrack?.track.path === firstT.path
+                          return (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  onStartPlaylist(
+                                    filteredPlayableTracks.length > 0
+                                      ? filteredPlayableTracks
+                                      : [{ work: w, track: firstT }],
+                                    'BWV Index Queue',
+                                    { work: w, track: firstT }
+                                  )
+                                }
+                                className="inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-semibold text-white"
+                                style={{ backgroundColor: isCurPlaying ? 'var(--forest)' : 'var(--accent)' }}
+                                title={`${isCurPlaying ? 'Pause' : 'Play'} local MP3 (${firstT.performer})`}
+                              >
+                                {isCurPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />} MP3
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => onAddToQueue({ work: w, track: firstT })}
+                                className="inline-flex items-center rounded border px-1.5 py-1 text-[10px] font-semibold"
+                                style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
+                                title="Append MP3 to active queue"
+                              >
+                                +Q
+                              </button>
+                            </>
+                          )
+                        })()}
                         {w.localScorePath ? (
                           <button
                             type="button"
@@ -466,6 +478,10 @@ export function CatalogPage({
                         {w.performers.map((p) => {
                           const localTrack = localBySlug.get(p.slug)
                           if (localTrack) {
+                            const isTagPlaying =
+                              isPlaying &&
+                              activeTrack?.work.id === w.id &&
+                              activeTrack?.track.path === localTrack.path
                             return (
                               <button
                                 key={p.slug}
@@ -480,10 +496,10 @@ export function CatalogPage({
                                   )
                                 }
                                 className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold text-white shadow-xs transition-transform hover:scale-[1.03]"
-                                style={{ backgroundColor: 'var(--accent)' }}
-                                title={`Play local MP3 by ${p.name}`}
+                                style={{ backgroundColor: isTagPlaying ? 'var(--forest)' : 'var(--accent)' }}
+                                title={`${isTagPlaying ? 'Pause' : 'Play'} local MP3 by ${p.name}`}
                               >
-                                <Play className="h-2.5 w-2.5" />
+                                {isTagPlaying ? <Pause className="h-2.5 w-2.5" /> : <Play className="h-2.5 w-2.5" />}
                                 <span>{p.name}</span>
                                 <span className="rounded bg-black/20 px-1 text-[9px]">MP3</span>
                               </button>

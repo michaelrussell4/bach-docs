@@ -8,6 +8,7 @@ export type PageId =
   | 'biography'
   | 'map'
   | 'archive'
+  | 'fun'
   | 'analytics'
 
 export interface PerformerLink {

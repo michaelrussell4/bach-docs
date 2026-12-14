@@ -24,6 +24,9 @@ import { AmbientMixer } from './AmbientMixer'
 
 interface AudioPlayerBarProps {
   activeTrack: ActiveTrack | null
+  isPlaying: boolean
+  onPlayingChange: (playing: boolean) => void
+  onTogglePlay: () => void
   playlist: ActiveTrack[]
   playlistLabel: string
   onSelectTrack: (t: ActiveTrack) => void
@@ -44,6 +47,9 @@ function formatTime(sec: number): string {
 
 export function AudioPlayerBar({
   activeTrack,
+  isPlaying,
+  onPlayingChange,
+  onTogglePlay,
   playlist,
   playlistLabel,
   onSelectTrack,
@@ -55,7 +61,7 @@ export function AudioPlayerBar({
   onOpenWork,
 }: AudioPlayerBarProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null)
-  const [playing, setPlaying] = useState(false)
+  const loadedPathRef = useRef<string | null>(null)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
   const [volume, setVolume] = useState(0.85)
@@ -75,12 +81,26 @@ export function AudioPlayerBar({
   useEffect(() => {
     const el = audioRef.current
     if (!el || !activeTrack) return
-    el.src = activeTrack.track.path
-    el.volume = volume
-    el.play()
-      .then(() => setPlaying(true))
-      .catch(() => setPlaying(false))
+    if (loadedPathRef.current !== activeTrack.track.path) {
+      loadedPathRef.current = activeTrack.track.path
+      el.src = activeTrack.track.path
+      el.volume = volume
+      setCurrentTime(0)
+      if (isPlaying) {
+        el.play().catch(() => onPlayingChange(false))
+      }
+    }
   }, [activeTrack])
+
+  useEffect(() => {
+    const el = audioRef.current
+    if (!el || !activeTrack) return
+    if (isPlaying && el.paused) {
+      el.play().catch(() => onPlayingChange(false))
+    } else if (!isPlaying && !el.paused) {
+      el.pause()
+    }
+  }, [isPlaying, activeTrack])
 
   useEffect(() => {
     if (audioRef.current) {
@@ -112,22 +132,11 @@ export function AudioPlayerBar({
     }
     const nextRaw = currentIndex < 0 ? 0 : currentIndex + delta
     if (isAutoEnd && repeatMode === 'off' && nextRaw >= playlist.length) {
-      setPlaying(false)
+      onPlayingChange(false)
       return
     }
     const nextIdx = (nextRaw + playlist.length) % playlist.length
     onSelectTrack(playlist[nextIdx])
-  }
-
-  const togglePlay = () => {
-    const el = audioRef.current
-    if (!el) return
-    if (el.paused) {
-      el.play().then(() => setPlaying(true)).catch(() => {})
-    } else {
-      el.pause()
-      setPlaying(false)
-    }
   }
 
   const cycleRepeat = () => {
@@ -145,8 +154,8 @@ export function AudioPlayerBar({
         onTimeUpdate={() => setCurrentTime(audioRef.current?.currentTime || 0)}
         onLoadedMetadata={() => setDuration(audioRef.current?.duration || 0)}
         onEnded={() => stepTrack(1, true)}
-        onPause={() => setPlaying(false)}
-        onPlay={() => setPlaying(true)}
+        onPause={() => onPlayingChange(false)}
+        onPlay={() => onPlayingChange(true)}
       />
 
       {/* Ambient Soundscape Popover */}
@@ -318,7 +327,7 @@ export function AudioPlayerBar({
             <div data-testid="player-track-info" className="flex min-w-0 items-center gap-2.5 overflow-hidden">
               <div
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${
-                  playing ? 'animate-spin' : ''
+                  isPlaying ? 'animate-spin' : ''
                 }`}
                 style={{
                   animationDuration: '6s',
@@ -384,12 +393,12 @@ export function AudioPlayerBar({
                 </button>
                 <button
                   type="button"
-                  onClick={togglePlay}
-                  aria-label={playing ? 'Pause' : 'Play'}
+                  onClick={onTogglePlay}
+                  aria-label={isPlaying ? 'Pause' : 'Play'}
                   className="flex h-8 w-8 items-center justify-center rounded-full text-white transition-transform hover:scale-105"
                   style={{ backgroundColor: 'var(--accent)' }}
                 >
-                  {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 ml-0.5" />}
+                  {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 ml-0.5" />}
                 </button>
                 <button
                   type="button"
