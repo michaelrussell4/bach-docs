@@ -1,21 +1,11 @@
 {
   "totalWorks": 1593,
-  "verifiedPerformerLinks": 160,
-  "localScoresCount": 16,
-  "localAudioTracksCount": 80,
-  "worksWithLocalAudio": 68,
+  "verifiedPerformerLinks": 130,
+  "localScoresCount": 67,
+  "localAudioTracksCount": 122,
+  "worksWithLocalAudio": 105,
   "performerRosters": {
     "keyboard": [
-      {
-        "name": "Glenn Gould",
-        "short": "Gould",
-        "slug": "glenn-gould"
-      },
-      {
-        "name": "Arthur Loesser",
-        "short": "Loesser",
-        "slug": "arthur-loesser"
-      },
       {
         "name": "András Schiff",
         "short": "Schiff",
@@ -27,9 +17,29 @@
         "slug": "angela-hewitt"
       },
       {
+        "name": "Gustav Leonhardt",
+        "short": "Leonhardt",
+        "slug": "gustav-leonhardt"
+      },
+      {
+        "name": "Christophe Rousset",
+        "short": "Rousset",
+        "slug": "christophe-rousset"
+      },
+      {
+        "name": "Murray Perahia",
+        "short": "Perahia",
+        "slug": "murray-perahia"
+      },
+      {
         "name": "Rosalyn Tureck",
         "short": "Tureck",
         "slug": "rosalyn-tureck"
+      },
+      {
+        "name": "Trevor Pinnock",
+        "short": "Pinnock",
+        "slug": "trevor-pinnock"
       },
       {
         "name": "Sviatoslav Richter",
@@ -37,9 +47,14 @@
         "slug": "sviatoslav-richter"
       },
       {
-        "name": "Murray Perahia",
-        "short": "Perahia",
-        "slug": "murray-perahia"
+        "name": "Glenn Gould",
+        "short": "Gould",
+        "slug": "glenn-gould"
+      },
+      {
+        "name": "Arthur Loesser",
+        "short": "Loesser",
+        "slug": "arthur-loesser"
       }
     ],
     "organ": [

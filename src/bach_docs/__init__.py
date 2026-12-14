@@ -8,6 +8,7 @@ from pathlib import Path
 from bach_docs.fetch_media import (
     attach_local_audio,
     download_single_audio,
+    fetch_ambience,
     fetch_commons_audio,
     fetch_curated_audio,
     fetch_images,
@@ -39,9 +40,10 @@ def main() -> None:
     sub.add_parser("sync-catalog", help="Scrape and enrich the complete BWV catalog JSON")
     sub.add_parser("fetch-images", help="Download historical portraits, places, and manuscripts")
     p_scores = sub.add_parser("fetch-scores", help="Download public-domain PDF sheet music")
-    p_scores.add_argument("--max", type=int, default=36, help="Max PDF scores to download")
+    p_scores.add_argument("--max", type=int, default=160, help="Max PDF scores to download")
     sub.add_parser("verify-links", help="Verify top performer YouTube links for flagship works")
     sub.add_parser("sync-audio", help="Scan local audio folders and link all valid MP3s in catalog")
+    sub.add_parser("fetch-ambience", help="Download 6 real nature/ambience field recordings")
 
     p_audio = sub.add_parser("fetch-audio", help="Download curated MP3s, Commons recordings, or BWV ranges")
     p_audio.add_argument("--bwv", type=str, help="Specific BWV number (e.g. 'BWV 988')")
@@ -72,6 +74,9 @@ def main() -> None:
     elif args.command == "sync-audio":
         n = sync_local_audio(pub)
         print(f"Synced {n} local MP3 tracks.")
+    elif args.command == "fetch-ambience":
+        n = fetch_ambience(pub)
+        print(f"Ready with {n} ambient field recordings.")
     elif args.command == "fetch-audio":
         if args.bwv and args.performer:
             bwv_norm = args.bwv if args.bwv.upper().startswith("BWV") else f"BWV {args.bwv}"

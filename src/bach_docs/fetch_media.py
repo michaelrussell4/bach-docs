@@ -21,8 +21,10 @@ USER_AGENT = "bach-docs/1.0 (https://github.com/michaelrussell4/bach-docs; educa
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 
 MAX_PDF_BYTES = 10_000_000
+MAX_HARVEST_PDF_BYTES = 4_500_000
+MAX_PDF_REPO_BYTES = 95_000_000
 MAX_MP3_BYTES = 8_500_000
-MAX_AUDIO_REPO_BYTES = 210_000_000
+MAX_AUDIO_REPO_BYTES = 340_000_000
 
 # Flagship works to verify top-5 YouTube performer links and fetch public-domain scores
 FLAGSHIP_BWV = [
@@ -213,63 +215,78 @@ CURATED_IMAGES = [
     },
 ]
 
-# Curated local MP3 showcase queue (<= 8.5 MB each, < 12 min duration)
+# Curated local MP3 showcase queue favoring historically faithful & crisp modern studio recordings
 AUDIO_FETCH_PLAN = [
-    # Glenn Gould
-    {"bwv": "BWV 988", "performer": "Glenn Gould", "query": "Glenn Gould Bach Goldberg Variations BWV 988 Aria 1981"},
-    {"bwv": "BWV 846", "performer": "Glenn Gould", "query": "Glenn Gould Bach Prelude and Fugue in C major BWV 846"},
-    {"bwv": "BWV 849", "performer": "Glenn Gould", "query": "Glenn Gould Bach WTC I C-sharp minor BWV 849"},
-    {"bwv": "BWV 850", "performer": "Glenn Gould", "query": "Glenn Gould Bach WTC I D major BWV 850"},
-    {"bwv": "BWV 851", "performer": "Glenn Gould", "query": "Glenn Gould Bach WTC I D minor BWV 851"},
-    {"bwv": "BWV 853", "performer": "Glenn Gould", "query": "Glenn Gould Bach WTC I E-flat minor BWV 853"},
-    {"bwv": "BWV 855", "performer": "Glenn Gould", "query": "Glenn Gould Bach WTC I E minor BWV 855"},
-    {"bwv": "BWV 772", "performer": "Glenn Gould", "query": "Glenn Gould Bach Two-Part Invention No. 1 BWV 772"},
-    {"bwv": "BWV 775", "performer": "Glenn Gould", "query": "Glenn Gould Bach Two-Part Invention No. 4 BWV 775"},
-    {"bwv": "BWV 779", "performer": "Glenn Gould", "query": "Glenn Gould Bach Two-Part Invention No. 8 BWV 779"},
-    {"bwv": "BWV 784", "performer": "Glenn Gould", "query": "Glenn Gould Bach Two-Part Invention No. 13 BWV 784"},
-    {"bwv": "BWV 825", "performer": "Glenn Gould", "query": "Glenn Gould Bach Partita No. 1 Praeludium BWV 825"},
-    {"bwv": "BWV 816", "performer": "Glenn Gould", "query": "Glenn Gould Bach French Suite No. 5 Allemande BWV 816"},
-    {"bwv": "BWV 971", "performer": "Glenn Gould", "query": "Glenn Gould Bach Italian Concerto BWV 971 I Allegro"},
-    # Arthur Loesser
-    {"bwv": "BWV 847", "performer": "Arthur Loesser", "query": "Arthur Loesser Bach Well-Tempered Clavier C minor BWV 847"},
-    {"bwv": "BWV 816", "performer": "Arthur Loesser", "query": "Arthur Loesser Bach French Suite No. 5 Gigue BWV 816"},
-    {"bwv": "BWV 848", "performer": "Arthur Loesser", "query": "Arthur Loesser Bach Well-Tempered Clavier C-sharp major BWV 848"},
-    {"bwv": "BWV 854", "performer": "Arthur Loesser", "query": "Arthur Loesser Bach Well-Tempered Clavier E major BWV 854"},
-    {"bwv": "BWV 861", "performer": "Arthur Loesser", "query": "Arthur Loesser Bach Well-Tempered Clavier G minor BWV 861"},
-    {"bwv": "BWV 808", "performer": "Arthur Loesser", "query": "Arthur Loesser Bach English Suite No. 3 BWV 808"},
-    {"bwv": "BWV 825", "performer": "Arthur Loesser", "query": "Arthur Loesser Bach Partita No. 1 BWV 825"},
-    # András Schiff
-    {"bwv": "BWV 826", "performer": "András Schiff", "query": "Andras Schiff Bach Partita No. 2 Sinfonia BWV 826"},
-    {"bwv": "BWV 825", "performer": "András Schiff", "query": "Andras Schiff Bach Partita No. 1 BWV 825 Praeludium"},
-    {"bwv": "BWV 827", "performer": "András Schiff", "query": "Andras Schiff Bach Partita No. 3 BWV 827 Fantasia"},
-    {"bwv": "BWV 846", "performer": "András Schiff", "query": "Andras Schiff Bach Well-Tempered Clavier BWV 846"},
-    {"bwv": "BWV 852", "performer": "András Schiff", "query": "Andras Schiff Bach Well-Tempered Clavier D-sharp minor BWV 852"},
-    {"bwv": "BWV 857", "performer": "András Schiff", "query": "Andras Schiff Bach Well-Tempered Clavier F minor BWV 857"},
-    {"bwv": "BWV 807", "performer": "András Schiff", "query": "Andras Schiff Bach English Suite No. 2 Prelude BWV 807"},
-    {"bwv": "BWV 988", "performer": "András Schiff", "query": "Andras Schiff Bach Goldberg Variations Aria BWV 988"},
-    # Angela Hewitt
-    {"bwv": "BWV 971", "performer": "Angela Hewitt", "query": "Angela Hewitt Bach Italian Concerto BWV 971 Allegro"},
+    # French Suites 1-6 (BWV 812-817) - clean modern studio & HIP
+    {"bwv": "BWV 812", "performer": "Angela Hewitt", "query": "Angela Hewitt Bach French Suite No. 1 Allemande BWV 812"},
+    {"bwv": "BWV 813", "performer": "András Schiff", "query": "Andras Schiff Bach French Suite No. 2 Courante BWV 813"},
+    {"bwv": "BWV 814", "performer": "Christophe Rousset", "query": "Christophe Rousset Bach French Suite No. 3 BWV 814"},
+    {"bwv": "BWV 815", "performer": "Murray Perahia", "query": "Murray Perahia Bach French Suite No. 4 BWV 815"},
+    {"bwv": "BWV 816", "performer": "Angela Hewitt", "query": "Angela Hewitt Bach French Suite No. 5 Gigue BWV 816"},
+    {"bwv": "BWV 816", "performer": "Christophe Rousset", "query": "Christophe Rousset Bach French Suite No. 5 Gavotte BWV 816"},
     {"bwv": "BWV 817", "performer": "Angela Hewitt", "query": "Angela Hewitt Bach French Suite No. 6 BWV 817"},
-    {"bwv": "BWV 847", "performer": "Angela Hewitt", "query": "Angela Hewitt Bach Prelude and Fugue C minor BWV 847"},
-    {"bwv": "BWV 856", "performer": "Angela Hewitt", "query": "Angela Hewitt Bach Well-Tempered Clavier F major BWV 856"},
-    {"bwv": "BWV 860", "performer": "Angela Hewitt", "query": "Angela Hewitt Bach Well-Tempered Clavier G major BWV 860"},
+    # English Suites 1-6 (BWV 806-811)
+    {"bwv": "BWV 806", "performer": "Murray Perahia", "query": "Murray Perahia Bach English Suite No. 1 Prelude BWV 806"},
+    {"bwv": "BWV 807", "performer": "András Schiff", "query": "Andras Schiff Bach English Suite No. 2 Prelude BWV 807"},
+    {"bwv": "BWV 808", "performer": "Murray Perahia", "query": "Murray Perahia Bach English Suite No. 3 Gavotte BWV 808"},
+    {"bwv": "BWV 809", "performer": "Gustav Leonhardt", "query": "Gustav Leonhardt Bach English Suite No. 4 BWV 809"},
+    {"bwv": "BWV 810", "performer": "Christophe Rousset", "query": "Christophe Rousset Bach English Suite No. 5 BWV 810"},
+    {"bwv": "BWV 811", "performer": "András Schiff", "query": "Andras Schiff Bach English Suite No. 6 Prelude BWV 811"},
+    # Keyboard Partitas 1-6 (BWV 825-830)
+    {"bwv": "BWV 825", "performer": "Murray Perahia", "query": "Murray Perahia Bach Partita No. 1 Praeludium BWV 825"},
+    {"bwv": "BWV 825", "performer": "András Schiff", "query": "Andras Schiff Bach Partita No. 1 BWV 825 Praeludium"},
+    {"bwv": "BWV 826", "performer": "András Schiff", "query": "Andras Schiff Bach Partita No. 2 Sinfonia BWV 826"},
+    {"bwv": "BWV 827", "performer": "András Schiff", "query": "Andras Schiff Bach Partita No. 3 BWV 827 Fantasia"},
     {"bwv": "BWV 828", "performer": "Angela Hewitt", "query": "Angela Hewitt Bach Partita No. 4 Ouverture BWV 828"},
-    {"bwv": "BWV 903", "performer": "Angela Hewitt", "query": "Angela Hewitt Bach Chromatic Fantasia and Fugue BWV 903"},
-    # Rosalyn Tureck
-    {"bwv": "BWV 903", "performer": "Rosalyn Tureck", "query": "Rosalyn Tureck Bach Chromatic Fantasia BWV 903"},
-    {"bwv": "BWV 988", "performer": "Rosalyn Tureck", "query": "Rosalyn Tureck Bach Goldberg Variations Aria BWV 988"},
-    {"bwv": "BWV 846", "performer": "Rosalyn Tureck", "query": "Rosalyn Tureck Bach Prelude and Fugue C major BWV 846"},
-    {"bwv": "BWV 826", "performer": "Rosalyn Tureck", "query": "Rosalyn Tureck Bach Partita No. 2 BWV 826"},
+    {"bwv": "BWV 829", "performer": "Trevor Pinnock", "query": "Trevor Pinnock Bach Partita No. 5 Praeambulum BWV 829"},
+    {"bwv": "BWV 830", "performer": "Murray Perahia", "query": "Murray Perahia Bach Partita No. 6 Toccata BWV 830"},
+    # Inventions & Sinfonias (BWV 772-801)
+    {"bwv": "BWV 772", "performer": "András Schiff", "query": "Andras Schiff Bach Invention No. 1 BWV 772"},
+    {"bwv": "BWV 775", "performer": "Angela Hewitt", "query": "Angela Hewitt Bach Invention No. 4 BWV 775"},
+    {"bwv": "BWV 779", "performer": "András Schiff", "query": "Andras Schiff Bach Invention No. 8 BWV 779"},
+    {"bwv": "BWV 784", "performer": "Christophe Rousset", "query": "Christophe Rousset Bach Invention No. 13 BWV 784"},
     {"bwv": "BWV 787", "performer": "Rosalyn Tureck", "query": "Rosalyn Tureck Bach Sinfonia No. 1 BWV 787"},
-    # Solo Cello (Yo-Yo Ma, Casals, Rostropovich, Fournier, Queyras)
+    {"bwv": "BWV 795", "performer": "András Schiff", "query": "Andras Schiff Bach Sinfonia No. 9 F minor BWV 795"},
+    # Well-Tempered Clavier Book I & II (Schiff, Hewitt, Leonhardt, Rousset, Richter)
+    {"bwv": "BWV 846", "performer": "András Schiff", "query": "Andras Schiff Bach Well-Tempered Clavier BWV 846"},
+    {"bwv": "BWV 846", "performer": "Rosalyn Tureck", "query": "Rosalyn Tureck Bach Prelude and Fugue C major BWV 846"},
+    {"bwv": "BWV 846", "performer": "Glenn Gould", "query": "Glenn Gould Bach Prelude and Fugue in C major BWV 846"},
+    {"bwv": "BWV 847", "performer": "Angela Hewitt", "query": "Angela Hewitt Bach Prelude and Fugue C minor BWV 847"},
+    {"bwv": "BWV 848", "performer": "András Schiff", "query": "Andras Schiff Bach WTC I C-sharp major BWV 848"},
+    {"bwv": "BWV 849", "performer": "Sviatoslav Richter", "query": "Sviatoslav Richter Bach WTC I C-sharp minor BWV 849"},
+    {"bwv": "BWV 850", "performer": "Angela Hewitt", "query": "Angela Hewitt Bach WTC I D major BWV 850"},
+    {"bwv": "BWV 851", "performer": "András Schiff", "query": "Andras Schiff Bach WTC I D minor BWV 851"},
+    {"bwv": "BWV 852", "performer": "András Schiff", "query": "Andras Schiff Bach Well-Tempered Clavier D-sharp minor BWV 852"},
+    {"bwv": "BWV 853", "performer": "Gustav Leonhardt", "query": "Gustav Leonhardt Bach WTC I E-flat minor BWV 853"},
+    {"bwv": "BWV 854", "performer": "Angela Hewitt", "query": "Angela Hewitt Bach WTC I E major BWV 854"},
+    {"bwv": "BWV 855", "performer": "András Schiff", "query": "Andras Schiff Bach WTC I E minor BWV 855"},
+    {"bwv": "BWV 856", "performer": "Angela Hewitt", "query": "Angela Hewitt Bach Well-Tempered Clavier F major BWV 856"},
+    {"bwv": "BWV 857", "performer": "András Schiff", "query": "Andras Schiff Bach Well-Tempered Clavier F minor BWV 857"},
+    {"bwv": "BWV 860", "performer": "Angela Hewitt", "query": "Angela Hewitt Bach Well-Tempered Clavier G major BWV 860"},
+    {"bwv": "BWV 861", "performer": "Sviatoslav Richter", "query": "Sviatoslav Richter Bach WTC I G minor BWV 861"},
+    {"bwv": "BWV 867", "performer": "András Schiff", "query": "Andras Schiff Bach WTC I B-flat minor BWV 867"},
+    {"bwv": "BWV 869", "performer": "Gustav Leonhardt", "query": "Gustav Leonhardt Bach WTC I B minor BWV 869"},
+    {"bwv": "BWV 870", "performer": "Angela Hewitt", "query": "Angela Hewitt Bach WTC II C major BWV 870"},
+    {"bwv": "BWV 881", "performer": "András Schiff", "query": "Andras Schiff Bach WTC II F minor BWV 881"},
+    # Goldberg, Italian Concerto, French Overture, Chromatic Fantasia
+    {"bwv": "BWV 988", "performer": "András Schiff", "query": "Andras Schiff Bach Goldberg Variations Aria BWV 988"},
+    {"bwv": "BWV 988", "performer": "Gustav Leonhardt", "query": "Gustav Leonhardt Bach Goldberg Variations Aria BWV 988"},
+    {"bwv": "BWV 988", "performer": "Rosalyn Tureck", "query": "Rosalyn Tureck Bach Goldberg Variations Aria BWV 988"},
+    {"bwv": "BWV 988", "performer": "Glenn Gould", "query": "Glenn Gould Bach Goldberg Variations BWV 988 Aria 1981"},
+    {"bwv": "BWV 971", "performer": "Angela Hewitt", "query": "Angela Hewitt Bach Italian Concerto BWV 971 Allegro"},
+    {"bwv": "BWV 971", "performer": "Christophe Rousset", "query": "Christophe Rousset Bach Italian Concerto BWV 971"},
+    {"bwv": "BWV 831", "performer": "Gustav Leonhardt", "query": "Gustav Leonhardt Bach French Overture BWV 831"},
+    {"bwv": "BWV 903", "performer": "Angela Hewitt", "query": "Angela Hewitt Bach Chromatic Fantasia and Fugue BWV 903"},
+    {"bwv": "BWV 903", "performer": "Rosalyn Tureck", "query": "Rosalyn Tureck Bach Chromatic Fantasia BWV 903"},
+    # Solo Cello (Yo-Yo Ma, Casals, Rostropovich, Fournier, Queyras, Bylsma)
     {"bwv": "BWV 1007", "performer": "Yo-Yo Ma", "query": "Yo-Yo Ma Bach Cello Suite No. 1 Prelude BWV 1007"},
+    {"bwv": "BWV 1007", "performer": "Jean-Guihen Queyras", "query": "Jean-Guihen Queyras Bach Cello Suite 1 Prelude BWV 1007"},
     {"bwv": "BWV 1008", "performer": "Pablo Casals", "query": "Pablo Casals Bach Cello Suite No. 2 Prelude BWV 1008"},
     {"bwv": "BWV 1009", "performer": "Pablo Casals", "query": "Pablo Casals Bach Cello Suite No. 3 Bourree BWV 1009"},
     {"bwv": "BWV 1010", "performer": "Yo-Yo Ma", "query": "Yo-Yo Ma Bach Cello Suite No. 4 Prelude BWV 1010"},
     {"bwv": "BWV 1011", "performer": "Mstislav Rostropovich", "query": "Rostropovich Bach Cello Suite No. 5 Sarabande BWV 1011"},
     {"bwv": "BWV 1012", "performer": "Yo-Yo Ma", "query": "Yo-Yo Ma Bach Cello Suite No. 6 Prelude BWV 1012"},
-    {"bwv": "BWV 1007", "performer": "Jean-Guihen Queyras", "query": "Jean-Guihen Queyras Bach Cello Suite 1 Prelude BWV 1007"},
-    # Solo Violin & Violin Concertos (Hilary Hahn, Milstein, Grumiaux, Perlman)
+    # Solo Violin & Violin Concertos
     {"bwv": "BWV 1001", "performer": "Hilary Hahn", "query": "Hilary Hahn Bach Violin Sonata No. 1 Adagio BWV 1001"},
     {"bwv": "BWV 1002", "performer": "Nathan Milstein", "query": "Nathan Milstein Bach Violin Partita No. 1 Sarabande BWV 1002"},
     {"bwv": "BWV 1003", "performer": "Arthur Grumiaux", "query": "Arthur Grumiaux Bach Violin Sonata No. 2 Andante BWV 1003"},
@@ -301,7 +318,7 @@ AUDIO_FETCH_PLAN = [
     {"bwv": "BWV 1050", "performer": "Café Zimmermann", "query": "Cafe Zimmermann Bach Brandenburg Concerto No. 5 Allegro BWV 1050"},
     {"bwv": "BWV 1051", "performer": "Netherlands Bach Society", "query": "Netherlands Bach Society Brandenburg Concerto No. 6 BWV 1051"},
     {"bwv": "BWV 1052", "performer": "Trevor Pinnock", "query": "Trevor Pinnock Bach Harpsichord Concerto D minor BWV 1052 I"},
-    {"bwv": "BWV 1056", "performer": "Café Zimmermann", "query": "Cafe Zimmermann Bach Harpsichord Concerto F minor BWV 1056 Largo"},
+    {"bwv": "BWV 1056", "performer": "Murray Perahia", "query": "Murray Perahia Bach Piano Concerto F minor BWV 1056 Largo"},
     {"bwv": "BWV 1066", "performer": "Trevor Pinnock", "query": "Trevor Pinnock Bach Orchestral Suite No. 1 Gavotte BWV 1066"},
     {"bwv": "BWV 1067", "performer": "Freiburger Barockorchester", "query": "Freiburger Barockorchester Bach Badinerie BWV 1067"},
     {"bwv": "BWV 1068", "performer": "Trevor Pinnock", "query": "Trevor Pinnock Bach Air on the G String BWV 1068"},
@@ -318,11 +335,50 @@ AUDIO_FETCH_PLAN = [
     {"bwv": "BWV 227", "performer": "John Eliot Gardiner", "query": "John Eliot Gardiner Bach Jesu meine Freude BWV 227"},
     {"bwv": "BWV 232", "performer": "John Eliot Gardiner", "query": "John Eliot Gardiner Bach Mass in B minor Dona nobis pacem BWV 232"},
     {"bwv": "BWV 243", "performer": "John Eliot Gardiner", "query": "John Eliot Gardiner Bach Magnificat BWV 243"},
-    {"bwv": "BWV 244", "performer": "Masaaki Suzuki", "query": "Masaaki Suzuki Bach Erbarme dich BWV 244"},
+    {"bwv": "BWV 244", "performer": "Philippe Herreweghe", "query": "Philippe Herreweghe Bach St Matthew Passion Erbarme dich BWV 244"},
     {"bwv": "BWV 245", "performer": "John Eliot Gardiner", "query": "John Eliot Gardiner Bach St John Passion Ruht wohl BWV 245"},
     {"bwv": "BWV 248", "performer": "John Eliot Gardiner", "query": "John Eliot Gardiner Bach Christmas Oratorio Jauchzet frohlocket BWV 248"},
     {"bwv": "BWV 1079", "performer": "Netherlands Bach Society", "query": "Netherlands Bach Society Musical Offering Ricercar a 3 BWV 1079"},
     {"bwv": "BWV 1080", "performer": "Netherlands Bach Society", "query": "Netherlands Bach Society Art of Fugue Contrapunctus 1 BWV 1080"},
+]
+
+AMBIENCE_SOURCES = [
+    {
+        "id": "rain",
+        "filename": "rain.mp3",
+        "commonsQuery": "filetype:audio rain woods OR heavy rain",
+        "ytQuery": "gentle rain sound effect 5 minutes",
+    },
+    {
+        "id": "birds",
+        "filename": "birds.mp3",
+        "commonsQuery": "filetype:audio birdsong morning woods",
+        "ytQuery": "morning birds chirping forest sound effect 5 minutes",
+    },
+    {
+        "id": "fireplace",
+        "filename": "fireplace.mp3",
+        "commonsQuery": "filetype:audio fire crackling",
+        "ytQuery": "crackling wood fireplace sound effect 5 minutes",
+    },
+    {
+        "id": "stream",
+        "filename": "stream.mp3",
+        "commonsQuery": "filetype:audio brook OR stream water",
+        "ytQuery": "babbling brook forest stream sound effect 5 minutes",
+    },
+    {
+        "id": "wind",
+        "filename": "wind.mp3",
+        "commonsQuery": "filetype:audio wind forest OR leaves",
+        "ytQuery": "wind blowing through trees leaves sound effect 5 minutes",
+    },
+    {
+        "id": "brown-noise",
+        "filename": "brown-noise.mp3",
+        "commonsQuery": "",
+        "ytQuery": "brown noise 5 minutes sleep",
+    },
 ]
 
 
@@ -437,56 +493,74 @@ def fetch_images(public_dir: Path) -> list[dict[str, Any]]:
     return gallery
 
 
-def fetch_scores(public_dir: Path, max_scores: int = 36) -> int:
-    """Download clean public-domain Bach score PDFs from Wikimedia Commons (<= 10 MB each)."""
+def fetch_scores(public_dir: Path, max_scores: int = 160) -> int:
+    """Harvest 100+ clean public-domain Bach score PDFs from Wikimedia Commons."""
     data_dir = public_dir / "data"
     scores_dir = public_dir / "media" / "scores"
     scores_dir.mkdir(parents=True, exist_ok=True)
     works = load_catalog(data_dir)
-    by_bwv = {w["bwv"]: w for w in works}
+    for w in works:
+        w["localScorePath"] = None
+        w["localScoreSource"] = None
 
     downloaded = 0
     total_bytes = 0
 
-    with httpx.Client(timeout=45.0, headers={"User-Agent": USER_AGENT}, follow_redirects=True) as client:
-        for bwv in FLAGSHIP_BWV:
-            if downloaded >= max_scores or total_bytes > 55_000_000:
-                break
-            work = by_bwv.get(bwv)
-            if not work:
-                continue
-            fname = f"{bwv_folder_name(bwv)}.pdf"
-            dest = scores_dir / fname
-            if dest.exists() and dest.stat().st_size > 2000:
-                work["localScorePath"] = f"./media/scores/{fname}"
-                work["localScoreSource"] = "Wikimedia Commons / IMSLP Public Domain"
-                downloaded += 1
-                total_bytes += dest.stat().st_size
-                continue
+    # First register any existing valid PDFs on disk
+    for pdf_path in sorted(scores_dir.glob("*.pdf")):
+        if pdf_path.stat().st_size < 2000:
+            pdf_path.unlink(missing_ok=True)
+            continue
+        m = re.match(r"BWV-0*(\d+[a-zA-Z]?)", pdf_path.stem)
+        if not m:
+            continue
+        work = resolve_work_by_bwv(works, f"BWV {m.group(1)}")
+        if work:
+            work["localScorePath"] = f"./media/scores/{pdf_path.name}"
+            work["localScoreSource"] = "Wikimedia Commons / IMSLP Public Domain"
+            downloaded += 1
+            total_bytes += pdf_path.stat().st_size
 
-            bwv_num = re.search(r"(\d+)", bwv).group(1)  # type: ignore[union-attr]
-            # Search Wikimedia Commons for PDF files mentioning Bach and BWV number
-            try:
-                hits = []
-                for q_str in (f"filetype:pdf Bach BWV {bwv_num}", f"filetype:pdf BWV {bwv_num}"):
+    with httpx.Client(timeout=45.0, headers={"User-Agent": USER_AGENT}, follow_redirects=True) as client:
+        # Paginate Wikimedia Commons PDF search results (up to 550 PDFs)
+        candidates: list[dict[str, Any]] = []
+        seen_titles: set[str] = set()
+        for query in ("filetype:pdf Bach BWV", "filetype:pdf Johann Sebastian Bach"):
+            for offset in range(0, 450, 50):
+                if len(candidates) >= 500:
+                    break
+                try:
                     sr = client.get(
                         COMMONS_API,
                         params={
                             "action": "query",
                             "list": "search",
-                            "srsearch": q_str,
+                            "srsearch": query,
                             "srnamespace": "6",
-                            "srlimit": "10",
+                            "srlimit": "50",
+                            "sroffset": str(offset),
                             "format": "json",
                         },
                     )
                     sr.raise_for_status()
                     hits = sr.json().get("query", {}).get("search", [])
-                    if hits:
+                    if not hits:
                         break
-                if not hits:
-                    continue
-                titles = "|".join(h["title"] for h in hits)
+                    for h in hits:
+                        if h["title"] not in seen_titles:
+                            seen_titles.add(h["title"])
+                            candidates.append(h)
+                    time.sleep(0.25)
+                except Exception:
+                    break
+
+        # Batch resolve imageinfo in chunks of 40 titles
+        for idx in range(0, len(candidates), 40):
+            if downloaded >= max_scores or total_bytes >= MAX_PDF_REPO_BYTES:
+                break
+            chunk = candidates[idx : idx + 40]
+            titles = "|".join(h["title"] for h in chunk)
+            try:
                 info_resp = client.get(
                     COMMONS_API,
                     params={
@@ -499,36 +573,55 @@ def fetch_scores(public_dir: Path, max_scores: int = 36) -> int:
                 )
                 info_resp.raise_for_status()
                 pages = info_resp.json().get("query", {}).get("pages", {}).values()
-                chosen = None
-                for p in pages:
-                    t = p.get("title", "")
-                    tl = t.lower()
-                    if not re.search(rf"(?:bwv[\s_-]*0*{re.escape(bwv_num)}\b)", tl):
-                        continue
-                    ii = (p.get("imageinfo") or [{}])[0]
-                    sz = ii.get("size", 0)
-                    if 5000 <= sz <= MAX_PDF_BYTES and ii.get("url"):
-                        chosen = (t, ii["url"], sz)
-                        break
-                if not chosen:
+            except Exception:
+                continue
+
+            for p in pages:
+                if downloaded >= max_scores or total_bytes >= MAX_PDF_REPO_BYTES:
+                    break
+                t = p.get("title", "")
+                tl = t.lower()
+                if "bach" not in tl and "bwv" not in tl:
+                    continue
+                m = re.search(r"bwv[\s_-]*0*(\d+[a-z]?)", tl)
+                if not m:
+                    continue
+                bwv_num = m.group(1)
+                work = resolve_work_by_bwv(works, f"BWV {bwv_num}")
+                if not work or work.get("localScorePath"):
+                    continue
+                ii = (p.get("imageinfo") or [{}])[0]
+                sz = ii.get("size", 0)
+                url = ii.get("url")
+                if not url or not (5000 <= sz <= MAX_HARVEST_PDF_BYTES):
+                    continue
+                if total_bytes + sz > MAX_PDF_REPO_BYTES:
                     continue
 
-                time.sleep(0.4)
-                pdf_resp = client.get(chosen[1])
-                pdf_resp.raise_for_status()
-                if not pdf_resp.content.startswith(b"%PDF-"):
-                    continue
-                if len(pdf_resp.content) > MAX_PDF_BYTES:
-                    continue
-                dest.write_bytes(pdf_resp.content)
-                total_bytes += len(pdf_resp.content)
-                downloaded += 1
-                work["localScorePath"] = f"./media/scores/{fname}"
-                work["localScoreSource"] = f"Wikimedia Commons ({chosen[0].replace('File:', '')})"
-                print(f"[scores] Saved {fname} ({len(pdf_resp.content) // 1024} KB)")
-            except Exception as exc:
-                print(f"[scores] Error for {bwv}: {exc}")
-            time.sleep(0.35)
+                fname = f"{bwv_folder_name(work['bwv'])}.pdf"
+                dest = scores_dir / fname
+                for attempt in range(3):
+                    try:
+                        time.sleep(1.3 + attempt * 4.0)
+                        pdf_resp = client.get(url)
+                        if pdf_resp.status_code == 429:
+                            retry_after = float(pdf_resp.headers.get("Retry-After", "6"))
+                            print(f"[scores] Rate-limited (429) on {work['bwv']}, sleeping {retry_after}s...")
+                            time.sleep(retry_after)
+                            continue
+                        pdf_resp.raise_for_status()
+                        if not pdf_resp.content.startswith(b"%PDF-") or len(pdf_resp.content) > MAX_HARVEST_PDF_BYTES:
+                            break
+                        dest.write_bytes(pdf_resp.content)
+                        total_bytes += len(pdf_resp.content)
+                        downloaded += 1
+                        work["localScorePath"] = f"./media/scores/{fname}"
+                        work["localScoreSource"] = f"Wikimedia Commons ({t.replace('File:', '')})"
+                        print(f"[scores] Saved {fname} ({len(pdf_resp.content) // 1024} KB) [{downloaded}]")
+                        break
+                    except Exception as exc:
+                        if attempt == 2:
+                            print(f"[scores] Error for {work['bwv']}: {exc}")
 
     save_catalog(data_dir, works)
     print(f"[scores] Total local PDFs: {downloaded} ({total_bytes / (1024*1024):.1f} MB)")
@@ -898,34 +991,196 @@ def fetch_commons_audio(public_dir: Path, max_tracks: int = 25) -> int:
 
 
 def fetch_curated_audio(public_dir: Path, performer_filter: str | None = None) -> int:
-    """Download the curated local MP3 collection and attach paths to bwv_catalog.json."""
+    """Download the curated local MP3 collection in parallel and attach to bwv_catalog.json."""
     data_dir = public_dir / "data"
     works = load_catalog(data_dir)
 
     audio_root = public_dir / "media" / "audio"
     existing_bytes = sum(p.stat().st_size for p in audio_root.rglob("*.mp3")) if audio_root.exists() else 0
 
-    count = 0
-    total_bytes = existing_bytes
-    for item in AUDIO_FETCH_PLAN:
-        if performer_filter and performer_filter.lower() not in item["performer"].lower():
-            continue
-        if total_bytes > MAX_AUDIO_REPO_BYTES:
-            print(f"[audio] Reached {MAX_AUDIO_REPO_BYTES // (1024*1024)} MB repo audio budget, stopping.")
-            break
-        res = download_single_audio(item["bwv"], item["performer"], item["query"], public_dir)
-        if not res:
-            continue
-        if res["path"] not in {a.get("path") for w in works for a in w.get("localAudio", [])}:
-            total_bytes += res["sizeBytes"]
-        count += 1
-        w = resolve_work_by_bwv(works, item["bwv"])
-        if w:
-            attach_local_audio(w, res)
+    items = [
+        item
+        for item in AUDIO_FETCH_PLAN
+        if not (performer_filter and performer_filter.lower() not in item["performer"].lower())
+    ]
 
-    save_catalog(data_dir, works)
-    print(f"[audio] Total curated MP3s active: {count} ({total_bytes / (1024*1024):.1f} MB total audio)")
+    total_bytes = existing_bytes
+    count = 0
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        futures = {
+            pool.submit(
+                download_single_audio, item["bwv"], item["performer"], item["query"], public_dir
+            ): item
+            for item in items
+        }
+        for fut in as_completed(futures):
+            item = futures[fut]
+            res = fut.result()
+            if not res:
+                continue
+            if total_bytes > MAX_AUDIO_REPO_BYTES:
+                continue
+            total_bytes += res["sizeBytes"]
+            count += 1
+            w = resolve_work_by_bwv(works, item["bwv"])
+            if w:
+                attach_local_audio(w, res)
+
+    sync_local_audio(public_dir)
+    print(f"[audio] Total curated MP3s processed: {count}")
     return count
+
+
+def fetch_ambience(public_dir: Path) -> int:
+    """Fetch 6 real stereo nature/ambience field recordings and process seamless 60s loops."""
+    amb_dir = public_dir / "media" / "ambience"
+    amb_dir.mkdir(parents=True, exist_ok=True)
+    saved = 0
+
+    with httpx.Client(timeout=45.0, headers={"User-Agent": USER_AGENT}, follow_redirects=True) as client:
+        for item in AMBIENCE_SOURCES:
+            dest = amb_dir / item["filename"]
+            if dest.exists() and dest.stat().st_size > 100_000:
+                saved += 1
+                continue
+
+            raw_tmp = amb_dir / f"_raw_{item['id']}.mp3"
+            got_raw = False
+
+            # 1) Try Wikimedia Commons real field recording first when specified
+            if item["commonsQuery"]:
+                try:
+                    sr = client.get(
+                        COMMONS_API,
+                        params={
+                            "action": "query",
+                            "list": "search",
+                            "srsearch": item["commonsQuery"],
+                            "srnamespace": "6",
+                            "srlimit": "8",
+                            "format": "json",
+                        },
+                    )
+                    sr.raise_for_status()
+                    hits = sr.json().get("query", {}).get("search", [])
+                    if hits:
+                        titles = "|".join(h["title"] for h in hits)
+                        ir = client.get(
+                            COMMONS_API,
+                            params={
+                                "action": "query",
+                                "titles": titles,
+                                "prop": "imageinfo",
+                                "iiprop": "url|size",
+                                "format": "json",
+                            },
+                        )
+                        ir.raise_for_status()
+                        for p in ir.json().get("query", {}).get("pages", {}).values():
+                            t = p.get("title", "").lower()
+                            if not (t.endswith(".mp3") or t.endswith(".ogg") or t.endswith(".oga") or t.endswith(".wav")):
+                                continue
+                            ii = (p.get("imageinfo") or [{}])[0]
+                            sz = ii.get("size", 0)
+                            if 300_000 <= sz <= 25_000_000 and ii.get("url"):
+                                time.sleep(0.35)
+                                resp = client.get(ii["url"])
+                                resp.raise_for_status()
+                                ext = "." + t.rsplit(".", 1)[-1]
+                                dl_tmp = amb_dir / f"_dl_{item['id']}{ext}"
+                                dl_tmp.write_bytes(resp.content)
+                                # Convert to standard stereo wav/mp3 for slicing
+                                conv = subprocess.run(
+                                    ["ffmpeg", "-y", "-i", str(dl_tmp), "-t", "90", "-ar", "44100", "-ac", "2", "-b:a", "160k", str(raw_tmp)],
+                                    capture_output=True,
+                                    timeout=60,
+                                )
+                                dl_tmp.unlink(missing_ok=True)
+                                if conv.returncode == 0 and raw_tmp.exists():
+                                    got_raw = True
+                                    break
+                except Exception:
+                    pass
+
+            # 2) Fallback: fetch 65s nature sound slice via yt-dlp --download-sections
+            if not got_raw:
+                ff_dir = find_ffmpeg_dir()
+                out_tmpl = str(amb_dir / f"_raw_{item['id']}.%(ext)s")
+                cands = _search_yt_candidates(item["ytQuery"], limit=5)
+                urls = [c["url"] for c in cands] or [f"ytsearch1:{item['ytQuery']}"]
+                for u in urls:
+                    cmd = [
+                        *_ytdlp_prefix(),
+                        u,
+                        "-x",
+                        "--audio-format",
+                        "mp3",
+                        "--audio-quality",
+                        "160K",
+                        "--download-sections",
+                        "*0:15-1:20",
+                        "--no-playlist",
+                        "--no-warnings",
+                        "-o",
+                        out_tmpl,
+                    ]
+                    if ff_dir:
+                        cmd.extend(["--ffmpeg-location", ff_dir])
+                    try:
+                        proc = subprocess.run(cmd, capture_output=True, timeout=90)
+                        if proc.returncode == 0 and raw_tmp.exists() and raw_tmp.stat().st_size > 100_000:
+                            got_raw = True
+                            break
+                    except Exception:
+                        pass
+
+            if not got_raw or not raw_tmp.exists():
+                print(f"[ambience] Could not fetch {item['id']}")
+                continue
+
+            # Create a seamless 60s crossfaded loop using ffmpeg
+            try:
+                # Probe duration
+                p_dur = subprocess.run(
+                    ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(raw_tmp)],
+                    capture_output=True,
+                    text=True,
+                    timeout=10,
+                )
+                dur = float(p_dur.stdout.strip()) if p_dur.returncode == 0 and p_dur.stdout.strip() else 60.0
+                start_s = 12.0 if dur > 80 else 2.0
+                seg_len = min(64.0, max(20.0, dur - start_s - 2.0))
+                if seg_len >= 24.0:
+                    half = seg_len - 4.0
+                    # Split into [start..start+half] and [start+half..start+seg_len] and crossfade tail->head
+                    filter_complex = (
+                        f"[0:a]atrim={start_s}:{start_s + 4.0},asetpts=PTS-STARTPTS[head];"
+                        f"[0:a]atrim={start_s + 4.0}:{start_s + half + 4.0},asetpts=PTS-STARTPTS[body];"
+                        f"[body][head]acrossfade=d=4:c1=tri:c2=tri,loudnorm=I=-20:TP=-2:LRA=7[out]"
+                    )
+                    proc = subprocess.run(
+                        ["ffmpeg", "-y", "-i", str(raw_tmp), "-filter_complex", filter_complex, "-map", "[out]", "-b:a", "128k", str(dest)],
+                        capture_output=True,
+                        timeout=60,
+                    )
+                else:
+                    proc = subprocess.run(
+                        ["ffmpeg", "-y", "-i", str(raw_tmp), "-af", "loudnorm=I=-20:TP=-2:LRA=7", "-b:a", "128k", str(dest)],
+                        capture_output=True,
+                        timeout=60,
+                    )
+                raw_tmp.unlink(missing_ok=True)
+                if proc.returncode == 0 and dest.exists() and dest.stat().st_size > 100_000:
+                    saved += 1
+                    print(f"[ambience] Saved {dest.name} ({dest.stat().st_size // 1024} KB)")
+                else:
+                    dest.unlink(missing_ok=True)
+            except Exception as exc:
+                raw_tmp.unlink(missing_ok=True)
+                print(f"[ambience] Processing failed for {item['id']}: {exc}")
+
+    print(f"[ambience] Ready with {saved}/6 real ambient field recordings.")
+    return saved
 
 
 def sync_local_audio(public_dir: Path) -> int:

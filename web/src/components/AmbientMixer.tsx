@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Bird, CloudRain, Flame, Volume2, Waves, Wind } from 'lucide-react'
+import { Bird, CloudRain, Droplets, Flame, Volume2, Waves, Wind } from 'lucide-react'
 import {
   AMBIENT_PRESETS,
   ambientEngine,
@@ -14,9 +14,10 @@ interface AmbientMixerProps {
 const CHANNEL_ICONS: Record<AmbientChannelId, typeof CloudRain> = {
   rain: CloudRain,
   birds: Bird,
-  pinkNoise: Waves,
+  fireplace: Flame,
+  stream: Droplets,
   wind: Wind,
-  vinyl: Flame,
+  brownNoise: Waves,
 }
 
 export function AmbientMixer({ compact = false }: AmbientMixerProps) {
@@ -30,11 +31,11 @@ export function AmbientMixer({ compact = false }: AmbientMixerProps) {
 
   return (
     <div className={compact ? 'space-y-3' : 'space-y-5'}>
-      {/* Presets */}
+      {/* Presets + Master */}
       <div>
-        <div className="mb-2 flex items-center justify-between">
-          <span className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
-            Atmosphere Presets
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+            Real Field Recordings
           </span>
           <label className="flex items-center gap-1.5 text-[11px] font-semibold">
             <Volume2 className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
@@ -71,7 +72,7 @@ export function AmbientMixer({ compact = false }: AmbientMixerProps) {
       </div>
 
       {/* Channels */}
-      <div className={compact ? 'space-y-2' : 'grid gap-3 sm:grid-cols-2'}>
+      <div className={compact ? 'grid grid-cols-1 gap-2' : 'grid gap-3 sm:grid-cols-2'}>
         {channels.map((ch) => {
           const Icon = CHANNEL_ICONS[ch.id]
           return (

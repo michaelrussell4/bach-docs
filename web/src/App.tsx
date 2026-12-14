@@ -44,6 +44,7 @@ export function App() {
   const [activeTrack, setActiveTrack] = useState<ActiveTrack | null>(null)
   const [customPlaylist, setCustomPlaylist] = useState<ActiveTrack[] | null>(null)
   const [playlistLabel, setPlaylistLabel] = useState<string>('All Hosted Bach (BWV Order)')
+  const [toastMsg, setToastMsg] = useState<string | null>(null)
 
   const [userRatings, setUserRatings] = useState<Record<string, UserRating>>(() => {
     try {
@@ -143,9 +144,79 @@ export function App() {
 
   const handleStartPlaylist = (tracks: ActiveTrack[], label: string, startTrack?: ActiveTrack) => {
     if (!tracks.length) return
-    setCustomPlaylist(tracks)
+    setCustomPlaylist([...tracks])
     setPlaylistLabel(label)
     setActiveTrack(startTrack || tracks[0])
+  }
+
+  const showToast = (msg: string) => {
+    setToastMsg(msg)
+    setTimeout(() => setToastMsg(null), 2200)
+  }
+
+  const handleAddToQueue = (t: ActiveTrack) => {
+    setCustomPlaylist((prev) => {
+      const base = prev ? [...prev] : [...audioTracks]
+      const exists = base.some(
+        (x) => x.work.id === t.work.id && x.track.path === t.track.path
+      )
+      if (!exists) base.push(t)
+      return base
+    })
+    if (!activeTrack) {
+      setActiveTrack(t)
+      setPlaylistLabel('Custom Queue')
+    }
+    showToast(`Added ${t.work.bwv} (${t.track.performer}) to queue`)
+  }
+
+  const handleRemoveFromQueue = (index: number) => {
+    setCustomPlaylist((prev) => {
+      const base = prev ? [...prev] : [...audioTracks]
+      if (index < 0 || index >= base.length) return base
+      const [removed] = base.splice(index, 1)
+      if (
+        activeTrack &&
+        removed &&
+        removed.work.id === activeTrack.work.id &&
+        removed.track.path === activeTrack.track.path
+      ) {
+        setActiveTrack(base[Math.min(index, base.length - 1)] || null)
+      }
+      return base
+    })
+  }
+
+  const handleReorderQueue = (fromIndex: number, toIndex: number) => {
+    setCustomPlaylist((prev) => {
+      const base = prev ? [...prev] : [...audioTracks]
+      if (
+        fromIndex < 0 ||
+        toIndex < 0 ||
+        fromIndex >= base.length ||
+        toIndex >= base.length ||
+        fromIndex === toIndex
+      ) {
+        return base
+      }
+      const [moved] = base.splice(fromIndex, 1)
+      base.splice(toIndex, 0, moved)
+      return base
+    })
+  }
+
+  const handleClearQueue = () => {
+    if (activeTrack) {
+      setCustomPlaylist([activeTrack])
+      setPlaylistLabel('Custom Queue')
+    } else {
+      setCustomPlaylist([])
+    }
+  }
+
+  const handleResetQueue = () => {
+    setCustomPlaylist(null)
+    setPlaylistLabel('All Hosted Bach (BWV Order)')
   }
 
   const saveRating = (workId: string, rating: UserRating) => {
@@ -192,7 +263,21 @@ export function App() {
         onToggleDark={() => setDarkMode((d) => !d)}
         totalWorks={works.length}
         audioCount={audioTracks.length}
+        scoreCount={meta?.localScoresCount ?? works.filter((w) => w.localScorePath).length}
       />
+
+      {toastMsg && (
+        <div
+          className="fixed right-4 top-20 z-50 rounded-xl border px-4 py-2 text-xs font-semibold shadow-lg"
+          style={{
+            backgroundColor: 'var(--bg-surface)',
+            borderColor: 'var(--accent)',
+            color: 'var(--accent)',
+          }}
+        >
+          {toastMsg}
+        </div>
+      )}
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 pb-28">
         {loading ? (
@@ -227,8 +312,15 @@ export function App() {
             {activePage === 'listen' && (
               <ListeningRoomPage
                 allTracks={audioTracks}
+                activePlaylist={activePlaylist}
+                playlistLabel={playlistLabel}
                 activeTrack={activeTrack}
                 onStartPlaylist={handleStartPlaylist}
+                onAddToQueue={handleAddToQueue}
+                onRemoveFromQueue={handleRemoveFromQueue}
+                onReorderQueue={handleReorderQueue}
+                onClearQueue={handleClearQueue}
+                onResetQueue={handleResetQueue}
                 onOpenWork={setSelectedWork}
               />
             )}
@@ -238,6 +330,7 @@ export function App() {
                 userRatings={userRatings}
                 onOpenWork={setSelectedWork}
                 onStartPlaylist={handleStartPlaylist}
+                onAddToQueue={handleAddToQueue}
               />
             )}
             {activePage === 'timeline' && (
@@ -297,6 +390,7 @@ export function App() {
           userRating={userRatings[selectedWork.id]}
           onSaveRating={saveRating}
           onPlayLocal={handlePlaySingle}
+          onAddToQueue={handleAddToQueue}
           onClose={() => setSelectedWork(null)}
         />
       )}
@@ -306,6 +400,10 @@ export function App() {
         playlist={activePlaylist}
         playlistLabel={playlistLabel}
         onSelectTrack={setActiveTrack}
+        onRemoveFromQueue={handleRemoveFromQueue}
+        onReorderQueue={handleReorderQueue}
+        onClearQueue={handleClearQueue}
+        onResetQueue={handleResetQueue}
         onCloseAudio={() => setActiveTrack(null)}
         onOpenWork={openWorkById}
       />

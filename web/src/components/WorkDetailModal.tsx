@@ -17,6 +17,7 @@ interface WorkDetailModalProps {
   userRating?: UserRating
   onSaveRating: (workId: string, rating: UserRating) => void
   onPlayLocal: (t: ActiveTrack) => void
+  onAddToQueue: (t: ActiveTrack) => void
   onClose: () => void
 }
 
@@ -25,6 +26,7 @@ export function WorkDetailModal({
   userRating,
   onSaveRating,
   onPlayLocal,
+  onAddToQueue,
   onClose,
 }: WorkDetailModalProps) {
   const [showPdf, setShowPdf] = useState(Boolean(work.localScorePath))
@@ -164,6 +166,15 @@ export function WorkDetailModal({
                         style={{ backgroundColor: 'var(--accent)' }}
                       >
                         <Play className="h-3.5 w-3.5" /> Play
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onAddToQueue({ work, track: trk })}
+                        className="rounded-lg border px-2 py-1.5 text-xs font-semibold"
+                        style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-surface)' }}
+                        title="Add to active queue"
+                      >
+                        + Queue
                       </button>
                       <a
                         href={trk.path}

@@ -34,13 +34,16 @@ CHAPTER_NAMES: dict[str, str] = {
 
 PERFORMER_ROSTERS: dict[str, list[dict[str, str]]] = {
     "keyboard": [
-        {"name": "Glenn Gould", "short": "Gould", "slug": "glenn-gould"},
-        {"name": "Arthur Loesser", "short": "Loesser", "slug": "arthur-loesser"},
         {"name": "András Schiff", "short": "Schiff", "slug": "andras-schiff"},
         {"name": "Angela Hewitt", "short": "Hewitt", "slug": "angela-hewitt"},
-        {"name": "Rosalyn Tureck", "short": "Tureck", "slug": "rosalyn-tureck"},
-        {"name": "Sviatoslav Richter", "short": "S. Richter", "slug": "sviatoslav-richter"},
+        {"name": "Gustav Leonhardt", "short": "Leonhardt", "slug": "gustav-leonhardt"},
+        {"name": "Christophe Rousset", "short": "Rousset", "slug": "christophe-rousset"},
         {"name": "Murray Perahia", "short": "Perahia", "slug": "murray-perahia"},
+        {"name": "Rosalyn Tureck", "short": "Tureck", "slug": "rosalyn-tureck"},
+        {"name": "Trevor Pinnock", "short": "Pinnock", "slug": "trevor-pinnock"},
+        {"name": "Sviatoslav Richter", "short": "S. Richter", "slug": "sviatoslav-richter"},
+        {"name": "Glenn Gould", "short": "Gould", "slug": "glenn-gould"},
+        {"name": "Arthur Loesser", "short": "Loesser", "slug": "arthur-loesser"},
     ],
     "organ": [
         {"name": "Helmut Walcha", "short": "Walcha", "slug": "helmut-walcha"},
@@ -97,16 +100,16 @@ PERFORMER_BY_SLUG: dict[str, dict[str, str]] = {
 
 # Per-piece curated top performers (4-6 tags depending on popularity/canonical repertoire)
 CURATED_PIECE_PERFORMERS: dict[str, list[str]] = {
-    "BWV 988": ["glenn-gould", "rosalyn-tureck", "andras-schiff", "angela-hewitt", "murray-perahia", "arthur-loesser"],
-    "BWV 971": ["angela-hewitt", "glenn-gould", "andras-schiff", "rosalyn-tureck", "murray-perahia", "arthur-loesser"],
-    "BWV 903": ["rosalyn-tureck", "andras-schiff", "angela-hewitt", "glenn-gould", "arthur-loesser"],
-    "BWV 846": ["glenn-gould", "sviatoslav-richter", "andras-schiff", "angela-hewitt", "rosalyn-tureck", "arthur-loesser"],
-    "BWV 847": ["arthur-loesser", "glenn-gould", "sviatoslav-richter", "andras-schiff", "angela-hewitt", "rosalyn-tureck"],
-    "BWV 825": ["glenn-gould", "andras-schiff", "angela-hewitt", "murray-perahia", "arthur-loesser"],
-    "BWV 826": ["andras-schiff", "glenn-gould", "rosalyn-tureck", "angela-hewitt", "murray-perahia"],
-    "BWV 816": ["arthur-loesser", "glenn-gould", "angela-hewitt", "andras-schiff", "murray-perahia"],
-    "BWV 772": ["glenn-gould", "andras-schiff", "angela-hewitt", "rosalyn-tureck"],
-    "BWV 784": ["glenn-gould", "andras-schiff", "angela-hewitt", "arthur-loesser"],
+    "BWV 988": ["andras-schiff", "angela-hewitt", "gustav-leonhardt", "murray-perahia", "rosalyn-tureck", "glenn-gould"],
+    "BWV 971": ["angela-hewitt", "gustav-leonhardt", "christophe-rousset", "andras-schiff", "murray-perahia", "trevor-pinnock"],
+    "BWV 903": ["andras-schiff", "angela-hewitt", "christophe-rousset", "gustav-leonhardt", "rosalyn-tureck"],
+    "BWV 846": ["andras-schiff", "angela-hewitt", "gustav-leonhardt", "sviatoslav-richter", "rosalyn-tureck", "glenn-gould"],
+    "BWV 847": ["andras-schiff", "angela-hewitt", "gustav-leonhardt", "sviatoslav-richter", "arthur-loesser", "rosalyn-tureck"],
+    "BWV 825": ["murray-perahia", "andras-schiff", "angela-hewitt", "trevor-pinnock", "christophe-rousset"],
+    "BWV 826": ["andras-schiff", "murray-perahia", "trevor-pinnock", "angela-hewitt", "rosalyn-tureck"],
+    "BWV 816": ["angela-hewitt", "christophe-rousset", "andras-schiff", "gustav-leonhardt", "murray-perahia"],
+    "BWV 772": ["andras-schiff", "angela-hewitt", "christophe-rousset", "gustav-leonhardt"],
+    "BWV 784": ["andras-schiff", "angela-hewitt", "christophe-rousset", "gustav-leonhardt"],
     "BWV 1004": ["hilary-hahn", "nathan-milstein", "arthur-grumiaux", "rachel-podger", "itzhak-perlman", "augustin-hadelich"],
     "BWV 1006": ["hilary-hahn", "nathan-milstein", "rachel-podger", "arthur-grumiaux", "augustin-hadelich"],
     "BWV 1006.1": ["hilary-hahn", "nathan-milstein", "rachel-podger", "arthur-grumiaux", "augustin-hadelich"],

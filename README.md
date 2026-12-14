@@ -11,9 +11,10 @@ An interactive, mobile-and-desktop responsive musicological fan site and digital
 ## Features
 
 - **Complete BWV Master Index (`1,593` cataloged works)**: Search, filter, and sort every Bach composition by BWV number, performer, life period, instrumentation, musical form, key, or difficulty.
-- **Per-Piece Performer Tags (3–6 Specialists per Work)**: One unified **Top Performers** column displaying curated performer pills tailored to each piece (Glenn Gould, Arthur Loesser, András Schiff, Angela Hewitt, Rosalyn Tureck, Yo-Yo Ma, Pablo Casals, Hilary Hahn, Helmut Walcha, Trevor Pinnock, John Eliot Gardiner, Masaaki Suzuki, etc.). Local MP3 pills play immediately in-app; external YouTube links open directly on YouTube without blocked embeds.
-- **Listening Room & Playlist Studio**: Stream all locally hosted MP3s continuously in BWV index order, by performer, by instrumentation, or by life period—with shuffle, repeat, and queue drawer controls.
-- **Procedural Ambient Soundscape Mixer**: Layer gentle rain, morning birds chirping, warm pink/white noise, forest breeze, or cozy vinyl/hearth warmth over any Bach piece via Web Audio API.
+- **Per-Piece Performer Tags (`3–6` Specialists per Work)**: One unified **Top Performers** column displaying curated performer pills tailored to each piece—prioritizing historically informed harpsichordists & disciplined Bach interpreters (**András Schiff**, **Angela Hewitt**, **Gustav Leonhardt**, **Christophe Rousset**, **Murray Perahia**, **Rosalyn Tureck**, **Trevor Pinnock**, **Hilary Hahn**, **Yo-Yo Ma**, **Pablo Casals**, **Helmut Walcha**, **Marie-Claire Alain**, **Ton Koopman**, **John Eliot Gardiner**, **Masaaki Suzuki**, **Philippe Herreweghe**, etc.). Local MP3 pills play immediately in-app; external YouTube links open directly on YouTube without blocked embeds.
+- **Listening Room & Editable Playlist Studio**: Stream **122 hosted local MP3s** across **105 BWV works** continuously in BWV index order, by performer, by instrumentation, or by life period—with **Shuffle**, **Repeat (`All`/`1`/`Off`)**, and a **drag-and-drop / arrow-reorderable editable queue** (`+Q` / remove / reorder / clear / reset).
+- **Real Nature Field-Recording Ambience Mixer**: Layer genuine 60-second seamlessly looped stereo recordings of **Gentle Rain**, **Woodland Birds**, **Crackling Fireplace**, **Forest Brook**, **Pine Breeze**, and **Deep Warm Noise** beneath any Bach piece.
+- **Hosted Public-Domain Score Vault**: **67 locally hosted PDF scores** with embedded PDF viewer alongside direct IMSLP, Bach Digital, and All of Bach links for all 1,593 works.
 - **Sheet Music Library**: Locally hosted public-domain PDFs (`web/public/media/scores/BWV-XXXX.pdf`) with an embedded in-app PDF viewer, plus direct **IMSLP**, **Bach Digital**, and **All of Bach** links for every BWV entry.
 - **Chronological Timeline (1700–1750)**: Interactive productivity bar chart and year-by-year compositional explorer.
 - **Non-BWV Taxonomies & Interactive Circle of Fifths**: Explore Bach's works by Musical Form, clickable 24-Key Circle of Fifths with Baroque *Affektenlehre*, Liturgical Calendar, Life Period, Instrumentation, and Listening Mood.
@@ -40,9 +41,10 @@ uv run bach-docs fetch-audio --bwv "BWV 1004" --performer "Hilary Hahn"
 uv run bach-docs fetch-audio --performer "Glenn Gould"
 uv run bach-docs fetch-audio --bwv-range 846 869 --limit 24
 
-# 4. Pull public-domain Wikimedia Commons recordings + additional PDF scores
+# 4. Pull public-domain Wikimedia Commons audio, nature ambience, and PDF scores
 uv run bach-docs fetch-audio --commons --commons-max 25
-uv run bach-docs fetch-scores --max 60
+uv run bach-docs fetch-ambience
+uv run bach-docs fetch-scores --max 160
 
 # 5. Re-sync the complete BWV catalog & verify YouTube performer links
 uv run bach-docs sync-catalog

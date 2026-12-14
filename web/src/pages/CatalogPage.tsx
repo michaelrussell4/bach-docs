@@ -17,6 +17,7 @@ interface CatalogPageProps {
   userRatings: Record<string, UserRating>
   onOpenWork: (work: BwvWork) => void
   onStartPlaylist: (tracks: ActiveTrack[], label: string, startTrack?: ActiveTrack) => void
+  onAddToQueue: (t: ActiveTrack) => void
 }
 
 const PAGE_SIZE = 50
@@ -26,6 +27,7 @@ export function CatalogPage({
   userRatings,
   onOpenWork,
   onStartPlaylist,
+  onAddToQueue,
 }: CatalogPageProps) {
   const [search, setSearch] = useState('')
   const [chapter, setChapter] = useState('ALL')
@@ -177,7 +179,7 @@ export function CatalogPage({
               setPerformerFilter(e.target.value)
               setPage(1)
             }}
-            className="rounded-xl border px-3 py-2 text-xs font-medium md:col-span-3"
+            className="w-full min-w-0 rounded-xl border px-3 py-2 text-xs font-medium md:col-span-3"
             style={{
               borderColor: 'var(--border)',
               backgroundColor: 'var(--bg-canvas)',
@@ -198,7 +200,7 @@ export function CatalogPage({
               setInstGroup(e.target.value)
               setPage(1)
             }}
-            className="rounded-xl border px-3 py-2 text-xs font-medium md:col-span-3"
+            className="w-full min-w-0 rounded-xl border px-3 py-2 text-xs font-medium md:col-span-3"
             style={{
               borderColor: 'var(--border)',
               backgroundColor: 'var(--bg-canvas)',
@@ -216,7 +218,7 @@ export function CatalogPage({
           <select
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
-            className="rounded-xl border px-3 py-2 text-xs font-medium md:col-span-2"
+            className="w-full min-w-0 rounded-xl border px-3 py-2 text-xs font-medium md:col-span-2"
             style={{
               borderColor: 'var(--border)',
               backgroundColor: 'var(--bg-canvas)',
@@ -237,7 +239,7 @@ export function CatalogPage({
               setChapter(e.target.value)
               setPage(1)
             }}
-            className="rounded-xl border px-3 py-2 text-xs font-medium md:col-span-4"
+            className="w-full min-w-0 rounded-xl border px-3 py-2 text-xs font-medium md:col-span-4"
             style={{
               borderColor: 'var(--border)',
               backgroundColor: 'var(--bg-canvas)',
@@ -258,7 +260,7 @@ export function CatalogPage({
               setPeriod(e.target.value)
               setPage(1)
             }}
-            className="rounded-xl border px-3 py-2 text-xs font-medium md:col-span-4"
+            className="w-full min-w-0 rounded-xl border px-3 py-2 text-xs font-medium md:col-span-4"
             style={{
               borderColor: 'var(--border)',
               backgroundColor: 'var(--bg-canvas)',
@@ -273,8 +275,8 @@ export function CatalogPage({
             ))}
           </select>
 
-          <div className="flex items-center gap-3 md:col-span-4">
-            <label className="flex flex-1 items-center gap-2 text-xs font-medium">
+          <div className="flex min-w-0 items-center gap-3 md:col-span-4">
+            <label className="flex min-w-0 flex-1 items-center gap-2 text-xs font-medium">
               <Filter className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
               <span className="whitespace-nowrap">Max Diff: {maxDifficulty}/9</span>
               <input
@@ -286,7 +288,7 @@ export function CatalogPage({
                   setMaxDifficulty(Number(e.target.value))
                   setPage(1)
                 }}
-                className="w-full accent-amber-700"
+                className="min-w-0 flex-1 accent-amber-700"
               />
             </label>
           </div>
@@ -407,23 +409,34 @@ export function CatalogPage({
                     <td className="px-2 py-3 align-top whitespace-nowrap">
                       <div className="flex flex-wrap items-center gap-1">
                         {w.localAudio.length > 0 && (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onStartPlaylist(
-                                filteredPlayableTracks.length > 0
-                                  ? filteredPlayableTracks
-                                  : [{ work: w, track: w.localAudio[0] }],
-                                'BWV Index Queue',
-                                { work: w, track: w.localAudio[0] }
-                              )
-                            }
-                            className="inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-semibold text-white"
-                            style={{ backgroundColor: 'var(--accent)' }}
-                            title={`Play local MP3 (${w.localAudio[0].performer})`}
-                          >
-                            <Play className="h-3 w-3" /> MP3
-                          </button>
+                          <>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                onStartPlaylist(
+                                  filteredPlayableTracks.length > 0
+                                    ? filteredPlayableTracks
+                                    : [{ work: w, track: w.localAudio[0] }],
+                                  'BWV Index Queue',
+                                  { work: w, track: w.localAudio[0] }
+                                )
+                              }
+                              className="inline-flex items-center gap-1 rounded px-2 py-1 text-[11px] font-semibold text-white"
+                              style={{ backgroundColor: 'var(--accent)' }}
+                              title={`Play local MP3 (${w.localAudio[0].performer})`}
+                            >
+                              <Play className="h-3 w-3" /> MP3
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onAddToQueue({ work: w, track: w.localAudio[0] })}
+                              className="inline-flex items-center rounded border px-1.5 py-1 text-[10px] font-semibold"
+                              style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
+                              title="Append MP3 to active queue"
+                            >
+                              +Q
+                            </button>
+                          </>
                         )}
                         {w.localScorePath ? (
                           <button

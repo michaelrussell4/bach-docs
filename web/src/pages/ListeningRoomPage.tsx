@@ -1,25 +1,54 @@
 import { useMemo, useState } from 'react'
-import { CloudRain, Disc3, ListMusic, Play, Terminal, User } from 'lucide-react'
+import {
+  ArrowDown,
+  ArrowUp,
+  CloudRain,
+  Disc3,
+  GripVertical,
+  ListMusic,
+  Play,
+  Plus,
+  RotateCcw,
+  Terminal,
+  Trash2,
+  User,
+  X,
+} from 'lucide-react'
 import { AmbientMixer } from '../components/AmbientMixer'
 import type { ActiveTrack, BwvWork } from '../types'
 
 interface ListeningRoomPageProps {
   allTracks: ActiveTrack[]
+  activePlaylist: ActiveTrack[]
+  playlistLabel: string
   activeTrack: ActiveTrack | null
   onStartPlaylist: (tracks: ActiveTrack[], label: string, startTrack?: ActiveTrack) => void
+  onAddToQueue: (t: ActiveTrack) => void
+  onRemoveFromQueue: (index: number) => void
+  onReorderQueue: (fromIndex: number, toIndex: number) => void
+  onClearQueue: () => void
+  onResetQueue: () => void
   onOpenWork: (work: BwvWork) => void
 }
 
-type GroupingMode = 'all' | 'performer' | 'genre' | 'period'
+type GroupingMode = 'all' | 'performer' | 'genre' | 'period' | 'queue'
 
 export function ListeningRoomPage({
   allTracks,
+  activePlaylist,
+  playlistLabel,
   activeTrack,
   onStartPlaylist,
+  onAddToQueue,
+  onRemoveFromQueue,
+  onReorderQueue,
+  onClearQueue,
+  onResetQueue,
   onOpenWork,
 }: ListeningRoomPageProps) {
   const [mode, setMode] = useState<GroupingMode>('all')
   const [selectedKey, setSelectedKey] = useState<string>('ALL')
+  const [dragIdx, setDragIdx] = useState<number | null>(null)
 
   const orderedAll = useMemo(() => {
     return [...allTracks].sort((a, b) => a.work.bwvSort - b.work.bwvSort)
@@ -65,7 +94,10 @@ export function ListeningRoomPage({
   const currentBuckets =
     mode === 'performer' ? performerGroups : mode === 'genre' ? genreGroups : periodGroups
 
-  const activePlaylist = useMemo(() => {
+  const displayedList = useMemo(() => {
+    if (mode === 'queue') {
+      return { label: `Active Queue: ${playlistLabel}`, tracks: activePlaylist }
+    }
     if (mode === 'all') {
       return { label: 'All Hosted Works (BWV Order)', tracks: orderedAll }
     }
@@ -73,7 +105,7 @@ export function ListeningRoomPage({
     return found
       ? { label: found.label, tracks: found.tracks }
       : { label: 'All Hosted Works', tracks: orderedAll }
-  }, [mode, selectedKey, orderedAll, currentBuckets])
+  }, [mode, selectedKey, orderedAll, currentBuckets, activePlaylist, playlistLabel])
 
   return (
     <div className="space-y-8">
@@ -81,11 +113,11 @@ export function ListeningRoomPage({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-            <Disc3 className="h-4 w-4" /> Continuous Local MP3 Playback • Zero Blocked Videos
+            <Disc3 className="h-4 w-4" /> Continuous Local MP3 Playback • Real Field Recordings
           </div>
           <h1 className="font-display text-4xl font-bold">Listening Room &amp; Soundscape Studio</h1>
           <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
-            Stream every locally hosted Bach MP3 in BWV index order, by performer, by genre, or by life period—and blend in gentle rain, morning birds chirping, or warm pink noise.
+            Stream every locally hosted Bach MP3 in BWV index order, by performer, by genre, or customize your live playback queue—and blend genuine rain, woodland birds, or crackling fireplace audio.
           </p>
         </div>
 
@@ -108,6 +140,7 @@ export function ListeningRoomPage({
           { id: 'performer' as const, label: `By Performer (${performerGroups.length})` },
           { id: 'genre' as const, label: `By Instrumentation (${genreGroups.length})` },
           { id: 'period' as const, label: `By Life Period (${periodGroups.length})` },
+          { id: 'queue' as const, label: `Edit Active Queue (${activePlaylist.length})` },
         ].map((tab) => {
           const active = mode === tab.id
           return (
@@ -132,10 +165,10 @@ export function ListeningRoomPage({
       </div>
 
       {/* Performer / Genre / Period Cards */}
-      {mode !== 'all' && (
+      {mode !== 'all' && mode !== 'queue' && (
         <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {currentBuckets.map((bucket) => {
-            const isSel = activePlaylist.label === bucket.label
+            const isSel = displayedList.label === bucket.label
             return (
               <div
                 key={bucket.key}
@@ -185,9 +218,8 @@ export function ListeningRoomPage({
         </div>
       )}
 
-      {/* Main Split: Playlist Tracklist + Full Ambient Soundscape Mixer */}
+      {/* Main Split: Tracklist / Queue Editor + Full Real Field-Recording Mixer */}
       <div className="grid gap-6 lg:grid-cols-12">
-        {/* Tracklist */}
         <div className="parchment-card flex flex-col overflow-hidden rounded-3xl lg:col-span-7">
           <div
             className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-4"
@@ -195,40 +227,80 @@ export function ListeningRoomPage({
           >
             <div>
               <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-                <ListMusic className="h-3.5 w-3.5" /> Playlist Queue ({activePlaylist.tracks.length} tracks)
+                <ListMusic className="h-3.5 w-3.5" />
+                {mode === 'queue'
+                  ? `Drag or use arrows to reorder (${displayedList.tracks.length} tracks)`
+                  : `Playlist (${displayedList.tracks.length} tracks)`}
               </div>
-              <h2 className="font-display text-2xl font-bold">{activePlaylist.label}</h2>
+              <h2 className="font-display text-2xl font-bold">{displayedList.label}</h2>
             </div>
-            {activePlaylist.tracks.length > 0 && (
-              <button
-                type="button"
-                onClick={() => onStartPlaylist(activePlaylist.tracks, activePlaylist.label)}
-                className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold text-white"
-                style={{ backgroundColor: 'var(--accent)' }}
-              >
-                <Play className="h-3.5 w-3.5" /> Start Playlist
-              </button>
-            )}
+            <div className="flex items-center gap-2">
+              {mode === 'queue' ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={onResetQueue}
+                    className="inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-semibold"
+                    style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-surface)' }}
+                  >
+                    <RotateCcw className="h-3.5 w-3.5" /> Reset All
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onClearQueue}
+                    className="inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-semibold"
+                    style={{ borderColor: 'var(--burgundy)', color: 'var(--burgundy)', backgroundColor: 'var(--bg-surface)' }}
+                  >
+                    <Trash2 className="h-3.5 w-3.5" /> Clear
+                  </button>
+                </>
+              ) : (
+                displayedList.tracks.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => onStartPlaylist(displayedList.tracks, displayedList.label)}
+                    className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold text-white"
+                    style={{ backgroundColor: 'var(--accent)' }}
+                  >
+                    <Play className="h-3.5 w-3.5" /> Start Playlist
+                  </button>
+                )
+              )}
+            </div>
           </div>
 
-          <div className="max-h-[560px] divide-y overflow-y-auto" style={{ borderColor: 'var(--border)' }}>
-            {activePlaylist.tracks.map((item, idx) => {
+          <div className="max-h-[580px] divide-y overflow-y-auto" style={{ borderColor: 'var(--border)' }}>
+            {displayedList.tracks.map((item, idx) => {
               const isPlayingThis =
                 activeTrack?.work.id === item.work.id &&
                 activeTrack?.track.path === item.track.path
               return (
                 <div
                   key={`${item.work.id}-${item.track.path}-${idx}`}
+                  draggable={mode === 'queue'}
+                  onDragStart={() => setDragIdx(idx)}
+                  onDragOver={(e) => {
+                    if (mode === 'queue') e.preventDefault()
+                  }}
+                  onDrop={() => {
+                    if (mode === 'queue' && dragIdx !== null && dragIdx !== idx) {
+                      onReorderQueue(dragIdx, idx)
+                    }
+                    setDragIdx(null)
+                  }}
                   className="flex items-center justify-between gap-3 px-4 py-3 transition-colors"
                   style={{
                     backgroundColor: isPlayingThis ? 'var(--accent-soft)' : 'transparent',
                   }}
                 >
                   <div className="flex min-w-0 items-center gap-3">
+                    {mode === 'queue' && (
+                      <GripVertical className="h-4 w-4 shrink-0 cursor-grab opacity-45" />
+                    )}
                     <button
                       type="button"
                       onClick={() =>
-                        onStartPlaylist(activePlaylist.tracks, activePlaylist.label, item)
+                        onStartPlaylist(displayedList.tracks, displayedList.label, item)
                       }
                       className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white transition-transform hover:scale-105"
                       style={{
@@ -262,8 +334,54 @@ export function ListeningRoomPage({
                       </div>
                     </div>
                   </div>
-                  <div className="font-mono-code shrink-0 text-xs" style={{ color: 'var(--text-muted)' }}>
-                    {item.track.duration || '—'}
+
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    <span className="font-mono-code text-xs mr-1" style={{ color: 'var(--text-muted)' }}>
+                      {item.track.duration || '—'}
+                    </span>
+                    {mode === 'queue' ? (
+                      <>
+                        <button
+                          type="button"
+                          disabled={idx === 0}
+                          onClick={() => onReorderQueue(idx, idx - 1)}
+                          aria-label="Move up"
+                          className="rounded border p-1 disabled:opacity-30"
+                          style={{ borderColor: 'var(--border)' }}
+                        >
+                          <ArrowUp className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={idx === displayedList.tracks.length - 1}
+                          onClick={() => onReorderQueue(idx, idx + 1)}
+                          aria-label="Move down"
+                          className="rounded border p-1 disabled:opacity-30"
+                          style={{ borderColor: 'var(--border)' }}
+                        >
+                          <ArrowDown className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onRemoveFromQueue(idx)}
+                          aria-label="Remove"
+                          className="rounded border p-1"
+                          style={{ borderColor: 'var(--border)', color: 'var(--burgundy)' }}
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => onAddToQueue(item)}
+                        className="inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-semibold"
+                        style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
+                        title="Add to active queue"
+                      >
+                        <Plus className="h-3 w-3" /> Queue
+                      </button>
+                    )}
                   </div>
                 </div>
               )
@@ -271,16 +389,16 @@ export function ListeningRoomPage({
           </div>
         </div>
 
-        {/* Full Ambient Soundscape Mixer + CLI Expansion */}
+        {/* Full Real Nature Ambience Mixer + CLI */}
         <div className="space-y-6 lg:col-span-5">
           <div className="parchment-card rounded-3xl p-5 sm:p-6">
             <div className="mb-4 border-b pb-3" style={{ borderColor: 'var(--border)' }}>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-                <CloudRain className="h-4 w-4" /> Procedural Web Audio Layering
+                <CloudRain className="h-4 w-4" /> Real Nature Field Recordings
               </div>
               <h2 className="font-display text-2xl font-bold">Ambient Soundscape Mixer</h2>
               <p className="mt-1 text-xs" style={{ color: 'var(--text-secondary)' }}>
-                Layer gentle rain, woodland birds chirping, warm pink noise, forest wind, or cozy hearth warmth directly over your Bach playlist—generated live in your browser.
+                Layer genuine rainfall, morning woodland birdsong, crackling wood fireplace, forest brook, pine wind, or warm brown noise directly beneath your Bach playlist.
               </p>
             </div>
             <AmbientMixer />
@@ -292,19 +410,19 @@ export function ListeningRoomPage({
               Download More Performers or Full BWV Ranges Locally
             </div>
             <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
-              Want every Goldberg Variation, all 48 WTC preludes &amp; fugues, or every cantata on your disk? Run the built-in CLI locally:
+              Use the local <code className="font-mono-code">bach-docs</code> CLI to pull even more recordings or public-domain PDFs directly onto disk:
             </p>
             <pre
               className="font-mono-code overflow-x-auto rounded-xl border p-3 text-[11px]"
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-elevated)' }}
             >{`# Fetch all curated tracks for one performer
-uv run bach-docs fetch-audio --performer "Glenn Gould"
+uv run bach-docs fetch-audio --performer "András Schiff"
 
 # Batch-fetch a BWV range (e.g. WTC Book I: 846-869)
 uv run bach-docs fetch-audio --bwv-range 846 869 --limit 24
 
-# Pull public-domain Wikimedia Commons audio
-uv run bach-docs fetch-audio --commons --commons-max 40`}</pre>
+# Harvest more public-domain PDFs
+uv run bach-docs fetch-scores --max 160`}</pre>
           </div>
         </div>
       </div>
