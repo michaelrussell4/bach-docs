@@ -223,7 +223,10 @@ export function ListeningRoomPage({
 
       {/* Main Split: Tracklist / Queue Editor + Full Real Field-Recording Mixer */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="parchment-card flex flex-col overflow-hidden rounded-3xl lg:col-span-7">
+        <div
+          data-testid="listen-tracklist-card"
+          className="parchment-card flex flex-col overflow-hidden rounded-3xl lg:col-span-7 lg:h-0 lg:min-h-full"
+        >
           <div
             className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-4"
             style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-elevated)' }}
@@ -272,8 +275,17 @@ export function ListeningRoomPage({
             </div>
           </div>
 
-          <div className="max-h-[580px] divide-y overflow-y-auto" style={{ borderColor: 'var(--border)' }}>
-            {displayedList.tracks.map((item, idx) => {
+          <div
+            data-testid="listen-tracklist-scroll"
+            className="max-h-[580px] divide-y overflow-y-auto lg:min-h-0 lg:flex-1 lg:max-h-none"
+            style={{ borderColor: 'var(--border)' }}
+          >
+            {displayedList.tracks.length === 0 ? (
+              <div className="p-8 text-center text-sm" style={{ color: 'var(--text-muted)' }}>
+                No tracks in this playlist yet. Use <strong>Reset All</strong> or add works from the catalog.
+              </div>
+            ) : (
+              displayedList.tracks.map((item, idx) => {
               const isCurrentTrack =
                 activeTrack?.work.id === item.work.id &&
                 activeTrack?.track.path === item.track.path
@@ -394,7 +406,8 @@ export function ListeningRoomPage({
                   </div>
                 </div>
               )
-            })}
+            })
+            )}
           </div>
         </div>
 

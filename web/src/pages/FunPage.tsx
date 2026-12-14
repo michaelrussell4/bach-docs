@@ -30,22 +30,12 @@ interface FunPageProps {
 type FunTab = 'jokes' | 'quiz' | 'personality'
 type QuizMode = 'audio' | 'trivia'
 
-const LAUGH_STORAGE_KEY = 'bach_docs_joke_laughs_v1'
-
 export function FunPage({ works, audioTracks, onStartPlaylist }: FunPageProps) {
   const [tab, setTab] = useState<FunTab>('jokes')
 
   // --- Jokes State ---
   const [jokeCategory, setJokeCategory] = useState<string>('ALL')
   const [spotlightIdx, setSpotlightIdx] = useState<number>(0)
-  const [laughs, setLaughs] = useState<Record<string, number>>(() => {
-    try {
-      const raw = localStorage.getItem(LAUGH_STORAGE_KEY)
-      return raw ? JSON.parse(raw) : {}
-    } catch {
-      return {}
-    }
-  })
 
   const filteredJokes = useMemo(
     () =>
@@ -54,18 +44,6 @@ export function FunPage({ works, audioTracks, onStartPlaylist }: FunPageProps) {
         : BACH_JOKES.filter((j) => j.category === jokeCategory),
     [jokeCategory]
   )
-
-  const addLaugh = (id: string) => {
-    setLaughs((prev) => {
-      const next = { ...prev, [id]: (prev[id] || 0) + 1 }
-      try {
-        localStorage.setItem(LAUGH_STORAGE_KEY, JSON.stringify(next))
-      } catch {
-        // ignore
-      }
-      return next
-    })
-  }
 
   const pickRandomJoke = () => {
     const next = Math.floor(Math.random() * BACH_JOKES.length)
@@ -297,27 +275,14 @@ export function FunPage({ works, audioTracks, onStartPlaylist }: FunPageProps) {
 
           <div className="grid gap-4 md:grid-cols-2">
             {filteredJokes.map((j) => (
-              <div key={j.id} className="parchment-card flex flex-col justify-between rounded-2xl p-5 space-y-3">
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-                    {j.category}
-                  </span>
-                  <h3 className="mt-1 font-display text-xl font-bold leading-snug">{j.setup}</h3>
-                  <p className="mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
-                    {j.punchline}
-                  </p>
-                </div>
-                <div className="flex items-center justify-end border-t pt-2.5" style={{ borderColor: 'var(--border)' }}>
-                  <button
-                    type="button"
-                    onClick={() => addLaugh(j.id)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-transform active:scale-95"
-                    style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-elevated)' }}
-                  >
-                    <Laugh className="h-3.5 w-3.5" style={{ color: 'var(--accent)' }} />
-                    <span>Haha ({laughs[j.id] || 0})</span>
-                  </button>
-                </div>
+              <div key={j.id} className="parchment-card rounded-2xl p-5">
+                <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
+                  {j.category}
+                </span>
+                <h3 className="mt-1 font-display text-xl font-bold leading-snug">{j.setup}</h3>
+                <p className="mt-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
+                  {j.punchline}
+                </p>
               </div>
             ))}
           </div>

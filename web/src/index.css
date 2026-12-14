@@ -13,6 +13,7 @@
     --accent: #9b6a1f;
     --accent-bright: #c58d31;
     --accent-soft: rgba(155, 106, 31, 0.12);
+    --accent-fg: #ffffff;
     --burgundy: #7a2626;
     --forest: #245a46;
     --border: rgba(105, 83, 56, 0.22);
@@ -31,6 +32,7 @@
     --accent: #d49e43;
     --accent-bright: #e8b861;
     --accent-soft: rgba(212, 158, 67, 0.15);
+    --accent-fg: #18120c;
     --burgundy: #d16666;
     --forest: #4da886;
     --border: rgba(218, 191, 150, 0.16);
@@ -65,6 +67,32 @@
 .parchment-inset {
   background-color: var(--bg-elevated);
   border: 1px solid var(--border);
+}
+
+.nav-pill {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+}
+.nav-pill:hover {
+  background-color: var(--accent-soft);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+.nav-pill-active {
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  border: 1px solid var(--accent);
+  box-shadow: 0 2px 8px -2px rgba(155, 106, 31, 0.4);
+}
+.nav-dropdown-item {
+  background-color: transparent;
+}
+.nav-dropdown-item:hover {
+  background-color: var(--accent-soft);
+}
+.nav-dropdown-item-active {
+  background-color: var(--accent-soft);
 }
 
 .baroque-divider {

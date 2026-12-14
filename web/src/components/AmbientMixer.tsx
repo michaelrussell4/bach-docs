@@ -126,6 +126,30 @@ export function AmbientMixer({ compact = false }: AmbientMixerProps) {
           )
         })}
       </div>
+
+      {!compact && (
+        <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+          Gentle Rain sound effect by{' '}
+          <a
+            href="https://pixabay.com/users/dragon-studio-38165424/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=499668"
+            target="_blank"
+            rel="noreferrer"
+            className="underline"
+          >
+            DRAGON-STUDIO
+          </a>{' '}
+          from{' '}
+          <a
+            href="https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=499668"
+            target="_blank"
+            rel="noreferrer"
+            className="underline"
+          >
+            Pixabay
+          </a>
+          .
+        </p>
+      )}
     </div>
   )
 }
