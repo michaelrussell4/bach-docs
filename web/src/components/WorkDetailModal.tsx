@@ -7,17 +7,16 @@ import {
   Music,
   Play,
   Star,
-  Video,
+  Users,
   X,
 } from 'lucide-react'
-import type { ActiveTrack, ActiveYouTube, BwvWork, UserRating } from '../types'
+import type { ActiveTrack, BwvWork, UserRating } from '../types'
 
 interface WorkDetailModalProps {
   work: BwvWork
   userRating?: UserRating
   onSaveRating: (workId: string, rating: UserRating) => void
   onPlayLocal: (t: ActiveTrack) => void
-  onPlayYouTube: (yt: ActiveYouTube) => void
   onClose: () => void
 }
 
@@ -26,7 +25,6 @@ export function WorkDetailModal({
   userRating,
   onSaveRating,
   onPlayLocal,
-  onPlayYouTube,
   onClose,
 }: WorkDetailModalProps) {
   const [showPdf, setShowPdf] = useState(Boolean(work.localScorePath))
@@ -143,7 +141,7 @@ export function WorkDetailModal({
             <div>
               <h3 className="mb-2 flex items-center gap-2 font-display text-xl font-bold">
                 <Music className="h-4 w-4" style={{ color: 'var(--accent)' }} />
-                Hosted Local MP3 Recordings
+                Hosted Local MP3 Recordings (Instant Playback)
               </h3>
               <div className="grid gap-2 sm:grid-cols-2">
                 {work.localAudio.map((trk) => (
@@ -183,56 +181,55 @@ export function WorkDetailModal({
             </div>
           )}
 
-          {/* Top 5 Performers */}
+          {/* Top Performers */}
           <div>
             <h3 className="mb-2 flex items-center gap-2 font-display text-xl font-bold">
-              <Video className="h-4 w-4" style={{ color: 'var(--accent)' }} />
-              Top 5 Reference Performers
+              <Users className="h-4 w-4" style={{ color: 'var(--accent)' }} />
+              Top Performers for This Piece ({work.performers.length})
             </h3>
-            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-5">
-              {work.performers.map((p) => (
-                <div
-                  key={p.slug}
-                  className="parchment-inset flex flex-col justify-between rounded-xl p-3"
-                >
-                  <div>
-                    <div className="text-xs font-bold">{p.name}</div>
-                    <div className="mt-1 text-[11px] line-clamp-2" style={{ color: 'var(--text-muted)' }}>
-                      {p.verified && p.videoTitle ? p.videoTitle : 'YouTube performance search'}
-                    </div>
-                  </div>
-                  <div className="mt-3 flex items-center gap-1.5">
-                    {p.verified && p.videoId ? (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          onPlayYouTube({
-                            bwv: work.bwv,
-                            title: p.videoTitle || work.title,
-                            performer: p.name,
-                            videoId: p.videoId!,
-                            youtubeUrl: p.youtubeUrl,
-                          })
-                        }
-                        className="flex flex-1 items-center justify-center gap-1 rounded-lg px-2 py-1.5 text-[11px] font-semibold text-white"
-                        style={{ backgroundColor: 'var(--forest)' }}
-                      >
-                        <Play className="h-3 w-3" /> Watch {p.duration ? `(${p.duration})` : ''}
-                      </button>
-                    ) : null}
-                    <a
-                      href={p.youtubeUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex items-center justify-center gap-1 rounded-lg border px-2 py-1.5 text-[11px] font-semibold"
-                      style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-surface)' }}
-                      title="Open on YouTube"
+            <div className="flex flex-wrap gap-2">
+              {work.performers.map((p) => {
+                const localMatch = work.localAudio.find((a) => a.slug === p.slug)
+                if (localMatch) {
+                  return (
+                    <button
+                      key={p.slug}
+                      type="button"
+                      onClick={() => onPlayLocal({ work, track: localMatch })}
+                      className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-white shadow-sm transition-transform hover:scale-[1.02]"
+                      style={{ backgroundColor: 'var(--accent)' }}
+                      title={`Play local MP3 by ${p.name}`}
                     >
-                      {p.verified ? <ExternalLink className="h-3 w-3" /> : 'Search YT'}
-                    </a>
-                  </div>
-                </div>
-              ))}
+                      <Play className="h-3.5 w-3.5" />
+                      <span>{p.name}</span>
+                      <span className="rounded bg-black/20 px-1.5 py-0.5 text-[10px]">MP3</span>
+                    </button>
+                  )
+                }
+                return (
+                  <a
+                    key={p.slug}
+                    href={p.youtubeUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-colors hover:underline"
+                    style={{
+                      borderColor: p.verified ? 'var(--forest)' : 'var(--border)',
+                      backgroundColor: 'var(--bg-elevated)',
+                      color: 'var(--text-primary)',
+                    }}
+                    title={p.videoTitle || `Listen to ${p.name} on YouTube`}
+                  >
+                    <span>{p.name}</span>
+                    {p.duration && (
+                      <span className="font-mono-code text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                        {p.duration}
+                      </span>
+                    )}
+                    <ExternalLink className="h-3 w-3 opacity-70" />
+                  </a>
+                )
+              })}
             </div>
           </div>
 
@@ -241,7 +238,7 @@ export function WorkDetailModal({
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <h3 className="flex items-center gap-2 font-display text-xl font-bold">
                 <FileText className="h-4 w-4" style={{ color: 'var(--accent)' }} />
-                Sheet Music & Scholarly Links
+                Sheet Music &amp; Scholarly Links
               </h3>
               <div className="flex flex-wrap items-center gap-2">
                 {work.localScorePath && (
@@ -340,7 +337,7 @@ export function WorkDetailModal({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="flex items-center gap-2 font-display text-xl font-bold">
                 <Star className="h-4 w-4" style={{ color: 'var(--accent)' }} />
-                Difficulty Profile & Personal Rater (1–9 Henle Scale)
+                Difficulty Profile &amp; Personal Rater (1–9 Henle Scale)
               </h3>
               <span className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>
                 Baseline: {work.difficulty.source} ({work.difficulty.overall}/9)

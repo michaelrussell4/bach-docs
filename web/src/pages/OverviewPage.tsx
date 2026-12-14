@@ -6,6 +6,7 @@ import {
   FileText,
   FolderTree,
   Gauge,
+  Headphones,
   Library,
   MapPin,
   Play,
@@ -113,9 +114,20 @@ export function OverviewPage({
             <div className="flex flex-wrap gap-3 pt-1">
               <button
                 type="button"
-                onClick={() => onNavigate('catalog')}
+                onClick={() => onNavigate('listen')}
                 className="inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white shadow-md transition-transform hover:scale-[1.02]"
                 style={{ backgroundColor: 'var(--accent)' }}
+              >
+                <Headphones className="h-4 w-4" /> Open Listening Room &amp; Mixer
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('catalog')}
+                className="inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition-colors"
+                style={{
+                  borderColor: 'var(--border-strong)',
+                  backgroundColor: 'var(--bg-elevated)',
+                }}
               >
                 Explore BWV Catalog <ArrowRight className="h-4 w-4" />
               </button>
@@ -125,22 +137,11 @@ export function OverviewPage({
                 className="inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition-colors"
                 style={{
                   borderColor: 'var(--border-strong)',
-                  backgroundColor: 'var(--bg-elevated)',
+                  backgroundColor: 'var(--bg-surface)',
                 }}
               >
                 <MapPin className="h-4 w-4" style={{ color: 'var(--accent)' }} />
                 Trace Bach’s Germany
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('archive')}
-                className="inline-flex items-center gap-2 rounded-xl border px-5 py-3 text-sm font-semibold transition-colors"
-                style={{
-                  borderColor: 'var(--border-strong)',
-                  backgroundColor: 'var(--bg-surface)',
-                }}
-              >
-                Play B-A-C-H Synth &amp; Letters
               </button>
             </div>
           </div>
@@ -224,11 +225,11 @@ export function OverviewPage({
             </div>
             <button
               type="button"
-              onClick={() => onNavigate('catalog')}
+              onClick={() => onNavigate('listen')}
               className="text-xs font-semibold underline"
               style={{ color: 'var(--accent)' }}
             >
-              Filter all works with local audio →
+              Open full playlist studio &amp; ambient mixer ({audioTracks.length} tracks) →
             </button>
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

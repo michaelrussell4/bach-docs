@@ -10,15 +10,10 @@ An interactive, mobile-and-desktop responsive musicological fan site and digital
 
 ## Features
 
-- **Complete BWV Master Index (`1,593` cataloged works)**: Search, filter, and sort every Bach composition by BWV number, life period, instrumentation, musical form, key, or difficulty.
-- **Top-5 Reference Performer Columns**: Genre-tailored performer columns with direct/verified YouTube performance links and in-app video playback:
-  - **Keyboard**: Glenn Gould, Arthur Loesser, András Schiff, Angela Hewitt, Rosalyn Tureck
-  - **Organ**: Helmut Walcha, Marie-Claire Alain, Ton Koopman, E. Power Biggs, Karl Richter
-  - **Vocal / Cantatas / Passions**: Masaaki Suzuki, John Eliot Gardiner, Nikolaus Harnoncourt, Ton Koopman, Karl Richter
-  - **Solo Cello**: Yo-Yo Ma, Pablo Casals, Mstislav Rostropovich, Jean-Guihen Queyras, Anner Bylsma
-  - **Solo Violin**: Hilary Hahn, Nathan Milstein, Arthur Grumiaux, Rachel Podger, Itzhak Perlman
-  - **Orchestral & Chamber**: Trevor Pinnock, Café Zimmermann, Freiburger Barockorchester, Netherlands Bach Society (*All of Bach*), Akademie für Alte Musik Berlin
-- **Hosted Local MP3 Vault & Persistent Player**: Organized under `web/public/media/audio/BWV-XXXX/<performer>.mp3` with continuous playback, scrubbing, and queue controls.
+- **Complete BWV Master Index (`1,593` cataloged works)**: Search, filter, and sort every Bach composition by BWV number, performer, life period, instrumentation, musical form, key, or difficulty.
+- **Per-Piece Performer Tags (3–6 Specialists per Work)**: One unified **Top Performers** column displaying curated performer pills tailored to each piece (Glenn Gould, Arthur Loesser, András Schiff, Angela Hewitt, Rosalyn Tureck, Yo-Yo Ma, Pablo Casals, Hilary Hahn, Helmut Walcha, Trevor Pinnock, John Eliot Gardiner, Masaaki Suzuki, etc.). Local MP3 pills play immediately in-app; external YouTube links open directly on YouTube without blocked embeds.
+- **Listening Room & Playlist Studio**: Stream all locally hosted MP3s continuously in BWV index order, by performer, by instrumentation, or by life period—with shuffle, repeat, and queue drawer controls.
+- **Procedural Ambient Soundscape Mixer**: Layer gentle rain, morning birds chirping, warm pink/white noise, forest breeze, or cozy vinyl/hearth warmth over any Bach piece via Web Audio API.
 - **Sheet Music Library**: Locally hosted public-domain PDFs (`web/public/media/scores/BWV-XXXX.pdf`) with an embedded in-app PDF viewer, plus direct **IMSLP**, **Bach Digital**, and **All of Bach** links for every BWV entry.
 - **Chronological Timeline (1700–1750)**: Interactive productivity bar chart and year-by-year compositional explorer.
 - **Non-BWV Taxonomies & Interactive Circle of Fifths**: Explore Bach's works by Musical Form, clickable 24-Key Circle of Fifths with Baroque *Affektenlehre*, Liturgical Calendar, Life Period, Instrumentation, and Listening Mood.
@@ -41,10 +36,15 @@ uv sync
 # 2. Download an MP3 for any BWV work + performer into web/public/media/audio/BWV-XXXX/
 uv run bach-docs fetch-audio --bwv "BWV 1004" --performer "Hilary Hahn"
 
-# 3. Download additional public-domain PDF scores from Wikimedia Commons
+# 3. Download all curated tracks for a performer or batch-fetch a BWV range
+uv run bach-docs fetch-audio --performer "Glenn Gould"
+uv run bach-docs fetch-audio --bwv-range 846 869 --limit 24
+
+# 4. Pull public-domain Wikimedia Commons recordings + additional PDF scores
+uv run bach-docs fetch-audio --commons --commons-max 25
 uv run bach-docs fetch-scores --max 60
 
-# 4. Re-sync the complete BWV catalog & verify YouTube performer links
+# 5. Re-sync the complete BWV catalog & verify YouTube performer links
 uv run bach-docs sync-catalog
 uv run bach-docs verify-links
 ```

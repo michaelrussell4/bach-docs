@@ -1,5 +1,6 @@
 export type PageId =
   | 'overview'
+  | 'listen'
   | 'catalog'
   | 'timeline'
   | 'taxonomies'
@@ -67,7 +68,14 @@ export interface BwvWork {
   liturgicalSeason: string
   mood: string
   difficulty: DifficultyRating
-  performerGroup: 'keyboard' | 'organ' | 'vocal' | 'cello' | 'violin' | 'orchestral'
+  performerGroup:
+    | 'keyboard'
+    | 'organ'
+    | 'vocal'
+    | 'cello'
+    | 'violin'
+    | 'lute_flute'
+    | 'orchestral'
   performers: PerformerLink[]
   imslpUrl: string
   bachDigitalUrl: string | null
@@ -107,12 +115,4 @@ export interface GalleryItem {
 export interface ActiveTrack {
   work: BwvWork
   track: LocalAudioTrack
-}
-
-export interface ActiveYouTube {
-  bwv: string
-  title: string
-  performer: string
-  videoId: string
-  youtubeUrl: string
 }

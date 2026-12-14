@@ -1,24 +1,29 @@
 import { useEffect, useRef, useState } from 'react'
 import {
+  CloudRain,
   Disc3,
-  ExternalLink,
+  ListMusic,
   Pause,
   Play,
+  Repeat,
+  Repeat1,
+  Shuffle,
   SkipBack,
   SkipForward,
   Volume2,
   X,
 } from 'lucide-react'
-import type { ActiveTrack, ActiveYouTube } from '../types'
+import { ambientEngine } from '../audio/ambientEngine'
+import type { ActiveTrack } from '../types'
+import { AmbientMixer } from './AmbientMixer'
 
 interface AudioPlayerBarProps {
   activeTrack: ActiveTrack | null
   playlist: ActiveTrack[]
+  playlistLabel: string
   onSelectTrack: (t: ActiveTrack) => void
   onCloseAudio: () => void
   onOpenWork: (workId: string) => void
-  activeYouTube: ActiveYouTube | null
-  onCloseYouTube: () => void
 }
 
 function formatTime(sec: number): string {
@@ -31,17 +36,27 @@ function formatTime(sec: number): string {
 export function AudioPlayerBar({
   activeTrack,
   playlist,
+  playlistLabel,
   onSelectTrack,
   onCloseAudio,
   onOpenWork,
-  activeYouTube,
-  onCloseYouTube,
 }: AudioPlayerBarProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const [playing, setPlaying] = useState(false)
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
   const [volume, setVolume] = useState(0.85)
+  const [shuffle, setShuffle] = useState(false)
+  const [repeatMode, setRepeatMode] = useState<'all' | 'one' | 'off'>('all')
+  const [showQueue, setShowQueue] = useState(false)
+  const [showMixer, setShowMixer] = useState(false)
+  const [ambientActive, setAmbientActive] = useState(() => ambientEngine.isAnyActive())
+
+  useEffect(() => {
+    return ambientEngine.subscribe(() => {
+      setAmbientActive(ambientEngine.isAnyActive())
+    })
+  }, [])
 
   useEffect(() => {
     const el = audioRef.current
@@ -66,10 +81,27 @@ export function AudioPlayerBar({
       )
     : -1
 
-  const stepTrack = (delta: number) => {
+  const stepTrack = (delta: number, isAutoEnd = false) => {
     if (!playlist.length) return
-    const nextIdx =
-      currentIndex < 0 ? 0 : (currentIndex + delta + playlist.length) % playlist.length
+    if (isAutoEnd && repeatMode === 'one' && audioRef.current) {
+      audioRef.current.currentTime = 0
+      void audioRef.current.play()
+      return
+    }
+    if (shuffle && playlist.length > 1) {
+      let randIdx = currentIndex
+      while (randIdx === currentIndex) {
+        randIdx = Math.floor(Math.random() * playlist.length)
+      }
+      onSelectTrack(playlist[randIdx])
+      return
+    }
+    const nextRaw = currentIndex < 0 ? 0 : currentIndex + delta
+    if (isAutoEnd && repeatMode === 'off' && nextRaw >= playlist.length) {
+      setPlaying(false)
+      return
+    }
+    const nextIdx = (nextRaw + playlist.length) % playlist.length
     onSelectTrack(playlist[nextIdx])
   }
 
@@ -84,80 +116,129 @@ export function AudioPlayerBar({
     }
   }
 
+  const cycleRepeat = () => {
+    setRepeatMode((m) => (m === 'all' ? 'one' : m === 'one' ? 'off' : 'all'))
+  }
+
+  if (!activeTrack && !ambientActive) {
+    return <audio ref={audioRef} />
+  }
+
   return (
     <>
       <audio
         ref={audioRef}
         onTimeUpdate={() => setCurrentTime(audioRef.current?.currentTime || 0)}
         onLoadedMetadata={() => setDuration(audioRef.current?.duration || 0)}
-        onEnded={() => stepTrack(1)}
+        onEnded={() => stepTrack(1, true)}
         onPause={() => setPlaying(false)}
         onPlay={() => setPlaying(true)}
       />
 
-      {/* YouTube Embedded Performance Modal */}
-      {activeYouTube && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-          <div
-            className="parchment-card w-full max-w-3xl overflow-hidden rounded-2xl"
-            style={{ borderColor: 'var(--accent)' }}
-          >
-            <div
-              className="flex items-center justify-between border-b px-4 py-3"
+      {/* Ambient Soundscape Popover */}
+      {showMixer && (
+        <div
+          className="fixed bottom-20 right-4 z-50 w-[min(92vw,380px)] rounded-2xl border p-4 shadow-2xl backdrop-blur-lg"
+          style={{
+            backgroundColor: 'var(--bg-surface)',
+            borderColor: 'var(--accent)',
+          }}
+        >
+          <div className="mb-3 flex items-center justify-between border-b pb-2" style={{ borderColor: 'var(--border)' }}>
+            <div>
+              <div className="font-display text-xl font-bold">Ambient Soundscape Mixer</div>
+              <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                Blend gentle rain, chirping birds, or warm pink noise beneath Bach
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowMixer(false)}
+              className="rounded-lg border p-1"
               style={{ borderColor: 'var(--border)' }}
             >
-              <div className="min-w-0">
-                <div className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-                  {activeYouTube.bwv} • {activeYouTube.performer}
-                </div>
-                <div className="truncate font-display text-lg font-bold">
-                  {activeYouTube.title}
-                </div>
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+          <AmbientMixer compact />
+        </div>
+      )}
+
+      {/* Up Next Queue Popover */}
+      {showQueue && activeTrack && (
+        <div
+          className="fixed bottom-20 right-4 z-50 max-h-[60vh] w-[min(92vw,420px)] overflow-hidden rounded-2xl border shadow-2xl flex flex-col"
+          style={{
+            backgroundColor: 'var(--bg-surface)',
+            borderColor: 'var(--border-strong)',
+          }}
+        >
+          <div
+            className="flex items-center justify-between border-b px-4 py-3"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-elevated)' }}
+          >
+            <div>
+              <div className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
+                Active Queue ({playlist.length} tracks)
               </div>
-              <div className="flex items-center gap-2">
-                <a
-                  href={activeYouTube.youtubeUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold hover:opacity-80"
-                  style={{ borderColor: 'var(--border)', color: 'var(--text-secondary)' }}
-                >
-                  YouTube <ExternalLink className="h-3.5 w-3.5" />
-                </a>
+              <div className="font-display text-lg font-bold">{playlistLabel}</div>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowQueue(false)}
+              className="rounded-lg border p-1"
+              style={{ borderColor: 'var(--border)' }}
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+          <div className="overflow-y-auto p-2 space-y-1">
+            {playlist.map((item, idx) => {
+              const isCur = idx === currentIndex
+              return (
                 <button
+                  key={`${item.work.id}-${item.track.path}-${idx}`}
                   type="button"
-                  onClick={onCloseYouTube}
-                  className="rounded-lg border p-1.5 hover:opacity-80"
-                  style={{ borderColor: 'var(--border)' }}
+                  onClick={() => onSelectTrack(item)}
+                  className="flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs transition-colors"
+                  style={{
+                    backgroundColor: isCur ? 'var(--accent-soft)' : 'transparent',
+                    color: isCur ? 'var(--accent)' : 'var(--text-primary)',
+                  }}
                 >
-                  <X className="h-4 w-4" />
+                  <div className="min-w-0">
+                    <div className="truncate font-semibold">
+                      <span className="font-mono-code mr-1.5 text-[11px]">{item.work.bwv}</span>
+                      {item.work.title}
+                    </div>
+                    <div className="truncate text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                      {item.track.performer}
+                    </div>
+                  </div>
+                  {item.track.duration && (
+                    <span className="font-mono-code shrink-0 text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                      {item.track.duration}
+                    </span>
+                  )}
                 </button>
-              </div>
-            </div>
-            <div className="aspect-video w-full bg-black">
-              <iframe
-                title={`${activeYouTube.bwv} - ${activeYouTube.performer}`}
-                src={`https://www.youtube-nocookie.com/embed/${activeYouTube.videoId}?autoplay=1`}
-                className="h-full w-full"
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
+              )
+            })}
           </div>
         </div>
       )}
 
-      {/* Persistent Bottom Local MP3 Player */}
-      {activeTrack && (
-        <div
-          className="fixed inset-x-0 bottom-0 z-40 border-t px-4 py-2.5 shadow-2xl backdrop-blur-lg"
-          style={{
-            backgroundColor: 'color-mix(in srgb, var(--bg-surface) 95%, transparent)',
-            borderColor: 'var(--accent)',
-          }}
-        >
-          <div className="mx-auto flex max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-            <div className="flex min-w-0 items-center gap-3">
+      {/* Persistent Bottom Player Bar */}
+      <div
+        className="fixed inset-x-0 bottom-0 z-40 border-t px-3 py-2.5 shadow-2xl backdrop-blur-lg sm:px-4"
+        style={{
+          backgroundColor: 'color-mix(in srgb, var(--bg-surface) 95%, transparent)',
+          borderColor: 'var(--accent)',
+        }}
+      >
+        <div className="mx-auto flex max-w-7xl flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-4">
+          {/* Left: Now Playing Info */}
+          {activeTrack ? (
+            <div className="flex min-w-0 items-center gap-3 md:max-w-[300px]">
               <div
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${
                   playing ? 'animate-spin' : ''
@@ -182,14 +263,32 @@ export function AudioPlayerBar({
                   </span>{' '}
                   — {activeTrack.work.title}
                 </button>
-                <div className="truncate text-xs" style={{ color: 'var(--text-muted)' }}>
-                  Performed by <strong style={{ color: 'var(--text-primary)' }}>{activeTrack.track.performer}</strong> • Local MP3 Vault
+                <div className="truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                  <strong style={{ color: 'var(--text-primary)' }}>{activeTrack.track.performer}</strong> •{' '}
+                  {playlistLabel} ({currentIndex >= 0 ? `${currentIndex + 1}/${playlist.length}` : ''})
                 </div>
               </div>
             </div>
+          ) : (
+            <div className="flex items-center gap-2 text-xs font-semibold" style={{ color: 'var(--accent)' }}>
+              <CloudRain className="h-4 w-4" /> Ambient Soundscape Active
+            </div>
+          )}
 
-            <div className="flex flex-1 items-center gap-3 max-w-xl">
+          {/* Center: Transport & Scrub */}
+          {activeTrack && (
+            <div className="flex flex-1 items-center gap-2 sm:gap-3 max-w-xl">
               <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setShuffle((s) => !s)}
+                  aria-label="Toggle shuffle"
+                  title="Shuffle"
+                  className="rounded-lg p-1.5 transition-colors"
+                  style={{ color: shuffle ? 'var(--accent)' : 'var(--text-muted)' }}
+                >
+                  <Shuffle className="h-3.5 w-3.5" />
+                </button>
                 <button
                   type="button"
                   onClick={() => stepTrack(-1)}
@@ -215,6 +314,20 @@ export function AudioPlayerBar({
                 >
                   <SkipForward className="h-4 w-4" />
                 </button>
+                <button
+                  type="button"
+                  onClick={cycleRepeat}
+                  aria-label={`Repeat mode: ${repeatMode}`}
+                  title={`Repeat: ${repeatMode}`}
+                  className="rounded-lg p-1.5 transition-colors"
+                  style={{ color: repeatMode !== 'off' ? 'var(--accent)' : 'var(--text-muted)' }}
+                >
+                  {repeatMode === 'one' ? (
+                    <Repeat1 className="h-3.5 w-3.5" />
+                  ) : (
+                    <Repeat className="h-3.5 w-3.5" />
+                  )}
+                </button>
               </div>
 
               <span className="font-mono-code text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
@@ -236,31 +349,75 @@ export function AudioPlayerBar({
                 {formatTime(duration)}
               </span>
             </div>
+          )}
 
-            <div className="hidden md:flex items-center gap-2">
-              <Volume2 className="h-4 w-4" style={{ color: 'var(--text-muted)' }} />
-              <input
-                type="range"
-                min={0}
-                max={1}
-                step={0.05}
-                value={volume}
-                onChange={(e) => setVolume(Number(e.target.value))}
-                className="h-1.5 w-20 cursor-pointer accent-amber-700"
-              />
-              <button
-                type="button"
-                onClick={onCloseAudio}
-                aria-label="Close audio bar"
-                className="ml-1 rounded-lg p-1.5 hover:opacity-75"
-                style={{ color: 'var(--text-muted)' }}
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
+          {/* Right: Queue, Ambient Mixer, Volume, Close */}
+          <div className="flex items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setShowMixer((v) => !v)
+                setShowQueue(false)
+              }}
+              className="flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors"
+              style={{
+                borderColor: ambientActive || showMixer ? 'var(--accent)' : 'var(--border)',
+                backgroundColor: ambientActive ? 'var(--accent-soft)' : 'var(--bg-canvas)',
+                color: ambientActive ? 'var(--accent)' : 'var(--text-secondary)',
+              }}
+              title="Toggle Rain, Birds & White Noise Mixer"
+            >
+              <CloudRain className="h-3.5 w-3.5" />
+              <span>Ambience</span>
+            </button>
+
+            {activeTrack && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowQueue((v) => !v)
+                    setShowMixer(false)
+                  }}
+                  className="flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold"
+                  style={{
+                    borderColor: showQueue ? 'var(--accent)' : 'var(--border)',
+                    backgroundColor: showQueue ? 'var(--accent-soft)' : 'var(--bg-canvas)',
+                    color: showQueue ? 'var(--accent)' : 'var(--text-secondary)',
+                  }}
+                  title="Show active playlist queue"
+                >
+                  <ListMusic className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Queue</span>
+                </button>
+
+                <div className="hidden lg:flex items-center gap-1.5">
+                  <Volume2 className="h-4 w-4" style={{ color: 'var(--text-muted)' }} />
+                  <input
+                    type="range"
+                    min={0}
+                    max={1}
+                    step={0.05}
+                    value={volume}
+                    onChange={(e) => setVolume(Number(e.target.value))}
+                    className="h-1.5 w-16 cursor-pointer accent-amber-700"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={onCloseAudio}
+                  aria-label="Close audio bar"
+                  className="rounded-lg p-1.5 hover:opacity-75"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </>
+            )}
           </div>
         </div>
-      )}
+      </div>
     </>
   )
 }

@@ -6,6 +6,7 @@ import {
   Compass,
   FolderTree,
   Gauge,
+  Headphones,
   Home,
   Library,
   MapPin,
@@ -27,6 +28,7 @@ interface NavbarProps {
 
 const NAV_ITEMS: { id: PageId; label: string; icon: typeof Home }[] = [
   { id: 'overview', label: 'Overview', icon: Home },
+  { id: 'listen', label: 'Listen & Mixer', icon: Headphones },
   { id: 'catalog', label: 'BWV Index', icon: Library },
   { id: 'timeline', label: 'Timeline', icon: Clock },
   { id: 'taxonomies', label: 'Groupings', icon: FolderTree },

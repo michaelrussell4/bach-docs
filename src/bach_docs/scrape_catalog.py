@@ -39,6 +39,8 @@ PERFORMER_ROSTERS: dict[str, list[dict[str, str]]] = {
         {"name": "András Schiff", "short": "Schiff", "slug": "andras-schiff"},
         {"name": "Angela Hewitt", "short": "Hewitt", "slug": "angela-hewitt"},
         {"name": "Rosalyn Tureck", "short": "Tureck", "slug": "rosalyn-tureck"},
+        {"name": "Sviatoslav Richter", "short": "S. Richter", "slug": "sviatoslav-richter"},
+        {"name": "Murray Perahia", "short": "Perahia", "slug": "murray-perahia"},
     ],
     "organ": [
         {"name": "Helmut Walcha", "short": "Walcha", "slug": "helmut-walcha"},
@@ -46,11 +48,13 @@ PERFORMER_ROSTERS: dict[str, list[dict[str, str]]] = {
         {"name": "Ton Koopman", "short": "Koopman", "slug": "ton-koopman"},
         {"name": "E. Power Biggs", "short": "Biggs", "slug": "e-power-biggs"},
         {"name": "Karl Richter", "short": "Richter", "slug": "karl-richter"},
+        {"name": "Olivier Latry", "short": "Latry", "slug": "olivier-latry"},
     ],
     "vocal": [
         {"name": "Masaaki Suzuki", "short": "Suzuki", "slug": "masaaki-suzuki"},
         {"name": "John Eliot Gardiner", "short": "Gardiner", "slug": "john-eliot-gardiner"},
         {"name": "Nikolaus Harnoncourt", "short": "Harnoncourt", "slug": "nikolaus-harnoncourt"},
+        {"name": "Philippe Herreweghe", "short": "Herreweghe", "slug": "philippe-herreweghe"},
         {"name": "Ton Koopman", "short": "Koopman", "slug": "ton-koopman"},
         {"name": "Karl Richter", "short": "Richter", "slug": "karl-richter"},
     ],
@@ -58,6 +62,7 @@ PERFORMER_ROSTERS: dict[str, list[dict[str, str]]] = {
         {"name": "Yo-Yo Ma", "short": "Yo-Yo Ma", "slug": "yo-yo-ma"},
         {"name": "Pablo Casals", "short": "Casals", "slug": "pablo-casals"},
         {"name": "Mstislav Rostropovich", "short": "Rostropovich", "slug": "mstislav-rostropovich"},
+        {"name": "Pierre Fournier", "short": "Fournier", "slug": "pierre-fournier"},
         {"name": "Jean-Guihen Queyras", "short": "Queyras", "slug": "jean-guihen-queyras"},
         {"name": "Anner Bylsma", "short": "Bylsma", "slug": "anner-bylsma"},
     ],
@@ -67,6 +72,14 @@ PERFORMER_ROSTERS: dict[str, list[dict[str, str]]] = {
         {"name": "Arthur Grumiaux", "short": "Grumiaux", "slug": "arthur-grumiaux"},
         {"name": "Rachel Podger", "short": "Podger", "slug": "rachel-podger"},
         {"name": "Itzhak Perlman", "short": "Perlman", "slug": "itzhak-perlman"},
+        {"name": "Augustin Hadelich", "short": "Hadelich", "slug": "augustin-hadelich"},
+    ],
+    "lute_flute": [
+        {"name": "Hopkinson Smith", "short": "H. Smith", "slug": "hopkinson-smith"},
+        {"name": "Göran Söllscher", "short": "Söllscher", "slug": "goran-sollscher"},
+        {"name": "Julian Bream", "short": "Bream", "slug": "julian-bream"},
+        {"name": "Emmanuel Pahud", "short": "Pahud", "slug": "emmanuel-pahud"},
+        {"name": "Barthold Kuijken", "short": "Kuijken", "slug": "barthold-kuijken"},
     ],
     "orchestral": [
         {"name": "Trevor Pinnock", "short": "Pinnock", "slug": "trevor-pinnock"},
@@ -74,7 +87,61 @@ PERFORMER_ROSTERS: dict[str, list[dict[str, str]]] = {
         {"name": "Freiburger Barockorchester", "short": "Freiburger", "slug": "freiburger-barockorchester"},
         {"name": "Netherlands Bach Society", "short": "All of Bach", "slug": "netherlands-bach-society"},
         {"name": "Akademie für Alte Musik Berlin", "short": "Akamus", "slug": "akademie-fur-alte-musik-berlin"},
+        {"name": "Karl Richter", "short": "Richter", "slug": "karl-richter"},
     ],
+}
+
+PERFORMER_BY_SLUG: dict[str, dict[str, str]] = {
+    p["slug"]: p for roster in PERFORMER_ROSTERS.values() for p in roster
+}
+
+# Per-piece curated top performers (4-6 tags depending on popularity/canonical repertoire)
+CURATED_PIECE_PERFORMERS: dict[str, list[str]] = {
+    "BWV 988": ["glenn-gould", "rosalyn-tureck", "andras-schiff", "angela-hewitt", "murray-perahia", "arthur-loesser"],
+    "BWV 971": ["angela-hewitt", "glenn-gould", "andras-schiff", "rosalyn-tureck", "murray-perahia", "arthur-loesser"],
+    "BWV 903": ["rosalyn-tureck", "andras-schiff", "angela-hewitt", "glenn-gould", "arthur-loesser"],
+    "BWV 846": ["glenn-gould", "sviatoslav-richter", "andras-schiff", "angela-hewitt", "rosalyn-tureck", "arthur-loesser"],
+    "BWV 847": ["arthur-loesser", "glenn-gould", "sviatoslav-richter", "andras-schiff", "angela-hewitt", "rosalyn-tureck"],
+    "BWV 825": ["glenn-gould", "andras-schiff", "angela-hewitt", "murray-perahia", "arthur-loesser"],
+    "BWV 826": ["andras-schiff", "glenn-gould", "rosalyn-tureck", "angela-hewitt", "murray-perahia"],
+    "BWV 816": ["arthur-loesser", "glenn-gould", "angela-hewitt", "andras-schiff", "murray-perahia"],
+    "BWV 772": ["glenn-gould", "andras-schiff", "angela-hewitt", "rosalyn-tureck"],
+    "BWV 784": ["glenn-gould", "andras-schiff", "angela-hewitt", "arthur-loesser"],
+    "BWV 1004": ["hilary-hahn", "nathan-milstein", "arthur-grumiaux", "rachel-podger", "itzhak-perlman", "augustin-hadelich"],
+    "BWV 1006": ["hilary-hahn", "nathan-milstein", "rachel-podger", "arthur-grumiaux", "augustin-hadelich"],
+    "BWV 1006.1": ["hilary-hahn", "nathan-milstein", "rachel-podger", "arthur-grumiaux", "augustin-hadelich"],
+    "BWV 1007": ["yo-yo-ma", "pablo-casals", "mstislav-rostropovich", "pierre-fournier", "jean-guihen-queyras", "anner-bylsma"],
+    "BWV 1008": ["pablo-casals", "yo-yo-ma", "mstislav-rostropovich", "pierre-fournier", "jean-guihen-queyras"],
+    "BWV 1009": ["pablo-casals", "yo-yo-ma", "mstislav-rostropovich", "pierre-fournier", "anner-bylsma"],
+    "BWV 1010": ["yo-yo-ma", "pablo-casals", "pierre-fournier", "jean-guihen-queyras", "anner-bylsma"],
+    "BWV 1011": ["mstislav-rostropovich", "yo-yo-ma", "pablo-casals", "pierre-fournier", "anner-bylsma"],
+    "BWV 1012": ["yo-yo-ma", "pablo-casals", "mstislav-rostropovich", "pierre-fournier", "jean-guihen-queyras", "anner-bylsma"],
+    "BWV 1013": ["emmanuel-pahud", "barthold-kuijken", "netherlands-bach-society", "freiburger-barockorchester"],
+    "BWV 995": ["hopkinson-smith", "goran-sollscher", "julian-bream", "netherlands-bach-society"],
+    "BWV 996": ["hopkinson-smith", "goran-sollscher", "julian-bream", "netherlands-bach-society"],
+    "BWV 997": ["hopkinson-smith", "goran-sollscher", "julian-bream", "netherlands-bach-society"],
+    "BWV 998": ["hopkinson-smith", "goran-sollscher", "julian-bream", "netherlands-bach-society"],
+    "BWV 999": ["goran-sollscher", "hopkinson-smith", "julian-bream", "netherlands-bach-society"],
+    "BWV 565": ["karl-richter", "helmut-walcha", "marie-claire-alain", "ton-koopman", "e-power-biggs", "olivier-latry"],
+    "BWV 578": ["e-power-biggs", "helmut-walcha", "marie-claire-alain", "ton-koopman", "karl-richter"],
+    "BWV 582": ["helmut-walcha", "marie-claire-alain", "karl-richter", "ton-koopman", "olivier-latry", "e-power-biggs"],
+    "BWV 542": ["helmut-walcha", "marie-claire-alain", "ton-koopman", "karl-richter", "olivier-latry"],
+    "BWV 639": ["helmut-walcha", "marie-claire-alain", "ton-koopman", "e-power-biggs"],
+    "BWV 645": ["ton-koopman", "helmut-walcha", "marie-claire-alain", "e-power-biggs", "karl-richter"],
+    "BWV 1043": ["hilary-hahn", "arthur-grumiaux", "itzhak-perlman", "rachel-podger", "trevor-pinnock", "cafe-zimmermann"],
+    "BWV 1046": ["trevor-pinnock", "cafe-zimmermann", "freiburger-barockorchester", "netherlands-bach-society", "akademie-fur-alte-musik-berlin", "karl-richter"],
+    "BWV 1048": ["trevor-pinnock", "freiburger-barockorchester", "cafe-zimmermann", "netherlands-bach-society", "karl-richter"],
+    "BWV 1050": ["trevor-pinnock", "cafe-zimmermann", "freiburger-barockorchester", "netherlands-bach-society", "akademie-fur-alte-musik-berlin"],
+    "BWV 1067": ["freiburger-barockorchester", "trevor-pinnock", "cafe-zimmermann", "emmanuel-pahud", "netherlands-bach-society"],
+    "BWV 1068": ["trevor-pinnock", "freiburger-barockorchester", "cafe-zimmermann", "karl-richter", "netherlands-bach-society", "akademie-fur-alte-musik-berlin"],
+    "BWV 147.2": ["john-eliot-gardiner", "masaaki-suzuki", "nikolaus-harnoncourt", "ton-koopman", "karl-richter"],
+    "BWV 208": ["masaaki-suzuki", "john-eliot-gardiner", "ton-koopman", "nikolaus-harnoncourt"],
+    "BWV 232": ["john-eliot-gardiner", "masaaki-suzuki", "philippe-herreweghe", "nikolaus-harnoncourt", "karl-richter", "ton-koopman"],
+    "BWV 244": ["john-eliot-gardiner", "masaaki-suzuki", "philippe-herreweghe", "nikolaus-harnoncourt", "karl-richter", "ton-koopman"],
+    "BWV 245": ["john-eliot-gardiner", "masaaki-suzuki", "philippe-herreweghe", "nikolaus-harnoncourt", "ton-koopman"],
+    "BWV 248": ["john-eliot-gardiner", "masaaki-suzuki", "nikolaus-harnoncourt", "ton-koopman", "karl-richter"],
+    "BWV 1079": ["netherlands-bach-society", "trevor-pinnock", "freiburger-barockorchester", "cafe-zimmermann", "nikolaus-harnoncourt"],
+    "BWV 1080": ["glenn-gould", "netherlands-bach-society", "andras-schiff", "helmut-walcha", "freiburger-barockorchester"],
 }
 
 # Curated Henle/ABRSM-aligned difficulty grades: (technical, musical, sight_reading)
@@ -537,7 +604,7 @@ def compute_difficulty(bwv_key: str, form: str, inst_group: str) -> dict[str, An
 
 
 def choose_performer_group(inst_group: str) -> str:
-    """Map instrumentation group to one of the 6 top-5 performer rosters."""
+    """Map instrumentation group to one of the curated performer rosters."""
     if inst_group == "Solo Keyboard":
         return "keyboard"
     if inst_group == "Solo Organ":
@@ -546,14 +613,34 @@ def choose_performer_group(inst_group: str) -> str:
         return "cello"
     if inst_group == "Solo Violin":
         return "violin"
+    if inst_group == "Solo Lute & Flute":
+        return "lute_flute"
     if inst_group in ("Cantatas & Passions", "Masses & Motets", "Four-Part Chorales", "Songs & Arias"):
         return "vocal"
     return "orchestral"
 
 
-def build_default_performers(bwv_label: str, title: str, perf_group: str) -> list[dict[str, Any]]:
-    """Build 5 performer entries with clean targeted YouTube search URLs."""
-    roster = PERFORMER_ROSTERS[perf_group]
+def build_default_performers(
+    bwv_label: str,
+    title: str,
+    perf_group: str,
+    inst_group: str,
+    chapter: str,
+) -> list[dict[str, Any]]:
+    """Build 3-6 per-piece performer tags with clean YouTube search URLs."""
+    if bwv_label in CURATED_PIECE_PERFORMERS:
+        roster = [PERFORMER_BY_SLUG[s] for s in CURATED_PIECE_PERFORMERS[bwv_label] if s in PERFORMER_BY_SLUG]
+    else:
+        full_roster = PERFORMER_ROSTERS.get(perf_group, PERFORMER_ROSTERS["orchestral"])
+        clean_num = bwv_label.replace("BWV ", "").strip()
+        if clean_num in CURATED_DIFFICULTY:
+            target_count = 5
+        elif inst_group in ("Four-Part Chorales", "Songs & Arias") or "Anhang" in chapter:
+            target_count = 3
+        else:
+            target_count = 4
+        roster = full_roster[:target_count]
+
     short_title = re.sub(r"\(.*?\)", "", title).strip()[:40]
     out: list[dict[str, Any]] = []
     for p in roster:
@@ -726,7 +813,9 @@ def fetch_and_parse_catalog(output_dir: Path) -> list[dict[str, Any]]:
         mood = classify_mood(musical_form, mode, title)
         difficulty = compute_difficulty(bwv_label, musical_form, inst_group)
         perf_group = choose_performer_group(inst_group)
-        performers = build_default_performers(bwv_label, title, perf_group)
+        performers = build_default_performers(
+            bwv_label, title, perf_group, inst_group, CHAPTER_NAMES.get(chap_key, "Other")
+        )
 
         # Unique slug ID
         base_id = re.sub(r"[^a-zA-Z0-9]+", "-", bwv_label).strip("-")
@@ -777,6 +866,36 @@ def fetch_and_parse_catalog(output_dir: Path) -> list[dict[str, Any]]:
 
     output_dir.mkdir(parents=True, exist_ok=True)
     catalog_path = output_dir / "bwv_catalog.json"
+
+    # Preserve existing localScorePath, localAudio, and verified YouTube metadata when syncing
+    if catalog_path.exists():
+        try:
+            old_works = json.loads(catalog_path.read_text(encoding="utf-8"))
+            old_by_id = {ow["id"]: ow for ow in old_works}
+            for w in works:
+                prev = old_by_id.get(w["id"])
+                if not prev:
+                    continue
+                if prev.get("localScorePath"):
+                    w["localScorePath"] = prev["localScorePath"]
+                    w["localScoreSource"] = prev.get("localScoreSource")
+                if prev.get("localAudio"):
+                    w["localAudio"] = prev["localAudio"]
+                prev_perfs = {p["slug"]: p for p in prev.get("performers", []) if p.get("verified")}
+                for p in w["performers"]:
+                    if p["slug"] in prev_perfs:
+                        p.update(
+                            {
+                                "videoId": prev_perfs[p["slug"]].get("videoId"),
+                                "videoTitle": prev_perfs[p["slug"]].get("videoTitle"),
+                                "duration": prev_perfs[p["slug"]].get("duration"),
+                                "youtubeUrl": prev_perfs[p["slug"]].get("youtubeUrl", p["youtubeUrl"]),
+                                "verified": True,
+                            }
+                        )
+        except Exception:
+            pass
+
     catalog_path.write_text(json.dumps(works, ensure_ascii=False, indent=2), encoding="utf-8")
 
     meta = build_catalog_meta(works)

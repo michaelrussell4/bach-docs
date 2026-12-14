@@ -6,12 +6,16 @@ import argparse
 from pathlib import Path
 
 from bach_docs.fetch_media import (
+    attach_local_audio,
     download_single_audio,
+    fetch_commons_audio,
     fetch_curated_audio,
     fetch_images,
     fetch_scores,
     load_catalog,
+    resolve_work_by_bwv,
     save_catalog,
+    sync_local_audio,
     verify_performer_links,
 )
 from bach_docs.scrape_catalog import fetch_and_parse_catalog
@@ -36,12 +40,17 @@ def main() -> None:
     sub.add_parser("fetch-images", help="Download historical portraits, places, and manuscripts")
     p_scores = sub.add_parser("fetch-scores", help="Download public-domain PDF sheet music")
     p_scores.add_argument("--max", type=int, default=36, help="Max PDF scores to download")
-    sub.add_parser("verify-links", help="Verify top-5 YouTube performer links for flagship works")
+    sub.add_parser("verify-links", help="Verify top performer YouTube links for flagship works")
+    sub.add_parser("sync-audio", help="Scan local audio folders and link all valid MP3s in catalog")
 
-    p_audio = sub.add_parser("fetch-audio", help="Download curated MP3s or a specific BWV + performer")
+    p_audio = sub.add_parser("fetch-audio", help="Download curated MP3s, Commons recordings, or BWV ranges")
     p_audio.add_argument("--bwv", type=str, help="Specific BWV number (e.g. 'BWV 988')")
     p_audio.add_argument("--performer", type=str, help="Performer name (e.g. 'Glenn Gould')")
     p_audio.add_argument("--query", type=str, help="Optional custom YouTube search query")
+    p_audio.add_argument("--commons", action="store_true", help="Also fetch public-domain Wikimedia Commons audio")
+    p_audio.add_argument("--commons-max", type=int, default=25, help="Max Wikimedia Commons tracks to fetch")
+    p_audio.add_argument("--bwv-range", nargs=2, type=int, metavar=("START", "END"), help="Batch fetch a numeric BWV range")
+    p_audio.add_argument("--limit", type=int, default=30, help="Max tracks for --bwv-range batch mode")
 
     sub.add_parser("build-all", help="Run full sync-catalog + images + scores + verify-links + audio")
 
@@ -60,6 +69,9 @@ def main() -> None:
     elif args.command == "verify-links":
         n = verify_performer_links(pub)
         print(f"Verified {n} YouTube performer links.")
+    elif args.command == "sync-audio":
+        n = sync_local_audio(pub)
+        print(f"Synced {n} local MP3 tracks.")
     elif args.command == "fetch-audio":
         if args.bwv and args.performer:
             bwv_norm = args.bwv if args.bwv.upper().startswith("BWV") else f"BWV {args.bwv}"
@@ -67,17 +79,37 @@ def main() -> None:
             res = download_single_audio(bwv_norm, args.performer, q, pub)
             if res and (pub / "data" / "bwv_catalog.json").exists():
                 works = load_catalog(pub / "data")
-                for w in works:
-                    if w["bwv"].lower() == bwv_norm.lower():
-                        existing = [a for a in w.get("localAudio", []) if a.get("slug") != res["slug"]]
-                        existing.append(res)
-                        w["localAudio"] = existing
-                        break
-                save_catalog(pub / "data", works)
+                w = resolve_work_by_bwv(works, bwv_norm)
+                if w:
+                    attach_local_audio(w, res)
+                    save_catalog(pub / "data", works)
             print("Result:", res)
+        elif args.bwv_range:
+            start, end = args.bwv_range
+            works = load_catalog(pub / "data")
+            fetched = 0
+            for w in works:
+                if fetched >= args.limit:
+                    break
+                if not (start <= w["bwvSort"] <= end):
+                    continue
+                perf = (
+                    args.performer
+                    or (w["performers"][0]["name"] if w.get("performers") else "Netherlands Bach Society")
+                )
+                q = f"Bach {w['bwv']} {w['title'][:38]} {perf}"
+                res = download_single_audio(w["bwv"], perf, q, pub)
+                if res:
+                    attach_local_audio(w, res)
+                    fetched += 1
+            save_catalog(pub / "data", works)
+            print(f"Batch fetched {fetched} tracks in BWV {start}–{end}.")
         else:
-            n = fetch_curated_audio(pub)
-            print(f"Ready with {n} local MP3 tracks.")
+            n = fetch_curated_audio(pub, performer_filter=args.performer)
+            print(f"Ready with {n} curated local MP3 tracks.")
+            if args.commons:
+                c = fetch_commons_audio(pub, max_tracks=args.commons_max)
+                print(f"Added {c} Wikimedia Commons tracks.")
     elif args.command == "build-all":
         works = fetch_and_parse_catalog(pub / "data")
         print(f"[build-all] Catalog: {len(works)} works")
@@ -88,4 +120,5 @@ def main() -> None:
         n_links = verify_performer_links(pub)
         print(f"[build-all] YouTube verified links: {n_links}")
         n_audio = fetch_curated_audio(pub)
-        print(f"[build-all] Audio: {n_audio} local MP3 tracks")
+        c_audio = fetch_commons_audio(pub, max_tracks=25)
+        print(f"[build-all] Audio: {n_audio} curated + {c_audio} Commons MP3 tracks")

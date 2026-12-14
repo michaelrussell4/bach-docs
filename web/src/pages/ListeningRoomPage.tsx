@@ -1,0 +1,313 @@
+import { useMemo, useState } from 'react'
+import { CloudRain, Disc3, ListMusic, Play, Terminal, User } from 'lucide-react'
+import { AmbientMixer } from '../components/AmbientMixer'
+import type { ActiveTrack, BwvWork } from '../types'
+
+interface ListeningRoomPageProps {
+  allTracks: ActiveTrack[]
+  activeTrack: ActiveTrack | null
+  onStartPlaylist: (tracks: ActiveTrack[], label: string, startTrack?: ActiveTrack) => void
+  onOpenWork: (work: BwvWork) => void
+}
+
+type GroupingMode = 'all' | 'performer' | 'genre' | 'period'
+
+export function ListeningRoomPage({
+  allTracks,
+  activeTrack,
+  onStartPlaylist,
+  onOpenWork,
+}: ListeningRoomPageProps) {
+  const [mode, setMode] = useState<GroupingMode>('all')
+  const [selectedKey, setSelectedKey] = useState<string>('ALL')
+
+  const orderedAll = useMemo(() => {
+    return [...allTracks].sort((a, b) => a.work.bwvSort - b.work.bwvSort)
+  }, [allTracks])
+
+  const performerGroups = useMemo(() => {
+    const map = new Map<string, { label: string; tracks: ActiveTrack[] }>()
+    for (const item of orderedAll) {
+      const slug = item.track.slug
+      const existing = map.get(slug)
+      if (existing) existing.tracks.push(item)
+      else map.set(slug, { label: item.track.performer, tracks: [item] })
+    }
+    return Array.from(map.entries())
+      .map(([key, val]) => ({ key, ...val }))
+      .sort((a, b) => b.tracks.length - a.tracks.length)
+  }, [orderedAll])
+
+  const genreGroups = useMemo(() => {
+    const map = new Map<string, ActiveTrack[]>()
+    for (const item of orderedAll) {
+      const g = item.work.instrumentGroup
+      const arr = map.get(g)
+      if (arr) arr.push(item)
+      else map.set(g, [item])
+    }
+    return Array.from(map.entries())
+      .map(([key, tracks]) => ({ key, label: key, tracks }))
+      .sort((a, b) => b.tracks.length - a.tracks.length)
+  }, [orderedAll])
+
+  const periodGroups = useMemo(() => {
+    const map = new Map<string, ActiveTrack[]>()
+    for (const item of orderedAll) {
+      const p = item.work.period
+      const arr = map.get(p)
+      if (arr) arr.push(item)
+      else map.set(p, [item])
+    }
+    return Array.from(map.entries()).map(([key, tracks]) => ({ key, label: key, tracks }))
+  }, [orderedAll])
+
+  const currentBuckets =
+    mode === 'performer' ? performerGroups : mode === 'genre' ? genreGroups : periodGroups
+
+  const activePlaylist = useMemo(() => {
+    if (mode === 'all') {
+      return { label: 'All Hosted Works (BWV Order)', tracks: orderedAll }
+    }
+    const found = currentBuckets.find((b) => b.key === selectedKey) || currentBuckets[0]
+    return found
+      ? { label: found.label, tracks: found.tracks }
+      : { label: 'All Hosted Works', tracks: orderedAll }
+  }, [mode, selectedKey, orderedAll, currentBuckets])
+
+  return (
+    <div className="space-y-8">
+      {/* Header */}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
+            <Disc3 className="h-4 w-4" /> Continuous Local MP3 Playback • Zero Blocked Videos
+          </div>
+          <h1 className="font-display text-4xl font-bold">Listening Room &amp; Soundscape Studio</h1>
+          <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
+            Stream every locally hosted Bach MP3 in BWV index order, by performer, by genre, or by life period—and blend in gentle rain, morning birds chirping, or warm pink noise.
+          </p>
+        </div>
+
+        {orderedAll.length > 0 && (
+          <button
+            type="button"
+            onClick={() => onStartPlaylist(orderedAll, 'All Hosted Bach (BWV Order)')}
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold text-white shadow-md transition-transform hover:scale-[1.02]"
+            style={{ backgroundColor: 'var(--accent)' }}
+          >
+            <Play className="h-4 w-4" /> Play All ({orderedAll.length} Works in BWV Order)
+          </button>
+        )}
+      </div>
+
+      {/* Mode Switcher */}
+      <div className="flex flex-wrap gap-2">
+        {[
+          { id: 'all' as const, label: `All BWV Order (${orderedAll.length})` },
+          { id: 'performer' as const, label: `By Performer (${performerGroups.length})` },
+          { id: 'genre' as const, label: `By Instrumentation (${genreGroups.length})` },
+          { id: 'period' as const, label: `By Life Period (${periodGroups.length})` },
+        ].map((tab) => {
+          const active = mode === tab.id
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => {
+                setMode(tab.id)
+                setSelectedKey('ALL')
+              }}
+              className="rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors"
+              style={{
+                borderColor: active ? 'var(--accent)' : 'var(--border)',
+                backgroundColor: active ? 'var(--accent-soft)' : 'var(--bg-surface)',
+                color: active ? 'var(--accent)' : 'var(--text-secondary)',
+              }}
+            >
+              {tab.label}
+            </button>
+          )
+        })}
+      </div>
+
+      {/* Performer / Genre / Period Cards */}
+      {mode !== 'all' && (
+        <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {currentBuckets.map((bucket) => {
+            const isSel = activePlaylist.label === bucket.label
+            return (
+              <div
+                key={bucket.key}
+                className="parchment-card flex flex-col justify-between rounded-2xl p-4 transition-all"
+                style={{
+                  borderColor: isSel ? 'var(--accent)' : 'var(--border)',
+                  backgroundColor: isSel ? 'var(--accent-soft)' : 'var(--bg-surface)',
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={() => setSelectedKey(bucket.key)}
+                  className="text-left"
+                >
+                  <div className="flex items-center gap-2">
+                    <User className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
+                    <span className="font-display text-xl font-bold leading-tight">{bucket.label}</span>
+                  </div>
+                  <div className="mt-1 text-xs" style={{ color: 'var(--text-muted)' }}>
+                    {bucket.tracks.length} hosted MP3 track{bucket.tracks.length === 1 ? '' : 's'}
+                  </div>
+                </button>
+                <div className="mt-3 flex items-center justify-between gap-2 border-t pt-2.5" style={{ borderColor: 'var(--border)' }}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedKey(bucket.key)
+                      onStartPlaylist(bucket.tracks, bucket.label)
+                    }}
+                    className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-white"
+                    style={{ backgroundColor: 'var(--accent)' }}
+                  >
+                    <Play className="h-3 w-3" /> Play All
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedKey(bucket.key)}
+                    className="text-xs font-semibold underline"
+                    style={{ color: 'var(--text-secondary)' }}
+                  >
+                    View Tracklist
+                  </button>
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      )}
+
+      {/* Main Split: Playlist Tracklist + Full Ambient Soundscape Mixer */}
+      <div className="grid gap-6 lg:grid-cols-12">
+        {/* Tracklist */}
+        <div className="parchment-card flex flex-col overflow-hidden rounded-3xl lg:col-span-7">
+          <div
+            className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-4"
+            style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-elevated)' }}
+          >
+            <div>
+              <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
+                <ListMusic className="h-3.5 w-3.5" /> Playlist Queue ({activePlaylist.tracks.length} tracks)
+              </div>
+              <h2 className="font-display text-2xl font-bold">{activePlaylist.label}</h2>
+            </div>
+            {activePlaylist.tracks.length > 0 && (
+              <button
+                type="button"
+                onClick={() => onStartPlaylist(activePlaylist.tracks, activePlaylist.label)}
+                className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold text-white"
+                style={{ backgroundColor: 'var(--accent)' }}
+              >
+                <Play className="h-3.5 w-3.5" /> Start Playlist
+              </button>
+            )}
+          </div>
+
+          <div className="max-h-[560px] divide-y overflow-y-auto" style={{ borderColor: 'var(--border)' }}>
+            {activePlaylist.tracks.map((item, idx) => {
+              const isPlayingThis =
+                activeTrack?.work.id === item.work.id &&
+                activeTrack?.track.path === item.track.path
+              return (
+                <div
+                  key={`${item.work.id}-${item.track.path}-${idx}`}
+                  className="flex items-center justify-between gap-3 px-4 py-3 transition-colors"
+                  style={{
+                    backgroundColor: isPlayingThis ? 'var(--accent-soft)' : 'transparent',
+                  }}
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onStartPlaylist(activePlaylist.tracks, activePlaylist.label, item)
+                      }
+                      className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white transition-transform hover:scale-105"
+                      style={{
+                        backgroundColor: isPlayingThis ? 'var(--forest)' : 'var(--accent)',
+                      }}
+                      title="Play this track"
+                    >
+                      <Play className="h-3.5 w-3.5 ml-0.5" />
+                    </button>
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => onOpenWork(item.work)}
+                          className="font-mono-code text-xs font-bold hover:underline"
+                          style={{ color: 'var(--accent)' }}
+                        >
+                          {item.work.bwv}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onOpenWork(item.work)}
+                          className="truncate text-left text-sm font-semibold hover:underline"
+                        >
+                          {item.work.title}
+                        </button>
+                      </div>
+                      <div className="truncate text-xs" style={{ color: 'var(--text-muted)' }}>
+                        <strong style={{ color: 'var(--text-secondary)' }}>{item.track.performer}</strong> •{' '}
+                        {item.work.instrumentGroup}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="font-mono-code shrink-0 text-xs" style={{ color: 'var(--text-muted)' }}>
+                    {item.track.duration || '—'}
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Full Ambient Soundscape Mixer + CLI Expansion */}
+        <div className="space-y-6 lg:col-span-5">
+          <div className="parchment-card rounded-3xl p-5 sm:p-6">
+            <div className="mb-4 border-b pb-3" style={{ borderColor: 'var(--border)' }}>
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
+                <CloudRain className="h-4 w-4" /> Procedural Web Audio Layering
+              </div>
+              <h2 className="font-display text-2xl font-bold">Ambient Soundscape Mixer</h2>
+              <p className="mt-1 text-xs" style={{ color: 'var(--text-secondary)' }}>
+                Layer gentle rain, woodland birds chirping, warm pink noise, forest wind, or cozy hearth warmth directly over your Bach playlist—generated live in your browser.
+              </p>
+            </div>
+            <AmbientMixer />
+          </div>
+
+          <div className="parchment-card rounded-3xl p-5 space-y-2.5">
+            <div className="flex items-center gap-2 font-display text-xl font-bold">
+              <Terminal className="h-4 w-4" style={{ color: 'var(--accent)' }} />
+              Download More Performers or Full BWV Ranges Locally
+            </div>
+            <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+              Want every Goldberg Variation, all 48 WTC preludes &amp; fugues, or every cantata on your disk? Run the built-in CLI locally:
+            </p>
+            <pre
+              className="font-mono-code overflow-x-auto rounded-xl border p-3 text-[11px]"
+              style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-elevated)' }}
+            >{`# Fetch all curated tracks for one performer
+uv run bach-docs fetch-audio --performer "Glenn Gould"
+
+# Batch-fetch a BWV range (e.g. WTC Book I: 846-869)
+uv run bach-docs fetch-audio --bwv-range 846 869 --limit 24
+
+# Pull public-domain Wikimedia Commons audio
+uv run bach-docs fetch-audio --commons --commons-max 40`}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

@@ -7,13 +7,13 @@ import { ArchivePage } from './pages/ArchivePage'
 import { BiographyPage } from './pages/BiographyPage'
 import { CatalogPage } from './pages/CatalogPage'
 import { DifficultyPage } from './pages/DifficultyPage'
+import { ListeningRoomPage } from './pages/ListeningRoomPage'
 import { MapPage } from './pages/MapPage'
 import { OverviewPage } from './pages/OverviewPage'
 import { TaxonomiesPage } from './pages/TaxonomiesPage'
 import { TimelinePage } from './pages/TimelinePage'
 import type {
   ActiveTrack,
-  ActiveYouTube,
   BwvWork,
   CatalogMeta,
   GalleryItem,
@@ -42,7 +42,8 @@ export function App() {
 
   const [selectedWork, setSelectedWork] = useState<BwvWork | null>(null)
   const [activeTrack, setActiveTrack] = useState<ActiveTrack | null>(null)
-  const [activeYouTube, setActiveYouTube] = useState<ActiveYouTube | null>(null)
+  const [customPlaylist, setCustomPlaylist] = useState<ActiveTrack[] | null>(null)
+  const [playlistLabel, setPlaylistLabel] = useState<string>('All Hosted Bach (BWV Order)')
 
   const [userRatings, setUserRatings] = useState<Record<string, UserRating>>(() => {
     try {
@@ -63,11 +64,11 @@ export function App() {
   }, [darkMode])
 
   useEffect(() => {
-    // Support hash deep linking (#catalog, #map, etc.)
     const syncFromHash = () => {
       const h = window.location.hash.replace('#', '') as PageId
       const valid: PageId[] = [
         'overview',
+        'listen',
         'catalog',
         'timeline',
         'taxonomies',
@@ -130,6 +131,22 @@ export function App() {
     }
     return out
   }, [works])
+
+  const activePlaylist = customPlaylist && customPlaylist.length > 0 ? customPlaylist : audioTracks
+
+  const handlePlaySingle = (t: ActiveTrack) => {
+    if (!customPlaylist) {
+      setPlaylistLabel('All Hosted Bach (BWV Order)')
+    }
+    setActiveTrack(t)
+  }
+
+  const handleStartPlaylist = (tracks: ActiveTrack[], label: string, startTrack?: ActiveTrack) => {
+    if (!tracks.length) return
+    setCustomPlaylist(tracks)
+    setPlaylistLabel(label)
+    setActiveTrack(startTrack || tracks[0])
+  }
 
   const saveRating = (workId: string, rating: UserRating) => {
     setUserRatings((prev) => {
@@ -204,31 +221,37 @@ export function App() {
                 audioTracks={audioTracks}
                 onNavigate={navigate}
                 onOpenWork={setSelectedWork}
-                onPlayLocal={setActiveTrack}
+                onPlayLocal={handlePlaySingle}
+              />
+            )}
+            {activePage === 'listen' && (
+              <ListeningRoomPage
+                allTracks={audioTracks}
+                activeTrack={activeTrack}
+                onStartPlaylist={handleStartPlaylist}
+                onOpenWork={setSelectedWork}
               />
             )}
             {activePage === 'catalog' && (
               <CatalogPage
                 works={works}
-                meta={meta}
                 userRatings={userRatings}
                 onOpenWork={setSelectedWork}
-                onPlayLocal={setActiveTrack}
-                onPlayYouTube={setActiveYouTube}
+                onStartPlaylist={handleStartPlaylist}
               />
             )}
             {activePage === 'timeline' && (
               <TimelinePage
                 works={works}
                 onOpenWork={setSelectedWork}
-                onPlayLocal={setActiveTrack}
+                onPlayLocal={handlePlaySingle}
               />
             )}
             {activePage === 'taxonomies' && (
               <TaxonomiesPage
                 works={works}
                 onOpenWork={setSelectedWork}
-                onPlayLocal={setActiveTrack}
+                onPlayLocal={handlePlaySingle}
               />
             )}
             {activePage === 'difficulty' && (
@@ -273,20 +296,18 @@ export function App() {
           work={selectedWork}
           userRating={userRatings[selectedWork.id]}
           onSaveRating={saveRating}
-          onPlayLocal={setActiveTrack}
-          onPlayYouTube={setActiveYouTube}
+          onPlayLocal={handlePlaySingle}
           onClose={() => setSelectedWork(null)}
         />
       )}
 
       <AudioPlayerBar
         activeTrack={activeTrack}
-        playlist={audioTracks}
+        playlist={activePlaylist}
+        playlistLabel={playlistLabel}
         onSelectTrack={setActiveTrack}
         onCloseAudio={() => setActiveTrack(null)}
         onOpenWork={openWorkById}
-        activeYouTube={activeYouTube}
-        onCloseYouTube={() => setActiveYouTube(null)}
       />
     </div>
   )

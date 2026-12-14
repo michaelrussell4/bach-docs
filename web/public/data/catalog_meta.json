@@ -1,9 +1,9 @@
 {
   "totalWorks": 1593,
-  "verifiedPerformerLinks": 185,
+  "verifiedPerformerLinks": 160,
   "localScoresCount": 16,
-  "localAudioTracksCount": 16,
-  "worksWithLocalAudio": 16,
+  "localAudioTracksCount": 80,
+  "worksWithLocalAudio": 68,
   "performerRosters": {
     "keyboard": [
       {
@@ -30,6 +30,16 @@
         "name": "Rosalyn Tureck",
         "short": "Tureck",
         "slug": "rosalyn-tureck"
+      },
+      {
+        "name": "Sviatoslav Richter",
+        "short": "S. Richter",
+        "slug": "sviatoslav-richter"
+      },
+      {
+        "name": "Murray Perahia",
+        "short": "Perahia",
+        "slug": "murray-perahia"
       }
     ],
     "organ": [
@@ -57,6 +67,11 @@
         "name": "Karl Richter",
         "short": "Richter",
         "slug": "karl-richter"
+      },
+      {
+        "name": "Olivier Latry",
+        "short": "Latry",
+        "slug": "olivier-latry"
       }
     ],
     "vocal": [
@@ -74,6 +89,11 @@
         "name": "Nikolaus Harnoncourt",
         "short": "Harnoncourt",
         "slug": "nikolaus-harnoncourt"
+      },
+      {
+        "name": "Philippe Herreweghe",
+        "short": "Herreweghe",
+        "slug": "philippe-herreweghe"
       },
       {
         "name": "Ton Koopman",
@@ -101,6 +121,11 @@
         "name": "Mstislav Rostropovich",
         "short": "Rostropovich",
         "slug": "mstislav-rostropovich"
+      },
+      {
+        "name": "Pierre Fournier",
+        "short": "Fournier",
+        "slug": "pierre-fournier"
       },
       {
         "name": "Jean-Guihen Queyras",
@@ -138,6 +163,38 @@
         "name": "Itzhak Perlman",
         "short": "Perlman",
         "slug": "itzhak-perlman"
+      },
+      {
+        "name": "Augustin Hadelich",
+        "short": "Hadelich",
+        "slug": "augustin-hadelich"
+      }
+    ],
+    "lute_flute": [
+      {
+        "name": "Hopkinson Smith",
+        "short": "H. Smith",
+        "slug": "hopkinson-smith"
+      },
+      {
+        "name": "Göran Söllscher",
+        "short": "Söllscher",
+        "slug": "goran-sollscher"
+      },
+      {
+        "name": "Julian Bream",
+        "short": "Bream",
+        "slug": "julian-bream"
+      },
+      {
+        "name": "Emmanuel Pahud",
+        "short": "Pahud",
+        "slug": "emmanuel-pahud"
+      },
+      {
+        "name": "Barthold Kuijken",
+        "short": "Kuijken",
+        "slug": "barthold-kuijken"
       }
     ],
     "orchestral": [
@@ -165,6 +222,11 @@
         "name": "Akademie für Alte Musik Berlin",
         "short": "Akamus",
         "slug": "akademie-fur-alte-musik-berlin"
+      },
+      {
+        "name": "Karl Richter",
+        "short": "Richter",
+        "slug": "karl-richter"
       }
     ]
   },
