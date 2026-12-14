@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Coins, ExternalLink, Heart, Image as ImageIcon, MapPin, Users, X } from 'lucide-react'
 import {
   BACH_CHILDREN,
@@ -21,8 +21,17 @@ export function BiographyPage({ works, gallery, onOpenWork }: BiographyPageProps
     BACH_FAMILY_TREE.find((f) => f.highlight) || BACH_FAMILY_TREE[0]
   )
   const [childFilter, setChildFilter] = useState<'all' | 'maria-barbara' | 'anna-magdalena' | 'survived'>('all')
+  const [detailPulse, setDetailPulse] = useState(false)
   const [galleryCat, setGalleryCat] = useState('ALL')
   const [lightbox, setLightbox] = useState<GalleryItem | null>(null)
+  const familyTreeRef = useRef<HTMLElement | null>(null)
+  const pulseTimerRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (pulseTimerRef.current !== null) window.clearTimeout(pulseTimerRef.current)
+    }
+  }, [])
 
   const chapter = BIO_CHAPTERS.find((c) => c.id === activeChapterId) || BIO_CHAPTERS[0]
   const galleryCats = ['ALL', ...Array.from(new Set(gallery.map((g) => g.category)))]
@@ -39,7 +48,12 @@ export function BiographyPage({ works, gallery, onOpenWork }: BiographyPageProps
   const selectFamilyById = (familyId?: string) => {
     if (!familyId) return
     const match = BACH_FAMILY_TREE.find((f) => f.id === familyId)
-    if (match) setSelectedFamily(match)
+    if (!match) return
+    setSelectedFamily(match)
+    familyTreeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    setDetailPulse(true)
+    if (pulseTimerRef.current !== null) window.clearTimeout(pulseTimerRef.current)
+    pulseTimerRef.current = window.setTimeout(() => setDetailPulse(false), 1200)
   }
 
   const openByBwv = (bwv: string) => {
@@ -159,7 +173,7 @@ export function BiographyPage({ works, gallery, onOpenWork }: BiographyPageProps
       </section>
 
       {/* 7-Generation Family Tree */}
-      <section className="space-y-4">
+      <section ref={familyTreeRef} className="scroll-mt-24 space-y-4">
         <div className="flex items-center gap-2">
           <Users className="h-5 w-5" style={{ color: 'var(--accent)' }} />
           <h2 className="font-display text-3xl font-bold">Seven Generations of the Bach Musical Dynasty</h2>
@@ -204,7 +218,12 @@ export function BiographyPage({ works, gallery, onOpenWork }: BiographyPageProps
               })}
             </div>
 
-            <div data-testid="family-detail-card" className="parchment-inset rounded-2xl p-5 lg:col-span-4">
+            <div
+              data-testid="family-detail-card"
+              className={`parchment-inset rounded-2xl p-5 transition-all duration-300 lg:col-span-4 ${
+                detailPulse ? 'ring-2 ring-[var(--accent)] shadow-lg' : ''
+              }`}
+            >
               <div className="font-mono-code text-xs font-semibold uppercase" style={{ color: 'var(--accent)' }}>
                 Generation {selectedFamily.generation} • {selectedFamily.dates}
               </div>
@@ -297,6 +316,7 @@ export function BiographyPage({ works, gallery, onOpenWork }: BiographyPageProps
                       </button>
                       <button
                         type="button"
+                        data-testid={`inspect-in-tree-${m.id}`}
                         onClick={() => selectFamilyById(m.familyId)}
                         className="rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition-colors hover:underline"
                         style={{
@@ -305,7 +325,7 @@ export function BiographyPage({ works, gallery, onOpenWork }: BiographyPageProps
                           color: 'var(--text-secondary)',
                         }}
                       >
-                        Inspect in Tree
+                        View in Tree ↑
                       </button>
                     </div>
                   </div>
