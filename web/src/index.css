@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --bg-canvas: #f8f3e8;
+    --bg-surface: #fffdf8;
+    --bg-elevated: #f1e8d6;
+    --bg-muted: #e9dec7;
+    --text-primary: #1f1914;
+    --text-secondary: #5c4e3e;
+    --text-muted: #7d6d5a;
+    --accent: #9b6a1f;
+    --accent-bright: #c58d31;
+    --accent-soft: rgba(155, 106, 31, 0.12);
+    --burgundy: #7a2626;
+    --forest: #245a46;
+    --border: rgba(105, 83, 56, 0.22);
+    --border-strong: rgba(105, 83, 56, 0.38);
+    --shadow-card: 0 8px 28px -10px rgba(45, 32, 16, 0.12);
+  }
+
+  html.dark {
+    --bg-canvas: #14100d;
+    --bg-surface: #1d1712;
+    --bg-elevated: #271f18;
+    --bg-muted: #32271e;
+    --text-primary: #f4ece0;
+    --text-secondary: #cbbba5;
+    --text-muted: #988670;
+    --accent: #d49e43;
+    --accent-bright: #e8b861;
+    --accent-soft: rgba(212, 158, 67, 0.15);
+    --burgundy: #d16666;
+    --forest: #4da886;
+    --border: rgba(218, 191, 150, 0.16);
+    --border-strong: rgba(218, 191, 150, 0.3);
+    --shadow-card: 0 10px 32px -10px rgba(0, 0, 0, 0.55);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  .font-mono-code {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+}
+
+.parchment-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.parchment-inset {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.baroque-divider {
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--border-strong),
+    var(--accent),
+    var(--border-strong),
+    transparent
+  );
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Leaflet custom styling */
+.leaflet-container {
+  font-family: "Inter", sans-serif;
+  background: #e9e0cc;
+}
+html.dark .leaflet-tile-pane {
+  filter: sepia(0.28) brightness(0.86) contrast(1.05);
+}

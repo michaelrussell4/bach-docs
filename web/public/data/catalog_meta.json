@@ -1,0 +1,544 @@
+{
+  "totalWorks": 1593,
+  "verifiedPerformerLinks": 185,
+  "localScoresCount": 16,
+  "localAudioTracksCount": 16,
+  "worksWithLocalAudio": 16,
+  "performerRosters": {
+    "keyboard": [
+      {
+        "name": "Glenn Gould",
+        "short": "Gould",
+        "slug": "glenn-gould"
+      },
+      {
+        "name": "Arthur Loesser",
+        "short": "Loesser",
+        "slug": "arthur-loesser"
+      },
+      {
+        "name": "András Schiff",
+        "short": "Schiff",
+        "slug": "andras-schiff"
+      },
+      {
+        "name": "Angela Hewitt",
+        "short": "Hewitt",
+        "slug": "angela-hewitt"
+      },
+      {
+        "name": "Rosalyn Tureck",
+        "short": "Tureck",
+        "slug": "rosalyn-tureck"
+      }
+    ],
+    "organ": [
+      {
+        "name": "Helmut Walcha",
+        "short": "Walcha",
+        "slug": "helmut-walcha"
+      },
+      {
+        "name": "Marie-Claire Alain",
+        "short": "Alain",
+        "slug": "marie-claire-alain"
+      },
+      {
+        "name": "Ton Koopman",
+        "short": "Koopman",
+        "slug": "ton-koopman"
+      },
+      {
+        "name": "E. Power Biggs",
+        "short": "Biggs",
+        "slug": "e-power-biggs"
+      },
+      {
+        "name": "Karl Richter",
+        "short": "Richter",
+        "slug": "karl-richter"
+      }
+    ],
+    "vocal": [
+      {
+        "name": "Masaaki Suzuki",
+        "short": "Suzuki",
+        "slug": "masaaki-suzuki"
+      },
+      {
+        "name": "John Eliot Gardiner",
+        "short": "Gardiner",
+        "slug": "john-eliot-gardiner"
+      },
+      {
+        "name": "Nikolaus Harnoncourt",
+        "short": "Harnoncourt",
+        "slug": "nikolaus-harnoncourt"
+      },
+      {
+        "name": "Ton Koopman",
+        "short": "Koopman",
+        "slug": "ton-koopman"
+      },
+      {
+        "name": "Karl Richter",
+        "short": "Richter",
+        "slug": "karl-richter"
+      }
+    ],
+    "cello": [
+      {
+        "name": "Yo-Yo Ma",
+        "short": "Yo-Yo Ma",
+        "slug": "yo-yo-ma"
+      },
+      {
+        "name": "Pablo Casals",
+        "short": "Casals",
+        "slug": "pablo-casals"
+      },
+      {
+        "name": "Mstislav Rostropovich",
+        "short": "Rostropovich",
+        "slug": "mstislav-rostropovich"
+      },
+      {
+        "name": "Jean-Guihen Queyras",
+        "short": "Queyras",
+        "slug": "jean-guihen-queyras"
+      },
+      {
+        "name": "Anner Bylsma",
+        "short": "Bylsma",
+        "slug": "anner-bylsma"
+      }
+    ],
+    "violin": [
+      {
+        "name": "Hilary Hahn",
+        "short": "Hahn",
+        "slug": "hilary-hahn"
+      },
+      {
+        "name": "Nathan Milstein",
+        "short": "Milstein",
+        "slug": "nathan-milstein"
+      },
+      {
+        "name": "Arthur Grumiaux",
+        "short": "Grumiaux",
+        "slug": "arthur-grumiaux"
+      },
+      {
+        "name": "Rachel Podger",
+        "short": "Podger",
+        "slug": "rachel-podger"
+      },
+      {
+        "name": "Itzhak Perlman",
+        "short": "Perlman",
+        "slug": "itzhak-perlman"
+      }
+    ],
+    "orchestral": [
+      {
+        "name": "Trevor Pinnock",
+        "short": "Pinnock",
+        "slug": "trevor-pinnock"
+      },
+      {
+        "name": "Café Zimmermann",
+        "short": "Café Z.",
+        "slug": "cafe-zimmermann"
+      },
+      {
+        "name": "Freiburger Barockorchester",
+        "short": "Freiburger",
+        "slug": "freiburger-barockorchester"
+      },
+      {
+        "name": "Netherlands Bach Society",
+        "short": "All of Bach",
+        "slug": "netherlands-bach-society"
+      },
+      {
+        "name": "Akademie für Alte Musik Berlin",
+        "short": "Akamus",
+        "slug": "akademie-fur-alte-musik-berlin"
+      }
+    ]
+  },
+  "byPeriod": {
+    "Leipzig I: Cantata Cycles (1723–1729)": 268,
+    "Early Years (1685–1707)": 82,
+    "Leipzig III: Late Masterworks (1740–1750)": 111,
+    "Leipzig II: Collegium Musicum (1729–1739)": 445,
+    "Weimar (1708–1717)": 204,
+    "Undated / Uncertain": 248,
+    "Köthen (1717–1723)": 201,
+    "Mühlhausen (1707–1708)": 34
+  },
+  "byInstrumentGroup": {
+    "Cantatas & Passions": 533,
+    "Masses & Motets": 21,
+    "Four-Part Chorales": 201,
+    "Songs & Arias": 89,
+    "Solo Organ": 346,
+    "Solo Keyboard": 290,
+    "Solo Lute & Flute": 8,
+    "Solo Violin": 11,
+    "Solo Cello": 9,
+    "Chamber": 46,
+    "Orchestral & Concertos": 39
+  },
+  "byMusicalForm": {
+    "Sacred Cantata": 454,
+    "Passion / Oratorio / Mass": 51,
+    "Motet": 16,
+    "Secular Cantata": 33,
+    "Aria / Song": 85,
+    "Other": 108,
+    "Four-Part Chorale": 466,
+    "Sonata": 44,
+    "Concerto": 60,
+    "Fugue & Canon": 124,
+    "Prelude / Toccata / Fantasia": 75,
+    "Chorale Prelude": 1,
+    "Suite & Partita": 73,
+    "Variations": 3
+  },
+  "topKeys": {
+    "G major": 127,
+    "D major": 113,
+    "A minor": 108,
+    "G minor": 104,
+    "C major": 101,
+    "D minor": 91,
+    "F major": 84,
+    "E minor": 79,
+    "C minor": 72,
+    "A major": 62,
+    "B-flat major": 58,
+    "B minor": 48,
+    "E-flat major": 39,
+    "E major": 24,
+    "F minor": 17,
+    "G Dorian": 13,
+    "D Dorian": 11,
+    "F-sharp minor": 6
+  },
+  "timelineByYear": [
+    {
+      "year": 1685,
+      "count": 1,
+      "period": "Early Years (1685–1707)",
+      "city": "Arnstadt / Lüneburg"
+    },
+    {
+      "year": 1699,
+      "count": 10,
+      "period": "Early Years (1685–1707)",
+      "city": "Arnstadt / Lüneburg"
+    },
+    {
+      "year": 1701,
+      "count": 12,
+      "period": "Early Years (1685–1707)",
+      "city": "Arnstadt / Lüneburg"
+    },
+    {
+      "year": 1702,
+      "count": 2,
+      "period": "Early Years (1685–1707)",
+      "city": "Arnstadt / Lüneburg"
+    },
+    {
+      "year": 1703,
+      "count": 1,
+      "period": "Early Years (1685–1707)",
+      "city": "Arnstadt / Lüneburg"
+    },
+    {
+      "year": 1704,
+      "count": 33,
+      "period": "Early Years (1685–1707)",
+      "city": "Arnstadt / Lüneburg"
+    },
+    {
+      "year": 1705,
+      "count": 7,
+      "period": "Early Years (1685–1707)",
+      "city": "Arnstadt / Lüneburg"
+    },
+    {
+      "year": 1706,
+      "count": 10,
+      "period": "Early Years (1685–1707)",
+      "city": "Arnstadt / Lüneburg"
+    },
+    {
+      "year": 1707,
+      "count": 6,
+      "period": "Early Years (1685–1707)",
+      "city": "Arnstadt / Lüneburg"
+    },
+    {
+      "year": 1708,
+      "count": 34,
+      "period": "Mühlhausen (1707–1708)",
+      "city": "Mühlhausen"
+    },
+    {
+      "year": 1709,
+      "count": 12,
+      "period": "Weimar (1708–1717)",
+      "city": "Weimar"
+    },
+    {
+      "year": 1710,
+      "count": 30,
+      "period": "Weimar (1708–1717)",
+      "city": "Weimar"
+    },
+    {
+      "year": 1711,
+      "count": 14,
+      "period": "Weimar (1708–1717)",
+      "city": "Weimar"
+    },
+    {
+      "year": 1712,
+      "count": 64,
+      "period": "Weimar (1708–1717)",
+      "city": "Weimar"
+    },
+    {
+      "year": 1713,
+      "count": 5,
+      "period": "Weimar (1708–1717)",
+      "city": "Weimar"
+    },
+    {
+      "year": 1714,
+      "count": 36,
+      "period": "Weimar (1708–1717)",
+      "city": "Weimar"
+    },
+    {
+      "year": 1715,
+      "count": 20,
+      "period": "Weimar (1708–1717)",
+      "city": "Weimar"
+    },
+    {
+      "year": 1716,
+      "count": 20,
+      "period": "Weimar (1708–1717)",
+      "city": "Weimar"
+    },
+    {
+      "year": 1717,
+      "count": 3,
+      "period": "Weimar (1708–1717)",
+      "city": "Weimar"
+    },
+    {
+      "year": 1718,
+      "count": 12,
+      "period": "Köthen (1717–1723)",
+      "city": "Köthen"
+    },
+    {
+      "year": 1719,
+      "count": 2,
+      "period": "Köthen (1717–1723)",
+      "city": "Köthen"
+    },
+    {
+      "year": 1720,
+      "count": 51,
+      "period": "Köthen (1717–1723)",
+      "city": "Köthen"
+    },
+    {
+      "year": 1721,
+      "count": 39,
+      "period": "Köthen (1717–1723)",
+      "city": "Köthen"
+    },
+    {
+      "year": 1722,
+      "count": 48,
+      "period": "Köthen (1717–1723)",
+      "city": "Köthen"
+    },
+    {
+      "year": 1723,
+      "count": 49,
+      "period": "Köthen (1717–1723)",
+      "city": "Köthen"
+    },
+    {
+      "year": 1724,
+      "count": 82,
+      "period": "Leipzig I: Cantata Cycles (1723–1729)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1725,
+      "count": 62,
+      "period": "Leipzig I: Cantata Cycles (1723–1729)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1726,
+      "count": 58,
+      "period": "Leipzig I: Cantata Cycles (1723–1729)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1727,
+      "count": 16,
+      "period": "Leipzig I: Cantata Cycles (1723–1729)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1728,
+      "count": 16,
+      "period": "Leipzig I: Cantata Cycles (1723–1729)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1729,
+      "count": 34,
+      "period": "Leipzig I: Cantata Cycles (1723–1729)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1730,
+      "count": 35,
+      "period": "Leipzig II: Collegium Musicum (1729–1739)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1731,
+      "count": 13,
+      "period": "Leipzig II: Collegium Musicum (1729–1739)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1732,
+      "count": 63,
+      "period": "Leipzig II: Collegium Musicum (1729–1739)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1733,
+      "count": 5,
+      "period": "Leipzig II: Collegium Musicum (1729–1739)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1734,
+      "count": 31,
+      "period": "Leipzig II: Collegium Musicum (1729–1739)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1735,
+      "count": 14,
+      "period": "Leipzig II: Collegium Musicum (1729–1739)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1736,
+      "count": 88,
+      "period": "Leipzig II: Collegium Musicum (1729–1739)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1737,
+      "count": 5,
+      "period": "Leipzig II: Collegium Musicum (1729–1739)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1738,
+      "count": 161,
+      "period": "Leipzig II: Collegium Musicum (1729–1739)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1739,
+      "count": 30,
+      "period": "Leipzig II: Collegium Musicum (1729–1739)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1740,
+      "count": 45,
+      "period": "Leipzig III: Late Masterworks (1740–1750)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1741,
+      "count": 4,
+      "period": "Leipzig III: Late Masterworks (1740–1750)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1742,
+      "count": 12,
+      "period": "Leipzig III: Late Masterworks (1740–1750)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1744,
+      "count": 6,
+      "period": "Leipzig III: Late Masterworks (1740–1750)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1745,
+      "count": 3,
+      "period": "Leipzig III: Late Masterworks (1740–1750)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1746,
+      "count": 9,
+      "period": "Leipzig III: Late Masterworks (1740–1750)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1747,
+      "count": 8,
+      "period": "Leipzig III: Late Masterworks (1740–1750)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1748,
+      "count": 18,
+      "period": "Leipzig III: Late Masterworks (1740–1750)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1749,
+      "count": 2,
+      "period": "Leipzig III: Late Masterworks (1740–1750)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1750,
+      "count": 3,
+      "period": "Leipzig III: Late Masterworks (1740–1750)",
+      "city": "Leipzig"
+    },
+    {
+      "year": 1752,
+      "count": 1,
+      "period": "Leipzig III: Late Masterworks (1740–1750)",
+      "city": "Leipzig"
+    }
+  ]
+}
