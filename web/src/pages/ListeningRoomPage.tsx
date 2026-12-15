@@ -118,7 +118,7 @@ export function ListeningRoomPage({
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
             <Disc3 className="h-4 w-4" /> Continuous Local MP3 Playback • Real Field Recordings
           </div>
-          <h1 className="font-display text-4xl font-bold">Listening Room &amp; Soundscape Studio</h1>
+          <h1 className="font-display text-3xl font-bold sm:text-4xl">Listening Room &amp; Soundscape Studio</h1>
           <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
             Stream every locally hosted Bach MP3 in BWV index order, by performer, by genre, or customize your live playback queue—and blend genuine rain, woodland birds, or crackling fireplace audio.
           </p>
@@ -175,7 +175,7 @@ export function ListeningRoomPage({
             return (
               <div
                 key={bucket.key}
-                className="parchment-card flex flex-col justify-between rounded-2xl p-4 transition-all"
+                className="parchment-card flex min-w-0 flex-col justify-between rounded-2xl p-4 transition-all"
                 style={{
                   borderColor: isSel ? 'var(--accent)' : 'var(--border)',
                   backgroundColor: isSel ? 'var(--accent-soft)' : 'var(--bg-surface)',
@@ -225,10 +225,10 @@ export function ListeningRoomPage({
       <div className="grid gap-6 lg:grid-cols-12">
         <div
           data-testid="listen-tracklist-card"
-          className="parchment-card flex flex-col overflow-hidden rounded-3xl lg:col-span-7 lg:h-0 lg:min-h-full"
+          className="parchment-card flex min-w-0 flex-col overflow-hidden rounded-3xl lg:col-span-7 lg:h-0 lg:min-h-full"
         >
           <div
-            className="flex flex-wrap items-center justify-between gap-2 border-b px-5 py-4"
+            className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3.5 sm:px-5 sm:py-4"
             style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-elevated)' }}
           >
             <div>
@@ -304,12 +304,12 @@ export function ListeningRoomPage({
                     }
                     setDragIdx(null)
                   }}
-                  className="flex items-center justify-between gap-3 px-4 py-3 transition-colors"
+                  className="flex items-center justify-between gap-2 px-3 py-3 transition-colors sm:gap-3 sm:px-4"
                   style={{
                     backgroundColor: isCurrentTrack ? 'var(--accent-soft)' : 'transparent',
                   }}
                 >
-                  <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
                     {mode === 'queue' && (
                       <GripVertical className="h-4 w-4 shrink-0 cursor-grab opacity-45" />
                     )}
@@ -412,8 +412,8 @@ export function ListeningRoomPage({
         </div>
 
         {/* Full Real Nature Ambience Mixer + CLI */}
-        <div className="space-y-6 lg:col-span-5">
-          <div className="parchment-card rounded-3xl p-5 sm:p-6">
+        <div className="min-w-0 space-y-6 lg:col-span-5">
+          <div className="parchment-card min-w-0 rounded-3xl p-4 sm:p-6">
             <div className="mb-4 border-b pb-3" style={{ borderColor: 'var(--border)' }}>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
                 <CloudRain className="h-4 w-4" /> Real Nature Field Recordings
@@ -426,16 +426,16 @@ export function ListeningRoomPage({
             <AmbientMixer />
           </div>
 
-          <div className="parchment-card rounded-3xl p-5 space-y-2.5">
+          <div className="parchment-card min-w-0 overflow-hidden rounded-3xl p-4 space-y-2.5 sm:p-5">
             <div className="flex items-center gap-2 font-display text-xl font-bold">
-              <Terminal className="h-4 w-4" style={{ color: 'var(--accent)' }} />
-              Download More Performers or Full BWV Ranges Locally
+              <Terminal className="h-4 w-4 shrink-0" style={{ color: 'var(--accent)' }} />
+              <span>Download More Performers or Full BWV Ranges Locally</span>
             </div>
             <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>
               Use the local <code className="font-mono-code">bach-docs</code> CLI to pull even more recordings or public-domain PDFs directly onto disk:
             </p>
             <pre
-              className="font-mono-code overflow-x-auto rounded-xl border p-3 text-[11px]"
+              className="font-mono-code max-w-full overflow-x-auto rounded-xl border p-3 text-[11px]"
               style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-elevated)' }}
             >{`# Fetch all curated tracks for one performer
 uv run bach-docs fetch-audio --performer "András Schiff"

@@ -85,7 +85,7 @@ export function AnalyticsPage({ works }: AnalyticsPageProps) {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-display text-4xl font-bold">Bach by the Numbers — Charts &amp; Analytics</h1>
+        <h1 className="font-display text-3xl font-bold sm:text-4xl">Bach by the Numbers — Charts &amp; Analytics</h1>
         <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
           Interactive statistical visualizations derived directly from all {works.length.toLocaleString()} entries in the catalog.
         </p>
@@ -93,14 +93,14 @@ export function AnalyticsPage({ works }: AnalyticsPageProps) {
 
       <div className="grid gap-6 lg:grid-cols-2">
         {/* Instrumentation Distribution */}
-        <div className="parchment-card rounded-2xl p-5">
+        <div className="parchment-card min-w-0 rounded-2xl p-4 sm:p-5">
           <h2 className="mb-3 font-display text-2xl font-bold">Works by Instrumentation Group</h2>
           <div className="h-80 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={instData} layout="vertical" margin={{ left: 30, right: 20 }}>
+              <BarChart data={instData} layout="vertical" margin={{ left: 6, right: 10 }}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.25} />
-                <XAxis type="number" tick={{ fontSize: 11 }} />
-                <YAxis type="category" dataKey="name" width={135} tick={{ fontSize: 11 }} />
+                <XAxis type="number" tick={{ fontSize: 10 }} />
+                <YAxis type="category" dataKey="name" width={116} tick={{ fontSize: 9 }} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: 'var(--bg-surface)',
@@ -120,14 +120,14 @@ export function AnalyticsPage({ works }: AnalyticsPageProps) {
         </div>
 
         {/* Top 14 Musical Keys */}
-        <div className="parchment-card rounded-2xl p-5">
+        <div className="parchment-card min-w-0 rounded-2xl p-4 sm:p-5">
           <h2 className="mb-3 font-display text-2xl font-bold">Top 14 Most Frequent Keys</h2>
           <div className="h-80 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={keyModeData}>
+              <BarChart data={keyModeData} margin={{ left: 4, right: 8 }}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.25} />
-                <XAxis dataKey="key" tick={{ fontSize: 10 }} interval={0} angle={-30} textAnchor="end" height={60} />
-                <YAxis tick={{ fontSize: 11 }} />
+                <XAxis dataKey="key" tick={{ fontSize: 9 }} interval={0} angle={-35} textAnchor="end" height={60} />
+                <YAxis width={36} tick={{ fontSize: 10 }} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: 'var(--bg-surface)',
@@ -143,14 +143,27 @@ export function AnalyticsPage({ works }: AnalyticsPageProps) {
         </div>
 
         {/* Life Period Output */}
-        <div className="parchment-card rounded-2xl p-5">
+        <div className="parchment-card min-w-0 rounded-2xl p-4 sm:p-5">
           <h2 className="mb-3 font-display text-2xl font-bold">Output Across Life Periods</h2>
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={periodData}>
+              <BarChart data={periodData} margin={{ left: 10, right: 8 }}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.25} />
-                <XAxis dataKey="name" tick={{ fontSize: 10 }} interval={0} angle={-20} textAnchor="end" height={65} />
-                <YAxis tick={{ fontSize: 11 }} />
+                <XAxis
+                  dataKey="name"
+                  tick={{ fontSize: 9 }}
+                  interval={0}
+                  angle={-30}
+                  textAnchor="end"
+                  height={68}
+                  tickFormatter={(v) =>
+                    String(v)
+                      .replace('Leipzig I: Cantata Cycles', 'Leipzig I: Cantatas')
+                      .replace('Leipzig II: Collegium Musicum', 'Leipzig II: Collegium')
+                      .replace('Leipzig III: Late Masterworks', 'Leipzig III: Late')
+                  }
+                />
+                <YAxis width={36} tick={{ fontSize: 10 }} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: 'var(--bg-surface)',
@@ -166,14 +179,14 @@ export function AnalyticsPage({ works }: AnalyticsPageProps) {
         </div>
 
         {/* Technical vs Musical Difficulty by Genre */}
-        <div className="parchment-card rounded-2xl p-5">
+        <div className="parchment-card min-w-0 rounded-2xl p-4 sm:p-5">
           <h2 className="mb-3 font-display text-2xl font-bold">Average Technical vs. Musical Difficulty by Genre</h2>
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={diffByGenre}>
+              <BarChart data={diffByGenre} margin={{ left: 4, right: 8 }}>
                 <CartesianGrid strokeDasharray="3 3" opacity={0.25} />
-                <XAxis dataKey="genre" tick={{ fontSize: 10 }} interval={0} angle={-22} textAnchor="end" height={65} />
-                <YAxis domain={[0, 9]} tick={{ fontSize: 11 }} />
+                <XAxis dataKey="genre" tick={{ fontSize: 9 }} interval={0} angle={-28} textAnchor="end" height={66} />
+                <YAxis width={32} domain={[0, 9]} tick={{ fontSize: 10 }} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: 'var(--bg-surface)',
@@ -192,18 +205,18 @@ export function AnalyticsPage({ works }: AnalyticsPageProps) {
       </div>
 
       {/* Major vs Minor Pie */}
-      <div className="parchment-card rounded-2xl p-5">
+      <div className="parchment-card min-w-0 rounded-2xl p-4 sm:p-5">
         <div className="grid gap-6 md:grid-cols-2 md:items-center">
-          <div>
+          <div className="min-w-0">
             <h2 className="font-display text-2xl font-bold">Major vs. Minor Tonal Balance</h2>
             <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
               Despite Bach’s reputation for profound minor-key tragedy (St. Matthew Passion, Chaconne, Toccata &amp; Fugue in D minor), major keys account for the majority of his festive cantatas, suites, and concertos—while modal chorale harmonizations preserve 16th-century Lutheran Dorian and Phrygian melodies.
             </p>
           </div>
-          <div className="h-64 w-full">
+          <div className="h-64 min-w-0 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
-                <Pie data={majorMinorCounts} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={90} label>
+                <Pie data={majorMinorCounts} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius="70%" label>
                   {majorMinorCounts.map((entry, idx) => (
                     <Cell key={entry.name} fill={PALETTE[idx]} />
                   ))}

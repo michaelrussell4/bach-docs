@@ -104,8 +104,8 @@ export function OverviewPage({
     <div className="space-y-10">
       {/* Editorial Hero */}
       <section className="parchment-card overflow-hidden rounded-3xl">
-        <div className="grid gap-6 p-6 sm:p-10 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-5 lg:col-span-8">
+        <div className="grid gap-6 p-4 sm:p-10 lg:grid-cols-12 lg:items-center">
+          <div className="min-w-0 space-y-5 lg:col-span-8">
             <div
               className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold tracking-wide uppercase"
               style={{
@@ -159,7 +159,7 @@ export function OverviewPage({
             </div>
           </div>
 
-          <div className="lg:col-span-4">
+          <div className="min-w-0 lg:col-span-4">
             <div
               className="relative overflow-hidden rounded-2xl border p-2"
               style={{ borderColor: 'var(--border-strong)', backgroundColor: 'var(--bg-elevated)' }}

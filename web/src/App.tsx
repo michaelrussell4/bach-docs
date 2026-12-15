@@ -296,7 +296,7 @@ export function App() {
         </div>
       )}
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 pb-28">
+      <main className="mx-auto w-full min-w-0 max-w-7xl flex-1 px-3 py-6 sm:px-6 sm:py-8 pb-36 md:pb-28">
         {loading ? (
           <div className="parchment-card rounded-3xl p-12 text-center">
             <div className="font-display text-3xl font-bold" style={{ color: 'var(--accent)' }}>

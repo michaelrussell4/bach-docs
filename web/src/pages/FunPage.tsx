@@ -196,7 +196,7 @@ export function FunPage({ works, audioTracks, onStartPlaylist }: FunPageProps) {
       <audio ref={previewAudioRef} onEnded={() => setPreviewPlaying(false)} />
 
       <div>
-        <h1 className="font-display text-4xl font-bold">Jokes, Quizzes &amp; Bach Personality Test</h1>
+        <h1 className="font-display text-3xl font-bold sm:text-4xl">Jokes, Quizzes &amp; Bach Personality Test</h1>
         <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
           Take a lighter tour through Leipzig—laugh at Baroque puns, test your ears in the Name-That-Piece audio quiz, and discover your Bach personality archetype.
         </p>

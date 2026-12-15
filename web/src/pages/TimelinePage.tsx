@@ -87,14 +87,14 @@ export function TimelinePage({ works, onOpenWork, onPlayLocal }: TimelinePagePro
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-display text-4xl font-bold">Chronological Composition Timeline (1700–1750)</h1>
+        <h1 className="font-display text-3xl font-bold sm:text-4xl">Chronological Composition Timeline (1700–1750)</h1>
         <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
           Visualize Bach’s astonishing productivity year by year—from the 1723–1725 Leipzig cantata explosion to his contemplative late contrapuntal monuments. Click any bar to filter that year.
         </p>
       </div>
 
       {/* Interactive Chart */}
-      <div className="parchment-card rounded-2xl p-5">
+      <div className="parchment-card min-w-0 rounded-2xl p-4 sm:p-5">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap gap-1.5">
             <button
@@ -184,7 +184,7 @@ export function TimelinePage({ works, onOpenWork, onPlayLocal }: TimelinePagePro
       {/* Year-by-Year Feed */}
       <div className="space-y-4">
         {filteredBuckets.map((bucket) => (
-          <div key={bucket.year} className="parchment-card rounded-2xl p-5">
+          <div key={bucket.year} className="parchment-card min-w-0 rounded-2xl p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style={{ borderColor: 'var(--border)' }}>
               <div className="flex flex-wrap items-center gap-3">
                 <span
@@ -214,12 +214,12 @@ export function TimelinePage({ works, onOpenWork, onPlayLocal }: TimelinePagePro
               {bucket.works.slice(0, 18).map((w) => (
                 <div
                   key={w.id}
-                  className="parchment-inset flex items-center justify-between gap-2 rounded-xl px-3 py-2"
+                  className="parchment-inset flex min-w-0 items-center justify-between gap-2 rounded-xl px-3 py-2"
                 >
                   <button
                     type="button"
                     onClick={() => onOpenWork(w)}
-                    className="min-w-0 text-left hover:underline"
+                    className="min-w-0 flex-1 text-left hover:underline"
                   >
                     <div className="font-mono-code text-[11px] font-semibold" style={{ color: 'var(--accent)' }}>
                       {w.bwv} {w.key !== 'Unspecified' ? `• ${w.key}` : ''}

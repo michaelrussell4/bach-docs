@@ -97,7 +97,7 @@ export function MapPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="font-display text-4xl font-bold">Interactive Map of Bach’s Germany</h1>
+        <h1 className="font-display text-3xl font-bold sm:text-4xl">Interactive Map of Bach’s Germany</h1>
         <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
           Remarkably, Johann Sebastian Bach never left Germany—yet every city from Eisenach and Lüneburg to Potsdam and Carlsbad shaped his art. The dashed crimson line marks his legendary 400 km winter walk from Arnstadt to Lübeck.
         </p>
@@ -129,7 +129,7 @@ export function MapPage() {
         {/* Map Canvas */}
         <div
           data-testid="map-card"
-          className="parchment-card relative z-0 isolate flex flex-col overflow-hidden rounded-3xl lg:col-span-7"
+          className="parchment-card relative z-0 isolate flex min-w-0 flex-col overflow-hidden rounded-3xl lg:col-span-7"
         >
           <div ref={mapContainerRef} data-testid="map-canvas" className="min-h-[420px] w-full flex-1 sm:min-h-[520px]" />
           <div
@@ -147,7 +147,7 @@ export function MapPage() {
         </div>
 
         {/* Selected City Detail Panel */}
-        <div className="parchment-card flex flex-col justify-between rounded-3xl p-5 sm:p-6 lg:col-span-5">
+        <div className="parchment-card flex min-w-0 flex-col justify-between rounded-3xl p-4 sm:p-6 lg:col-span-5">
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <span

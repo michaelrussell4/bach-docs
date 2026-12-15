@@ -62,7 +62,7 @@ export function TaxonomiesPage({ works, onOpenWork, onPlayLocal }: TaxonomiesPag
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-display text-4xl font-bold">Non-BWV Musical Taxonomies</h1>
+        <h1 className="font-display text-3xl font-bold sm:text-4xl">Non-BWV Musical Taxonomies</h1>
         <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
           Reorganize Bach’s entire oeuvre outside Wolfgang Schmieder’s BWV numbering—by Baroque musical form, tonal key architecture, liturgical feast, life city, instrumentation, or listening mood.
         </p>
@@ -95,9 +95,9 @@ export function TaxonomiesPage({ works, onOpenWork, onPlayLocal }: TaxonomiesPag
 
       {/* Interactive Circle of Fifths Wheel when Key tab active */}
       {tab === 'key' && (
-        <div className="parchment-card grid gap-6 rounded-3xl p-6 lg:grid-cols-12 lg:items-center">
-          <div className="flex justify-center lg:col-span-5">
-            <svg viewBox="0 0 340 340" className="h-72 w-72 sm:h-80 sm:w-80 select-none">
+        <div className="parchment-card grid gap-6 rounded-3xl p-4 sm:p-6 lg:grid-cols-12 lg:items-center">
+          <div className="flex min-w-0 justify-center lg:col-span-5">
+            <svg viewBox="0 0 340 340" className="h-auto w-full max-w-[280px] sm:max-w-[320px] select-none">
               <circle cx="170" cy="170" r="155" fill="var(--bg-elevated)" stroke="var(--border-strong)" strokeWidth="2" />
               <circle cx="170" cy="170" r="95" fill="var(--bg-surface)" stroke="var(--border)" strokeWidth="1.5" />
               <text x="170" y="162" textAnchor="middle" fill="var(--accent)" fontSize="14" fontWeight="bold" fontFamily="Cormorant Garamond, serif">
@@ -144,7 +144,7 @@ export function TaxonomiesPage({ works, onOpenWork, onPlayLocal }: TaxonomiesPag
             </svg>
           </div>
 
-          <div className="space-y-4 lg:col-span-7">
+          <div className="min-w-0 space-y-4 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono-code rounded-lg px-2.5 py-1 text-xs font-bold text-white" style={{ backgroundColor: 'var(--accent)' }}>
                 {activeCircleKey.sharpsFlats}
@@ -177,7 +177,7 @@ export function TaxonomiesPage({ works, onOpenWork, onPlayLocal }: TaxonomiesPag
 
       {/* Group Chips + Selected Works */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-2 lg:col-span-4">
+        <div className="min-w-0 space-y-2 lg:col-span-4">
           {groups.map((g) => {
             const isActive = activeGroup?.name === g.name
             return (
@@ -201,12 +201,12 @@ export function TaxonomiesPage({ works, onOpenWork, onPlayLocal }: TaxonomiesPag
           })}
         </div>
 
-        <div className="lg:col-span-8">
+        <div className="min-w-0 lg:col-span-8">
           {activeGroup && (
-            <div className="parchment-card rounded-2xl p-5">
-              <div className="mb-4 flex items-center justify-between border-b pb-3" style={{ borderColor: 'var(--border)' }}>
+            <div className="parchment-card min-w-0 rounded-2xl p-4 sm:p-5">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b pb-3" style={{ borderColor: 'var(--border)' }}>
                 <h2 className="font-display text-2xl font-bold">{activeGroup.name}</h2>
-                <span className="font-mono-code text-xs font-semibold" style={{ color: 'var(--accent)' }}>
+                <span className="font-mono-code shrink-0 text-xs font-semibold" style={{ color: 'var(--accent)' }}>
                   {activeGroup.items.length} works
                 </span>
               </div>
@@ -214,12 +214,12 @@ export function TaxonomiesPage({ works, onOpenWork, onPlayLocal }: TaxonomiesPag
                 {activeGroup.items.slice(0, 40).map((w) => (
                   <div
                     key={w.id}
-                    className="parchment-inset flex items-center justify-between gap-2 rounded-xl px-3 py-2"
+                    className="parchment-inset flex min-w-0 items-center justify-between gap-2 rounded-xl px-3 py-2"
                   >
                     <button
                       type="button"
                       onClick={() => onOpenWork(w)}
-                      className="min-w-0 text-left hover:underline"
+                      className="min-w-0 flex-1 text-left hover:underline"
                     >
                       <div className="font-mono-code text-[11px] font-semibold" style={{ color: 'var(--accent)' }}>
                         {w.bwv} • {w.dateRaw}

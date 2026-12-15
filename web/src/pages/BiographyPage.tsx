@@ -64,7 +64,7 @@ export function BiographyPage({ works, gallery, onOpenWork }: BiographyPageProps
   return (
     <div className="space-y-10">
       <div>
-        <h1 className="font-display text-4xl font-bold">Personal History, Dynasty &amp; Visual Gallery</h1>
+        <h1 className="font-display text-3xl font-bold sm:text-4xl">Personal History, Dynasty &amp; Visual Gallery</h1>
         <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
           Follow Johann Sebastian Bach’s life across eight Thuringian and Saxon chapters, explore seven generations of the musical Bach dynasty, and inspect public-domain portraits, churches, and autograph manuscripts.
         </p>
@@ -95,7 +95,7 @@ export function BiographyPage({ works, gallery, onOpenWork }: BiographyPageProps
           })}
         </div>
 
-        <div className="parchment-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div className="parchment-card rounded-3xl p-4 sm:p-8 space-y-6">
           <div className="flex flex-col gap-3 border-b pb-5 sm:flex-row sm:items-end sm:justify-between" style={{ borderColor: 'var(--border)' }}>
             <div>
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
@@ -118,7 +118,7 @@ export function BiographyPage({ works, gallery, onOpenWork }: BiographyPageProps
           </div>
 
           <div className="grid gap-6 lg:grid-cols-12">
-            <div className="space-y-4 lg:col-span-7">
+            <div className="min-w-0 space-y-4 lg:col-span-7">
               <p className="text-sm leading-relaxed sm:text-base" style={{ color: 'var(--text-primary)' }}>
                 {chapter.summary}
               </p>
@@ -154,7 +154,7 @@ export function BiographyPage({ works, gallery, onOpenWork }: BiographyPageProps
               </div>
             </div>
 
-            <div className="lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <div
                 className="rounded-2xl border p-5"
                 style={{ borderColor: 'var(--burgundy)', backgroundColor: 'var(--bg-elevated)' }}
@@ -178,9 +178,9 @@ export function BiographyPage({ works, gallery, onOpenWork }: BiographyPageProps
           <Users className="h-5 w-5" style={{ color: 'var(--accent)' }} />
           <h2 className="font-display text-3xl font-bold">Seven Generations of the Bach Musical Dynasty</h2>
         </div>
-        <div className="parchment-card space-y-6 rounded-3xl p-6">
+        <div className="parchment-card space-y-6 rounded-3xl p-4 sm:p-6">
           <div className="grid gap-6 lg:grid-cols-12">
-            <div className="space-y-3 lg:col-span-8">
+            <div className="min-w-0 space-y-3 lg:col-span-8">
               {[1, 2, 3, 4, 5, 6, 7].map((gen) => {
                 const members = BACH_FAMILY_TREE.filter((m) => m.generation === gen)
                 return (

@@ -161,7 +161,7 @@ export function AudioPlayerBar({
       {/* Ambient Soundscape Popover */}
       {showMixer && (
         <div
-          className="fixed bottom-24 right-4 z-50 max-h-[70vh] w-[min(94vw,400px)] overflow-y-auto rounded-2xl border p-4 shadow-2xl backdrop-blur-lg"
+          className="fixed inset-x-3 bottom-32 z-50 max-h-[66vh] overflow-y-auto rounded-2xl border p-4 shadow-2xl backdrop-blur-lg sm:inset-x-auto sm:right-4 sm:w-[400px] md:bottom-24"
           style={{
             backgroundColor: 'var(--bg-surface)',
             borderColor: 'var(--accent)',
@@ -190,7 +190,7 @@ export function AudioPlayerBar({
       {/* Full Editable Queue Drawer */}
       {showQueue && activeTrack && (
         <div
-          className="fixed bottom-24 right-4 z-50 flex max-h-[65vh] w-[min(94vw,450px)] flex-col overflow-hidden rounded-2xl border shadow-2xl"
+          className="fixed inset-x-3 bottom-32 z-50 flex max-h-[62vh] flex-col overflow-hidden rounded-2xl border shadow-2xl sm:inset-x-auto sm:right-4 sm:w-[450px] md:bottom-24"
           style={{
             backgroundColor: 'var(--bg-surface)',
             borderColor: 'var(--border-strong)',
@@ -365,14 +365,14 @@ export function AudioPlayerBar({
 
           {/* Column 2: Transport + Shuffle + Repeat + Scrub */}
           {activeTrack ? (
-            <div data-testid="player-transport" className="flex min-w-0 items-center gap-2 sm:gap-2.5">
-              <div className="flex shrink-0 items-center gap-1">
+            <div data-testid="player-transport" className="flex min-w-0 items-center gap-1.5 sm:gap-2.5">
+              <div className="flex shrink-0 items-center gap-0.5 sm:gap-1">
                 <button
                   type="button"
                   onClick={() => setShuffle((s) => !s)}
                   aria-label="Toggle shuffle"
                   title={shuffle ? 'Shuffle: On' : 'Shuffle: Off'}
-                  className="flex items-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-bold transition-colors"
+                  className="flex items-center gap-1 rounded-lg border px-1.5 py-1 text-[10px] font-bold transition-colors sm:px-2"
                   style={{
                     borderColor: shuffle ? 'var(--accent)' : 'transparent',
                     backgroundColor: shuffle ? 'var(--accent-soft)' : 'transparent',
@@ -387,7 +387,7 @@ export function AudioPlayerBar({
                   type="button"
                   onClick={() => stepTrack(-1)}
                   aria-label="Previous track"
-                  className="rounded-lg p-1.5 hover:opacity-75"
+                  className="rounded-lg p-1 hover:opacity-75 sm:p-1.5"
                 >
                   <SkipBack className="h-4 w-4" />
                 </button>
@@ -404,7 +404,7 @@ export function AudioPlayerBar({
                   type="button"
                   onClick={() => stepTrack(1)}
                   aria-label="Next track"
-                  className="rounded-lg p-1.5 hover:opacity-75"
+                  className="rounded-lg p-1 hover:opacity-75 sm:p-1.5"
                 >
                   <SkipForward className="h-4 w-4" />
                 </button>
@@ -414,7 +414,7 @@ export function AudioPlayerBar({
                   onClick={cycleRepeat}
                   aria-label={`Repeat mode: ${repeatMode}`}
                   title={`Repeat: ${repeatMode === 'all' ? 'All Playlist' : repeatMode === 'one' ? 'Single Track' : 'Off'}`}
-                  className="flex items-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-bold transition-colors"
+                  className="flex items-center gap-1 rounded-lg border px-1.5 py-1 text-[10px] font-bold transition-colors sm:px-2"
                   style={{
                     borderColor: repeatMode !== 'off' ? 'var(--accent)' : 'transparent',
                     backgroundColor: repeatMode !== 'off' ? 'var(--accent-soft)' : 'transparent',
@@ -445,7 +445,7 @@ export function AudioPlayerBar({
                   if (audioRef.current) audioRef.current.currentTime = t
                   setCurrentTime(t)
                 }}
-                className="h-1.5 min-w-[60px] flex-1 cursor-pointer accent-amber-700"
+                className="h-1.5 min-w-0 flex-1 cursor-pointer accent-amber-700"
               />
               <span className="font-mono-code shrink-0 text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
                 {formatTime(duration)}
@@ -456,7 +456,7 @@ export function AudioPlayerBar({
           )}
 
           {/* Column 3: Ambience, Queue, Volume, Close */}
-          <div className="flex shrink-0 items-center justify-end gap-1.5">
+          <div className="flex shrink-0 items-center justify-between gap-1.5 md:justify-end">
             <button
               type="button"
               onClick={() => {

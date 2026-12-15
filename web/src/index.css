@@ -40,6 +40,11 @@
     --shadow-card: 0 10px 32px -10px rgba(0, 0, 0, 0.55);
   }
 
+  html,
+  body {
+    overflow-x: clip;
+  }
+
   body {
     background-color: var(--bg-canvas);
     color: var(--text-primary);

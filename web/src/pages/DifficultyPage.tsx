@@ -103,7 +103,7 @@ export function DifficultyPage({
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-display text-4xl font-bold">Difficulty Ladder &amp; Personal Rater</h1>
+        <h1 className="font-display text-3xl font-bold sm:text-4xl">Difficulty Ladder &amp; Personal Rater</h1>
         <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
           Built on a 1–9 Henle/ABRSM-inspired scale separating <strong>Technical Execution</strong>, <strong>Polyphonic/Musical Depth</strong>, and <strong>Sight-Reading</strong>. Rate any piece inside its detail modal—your ratings save automatically in your browser.
         </p>
@@ -124,23 +124,23 @@ export function DifficultyPage({
       </div>
 
       {/* Find a Piece at My Level */}
-      <div className="parchment-card space-y-5 rounded-2xl p-5">
+      <div className="parchment-card min-w-0 space-y-5 rounded-2xl p-4 sm:p-5">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h2 className="flex items-center gap-2 font-display text-2xl font-bold">
-              <Gauge className="h-5 w-5" style={{ color: 'var(--accent)' }} />
-              Find Pieces at Your Level (Grade {Math.max(1, targetMax - 2)}–{targetMax}/9)
+              <Gauge className="h-5 w-5 shrink-0" style={{ color: 'var(--accent)' }} />
+              <span>Find Pieces at Your Level (Grade {Math.max(1, targetMax - 2)}–{targetMax}/9)</span>
             </h2>
             <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
               Click any piece below to inspect its score, watch performers, or override its difficulty rating.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
             <select
               value={instFilter}
               onChange={(e) => setInstFilter(e.target.value)}
-              className="rounded-xl border px-3 py-2 text-xs font-semibold"
+              className="w-full min-w-0 rounded-xl border px-3 py-2 text-xs font-semibold sm:w-auto"
               style={{
                 borderColor: 'var(--border)',
                 backgroundColor: 'var(--bg-canvas)',
@@ -155,15 +155,15 @@ export function DifficultyPage({
               ))}
             </select>
 
-            <label className="flex items-center gap-2 text-xs font-semibold">
-              <span>Target Grade: {targetMax}/9</span>
+            <label className="flex w-full min-w-0 items-center gap-2 text-xs font-semibold sm:w-auto">
+              <span className="shrink-0">Target Grade: {targetMax}/9</span>
               <input
                 type="range"
                 min={2}
                 max={9}
                 value={targetMax}
                 onChange={(e) => setTargetMax(Number(e.target.value))}
-                className="w-32 accent-amber-700"
+                className="min-w-0 flex-1 sm:w-32 sm:flex-none accent-amber-700"
               />
             </label>
           </div>
@@ -177,14 +177,14 @@ export function DifficultyPage({
                 key={w.id}
                 type="button"
                 onClick={() => onOpenWork(w)}
-                className="parchment-inset flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-left transition-transform hover:-translate-y-0.5"
+                className="parchment-inset flex w-full min-w-0 items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-left transition-transform hover:-translate-y-0.5"
               >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono-code text-[11px] font-bold" style={{ color: 'var(--accent)' }}>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="font-mono-code shrink-0 text-[11px] font-bold" style={{ color: 'var(--accent)' }}>
                       {w.bwv}
                     </span>
-                    <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                    <span className="truncate text-[10px]" style={{ color: 'var(--text-muted)' }}>
                       {w.difficulty.source}
                     </span>
                   </div>
@@ -210,7 +210,7 @@ export function DifficultyPage({
 
       {/* Distribution Chart & My Saved Ratings */}
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="parchment-card rounded-2xl p-5 lg:col-span-7">
+        <div className="parchment-card min-w-0 rounded-2xl p-4 sm:p-5 lg:col-span-7">
           <h2 className="mb-3 font-display text-2xl font-bold">Catalog Difficulty Distribution (1–9 Scale)</h2>
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -232,7 +232,7 @@ export function DifficultyPage({
           </div>
         </div>
 
-        <div className="parchment-card flex flex-col justify-between rounded-2xl p-5 lg:col-span-5">
+        <div className="parchment-card flex min-w-0 flex-col justify-between rounded-2xl p-4 sm:p-5 lg:col-span-5">
           <div>
             <div className="flex items-center justify-between">
               <h2 className="flex items-center gap-2 font-display text-2xl font-bold">
@@ -254,9 +254,9 @@ export function DifficultyPage({
                     key={work.id}
                     type="button"
                     onClick={() => onOpenWork(work)}
-                    className="parchment-inset flex w-full items-center justify-between rounded-xl px-3 py-2 text-left"
+                    className="parchment-inset flex w-full min-w-0 items-center justify-between gap-2 rounded-xl px-3 py-2 text-left"
                   >
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="font-mono-code text-[11px] font-bold" style={{ color: 'var(--accent)' }}>
                         {work.bwv}
                       </div>

@@ -61,7 +61,7 @@ export function WorkDetailModal({
       >
         {/* Header */}
         <div
-          className="flex items-start justify-between gap-4 border-b px-5 py-4"
+          className="flex items-start justify-between gap-3 border-b px-4 py-3.5 sm:gap-4 sm:px-5 sm:py-4"
           style={{ borderColor: 'var(--border)', backgroundColor: 'var(--bg-elevated)' }}
         >
           <div className="min-w-0">
@@ -100,32 +100,32 @@ export function WorkDetailModal({
         </div>
 
         {/* Body */}
-        <div className="flex-1 space-y-6 overflow-y-auto p-5">
+        <div className="flex-1 space-y-6 overflow-y-auto p-3.5 sm:p-5">
           {/* Metadata grid */}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="parchment-inset rounded-xl p-3">
+            <div className="parchment-inset min-w-0 rounded-xl p-3">
               <div className="text-[11px] uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
                 Date Composed
               </div>
-              <div className="mt-0.5 text-sm font-semibold">{work.dateRaw}</div>
+              <div className="mt-0.5 break-words text-sm font-semibold">{work.dateRaw}</div>
             </div>
-            <div className="parchment-inset rounded-xl p-3">
+            <div className="parchment-inset min-w-0 rounded-xl p-3">
               <div className="text-[11px] uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
                 Scoring
               </div>
-              <div className="mt-0.5 text-sm font-semibold">{work.scoring}</div>
+              <div className="mt-0.5 break-words text-sm font-semibold">{work.scoring}</div>
             </div>
-            <div className="parchment-inset rounded-xl p-3">
+            <div className="parchment-inset min-w-0 rounded-xl p-3">
               <div className="text-[11px] uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
                 Form / Mood
               </div>
-              <div className="mt-0.5 text-sm font-semibold">{work.musicalForm}</div>
+              <div className="mt-0.5 break-words text-sm font-semibold">{work.musicalForm}</div>
             </div>
-            <div className="parchment-inset rounded-xl p-3">
+            <div className="parchment-inset min-w-0 rounded-xl p-3">
               <div className="text-[11px] uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
                 Liturgical / Context
               </div>
-              <div className="mt-0.5 text-sm font-semibold">{work.liturgicalSeason}</div>
+              <div className="mt-0.5 break-words text-sm font-semibold">{work.liturgicalSeason}</div>
             </div>
           </div>
 
@@ -154,7 +154,7 @@ export function WorkDetailModal({
                 {work.localAudio.map((trk) => (
                   <div
                     key={trk.path}
-                    className="flex items-center justify-between gap-3 rounded-xl border p-3"
+                    className="flex flex-col items-stretch gap-2.5 rounded-xl border p-3 sm:flex-row sm:items-center sm:justify-between"
                     style={{ borderColor: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }}
                   >
                     <div className="min-w-0">
@@ -351,7 +351,7 @@ export function WorkDetailModal({
                 <iframe
                   title={`Score PDF for ${work.bwv}`}
                   src={work.localScorePath}
-                  className="h-[460px] w-full bg-white"
+                  className="h-[340px] w-full bg-white sm:h-[460px]"
                 />
               </div>
             )}
@@ -411,7 +411,7 @@ export function WorkDetailModal({
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder="Personal practice note (e.g., fingering tricky in bars 12–16, target tempo 72 bpm)..."
-                className="flex-1 rounded-lg border px-3 py-2 text-xs"
+                className="w-full min-w-0 rounded-lg border px-3 py-2 text-xs sm:flex-1"
                 style={{
                   borderColor: 'var(--border)',
                   backgroundColor: 'var(--bg-surface)',

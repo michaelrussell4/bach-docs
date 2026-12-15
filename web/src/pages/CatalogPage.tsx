@@ -126,7 +126,7 @@ export function CatalogPage({
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="font-display text-4xl font-bold">Complete BWV Index &amp; Performer Tags</h1>
+          <h1 className="font-display text-3xl font-bold sm:text-4xl">Complete BWV Index &amp; Performer Tags</h1>
           <p className="mt-1 text-sm" style={{ color: 'var(--text-secondary)' }}>
             Browse all {works.length.toLocaleString()} Bach compositions with per-piece performer tags (3–6 specialists per work), instant local MP3 playback, hosted PDFs, and IMSLP links.
           </p>
@@ -561,9 +561,9 @@ export function CatalogPage({
         {pageItems.map((w) => {
           const localBySlug = new Map(w.localAudio.map((a) => [a.slug, a]))
           return (
-            <div key={w.id} className="parchment-card rounded-2xl p-4 space-y-3">
+            <div key={w.id} className="parchment-card min-w-0 rounded-2xl p-4 space-y-3">
               <div className="flex items-start justify-between gap-2">
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span
                       className="font-mono-code rounded px-2 py-0.5 text-[11px] font-semibold"
@@ -578,7 +578,7 @@ export function CatalogPage({
                   <button
                     type="button"
                     onClick={() => onOpenWork(w)}
-                    className="mt-1 text-left font-display text-xl font-bold leading-snug hover:underline"
+                    className="mt-1 block w-full break-words text-left font-display text-xl font-bold leading-snug hover:underline"
                   >
                     {w.title}
                   </button>
